@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
+import { personalInfo, socialLinks } from '../../data/portfolioData';
 import { useFirestoreSingleDoc } from '../../cms/hooks/useFirestoreSingleDoc';
 import { useFirestoreCrud } from '../../cms/hooks/useFirestoreCrud';
 
@@ -17,11 +18,17 @@ const Navbar = ({ splashDone = true }) => {
         };
     }, [subscribeProfile, subscribeNavbar]);
 
-    const fullName = profileData?.fullName || 'Abdelrahman El-bahnsy';
-    const nameParts = fullName.split(' ');
-    const firstName = nameParts[0];
-    const lastName = nameParts.slice(1).join(' ') || 'El-bahnsy';
+    const fallbackFirstName = personalInfo.firstName || 'Abdelrahman';
+    const fallbackLastName = personalInfo.lastName || 'El-bahnsy';
 
+    let firstName = fallbackFirstName;
+    let lastName = fallbackLastName;
+    
+    if (profileData?.fullName) {
+        const nameParts = profileData.fullName.split(' ');
+        firstName = nameParts[0] || fallbackFirstName;
+        lastName = nameParts.slice(1).join(' ') || fallbackLastName;
+    }
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [activeSection, setActiveSection] = useState('hero');
@@ -31,23 +38,30 @@ const Navbar = ({ splashDone = true }) => {
     const menuOverlayRef = useRef(null);
     const menuItemsRef = useRef(null);
 
-    const navLinks = navbarItemsData && navbarItemsData.length > 0
-        ? navbarItemsData.map(item => ({ name: item.name, href: item.href, id: item.sectionId, icon: item.icon }))
-        : [
-            { name: 'Home', href: '#hero', id: 'hero', icon: 'fas fa-home' },
-            { name: 'About', href: '#about', id: 'about', icon: 'fas fa-user' },
-            { name: 'Skills', href: '#skills', id: 'skills', icon: 'fas fa-tools' },
-            { name: 'Projects', href: '#projects', id: 'projects', icon: 'fas fa-project-diagram' },
-            { name: 'Certifications', href: '#certifications', id: 'certifications', icon: 'fas fa-certificate' },
-        ];
+    const defaultNavLinks = [
+        { name: 'Home', href: '#hero', id: 'hero', icon: 'fas fa-home' },
+        { name: 'About', href: '#about', id: 'about', icon: 'fas fa-user' },
+        { name: 'Skills', href: '#skills', id: 'skills', icon: 'fas fa-tools' },
+        { name: 'Journey', href: '#journey', id: 'journey', icon: 'fas fa-route' },
+        { name: 'Projects', href: '#projects', id: 'projects', icon: 'fas fa-project-diagram' },
+        { name: 'Certifications', href: '#certifications', id: 'certifications', icon: 'fas fa-certificate' },
+    ];
 
-    const socialLinks = {
-        navbarMobile: [
-            { icon: 'fab fa-github', link: 'https://github.com/AbdelrahmanElbahnsy' },
-            { icon: 'fab fa-linkedin-in', link: 'https://www.linkedin.com/in/abdelrahmanelbahnsy/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base%3BfPxex%2FALS7qj1yrt9OK5kw%3D%3D' },
-            { icon: 'fas fa-envelope', link: 'mailto:abdelrahmanelbahnsy3@gmail.com' }
-        ]
-    };
+    const navLinks = React.useMemo(() => {
+        if (!navbarItemsData || navbarItemsData.length === 0) return defaultNavLinks.filter(l => l.id !== 'journey');
+        
+        return navbarItemsData
+            .filter(item => item.href !== '#contact') // Rendered natively
+            .map(item => {
+                const fallbackLink = defaultNavLinks.find(link => link.href === item.href) || {};
+                return {
+                    name: item.label || item.name || fallbackLink.name || 'Untitled',
+                    href: item.href || fallbackLink.href || '#',
+                    id: (item.href ? item.href.replace('#', '') : '') || fallbackLink.id || '',
+                    icon: item.icon || fallbackLink.icon || 'fas fa-circle'
+                };
+            });
+    }, [navbarItemsData]);
 
     const handleNavClick = (id) => {
         setActiveSection(id);

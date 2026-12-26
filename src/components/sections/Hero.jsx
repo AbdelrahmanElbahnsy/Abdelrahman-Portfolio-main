@@ -200,11 +200,11 @@ const Hero = ({ splashDone = true }) => {
             <div className="container px-6 sm:px-8 mx-auto h-full flex flex-col justify-start lg:justify-center">
                 <div className="grid items-center grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)] gap-8 md:gap-12 lg:gap-[clamp(2rem,5vw,5rem)] hero-grid w-full max-w-full min-w-0" dir="ltr">
                     <div className="hero-left flex flex-col justify-center min-w-0 w-full" dir={language === 'ar' ? 'rtl' : 'ltr'}>
-                        <div ref={avatarRef} className="mb-5 flex justify-start">
+                        <div ref={avatarRef} className="mb-6 flex justify-center">
                             <img
                                 src={portrait}
                                 alt={fullName}
-                                className="w-28 h-28 md:w-32 md:h-32 rounded-full object-cover object-top border-2 border-[var(--theme-border-strong)] shadow-[var(--theme-shadow-strong)]"
+                                className="w-40 h-40 sm:w-44 sm:h-44 lg:w-48 lg:h-48 rounded-full object-cover object-top border-2 border-[var(--theme-border-strong)] shadow-[var(--theme-shadow-strong)]"
                                 loading="eager"
                                 fetchPriority="high"
                                 width="256"

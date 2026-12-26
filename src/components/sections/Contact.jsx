@@ -16,6 +16,8 @@ const Contact = () => {
     const [selectedSubject, setSelectedSubject] = useState("");
     const [customSubject, setCustomSubject] = useState("");
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+    const [draft, setDraft] = useState(null);
+    const [mailtoFallback, setMailtoFallback] = useState("");
     const dropdownRef = useRef(null);
 
     useEffect(() => {
@@ -133,6 +135,18 @@ const Contact = () => {
             return;
         }
 
+        const formData = new FormData(formRef.current);
+        const draftValues = {
+            name: formData.get('contact_name_field') || '',
+            email: formData.get('contact_email_field') || '',
+            subject: formData.get('subject') || selectedSubject || '',
+            message: formData.get('message') || '',
+        };
+        setDraft(draftValues);
+        const ownerEmail = channels.find((ch) => ch.label === 'Email')?.value || 'abdelrahmanelbahnsy3@gmail.com';
+        const mailtoBody = `Name: ${draftValues.name}\nEmail: ${draftValues.email}\n\n${draftValues.message}`;
+        setMailtoFallback(`mailto:${ownerEmail}?subject=${encodeURIComponent(draftValues.subject)}&body=${encodeURIComponent(mailtoBody)}`);
+
         setStatus("PROVISIONING");
         setLogLines([]);
 
@@ -169,12 +183,8 @@ const Contact = () => {
                 console.error("EmailJS error message:", error?.message);
                 console.error("EmailJS error raw:", error);
                 setTimeout(() => {
-                    setLogLines(prev => [...prev, { text: `$ ERROR: Failed to send message (${error?.text || 'Unknown Error'}).`, class: "error" }]);
+                    setLogLines(prev => [...prev, { text: `$ ERROR: Failed to send message (${error?.text || 'Unknown Error'}).`, class: "error" }, { text: "$ your message is saved below — send it via your email app instead.", class: "" }]);
                     setStatus("FAILED");
-                    setTimeout(() => {
-                        setStatus("READY");
-                        setLogLines([]);
-                    }, 3000);
                 }, currentDelay + 1000);
             });
     };
@@ -235,11 +245,11 @@ const Contact = () => {
                                             <div className="form-row grid grid-cols-1 md:grid-cols-2 gap-6">
                                                 <div className="form-group">
                                                     <label className="block text-xs font-mono text-[var(--theme-text-secondary)] mb-2 text-left rtl:text-right" dir="auto"><span className="text-[var(--theme-accent)] mr-2 rtl:mr-0 rtl:ml-2" dir="ltr">$</span> {t('Name')}</label>
-                                                    <input type="text" name="contact_name_field" autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} className="w-full bg-transparent border border-[var(--theme-border-strong)] rounded-lg p-3 text-sm text-[var(--theme-text)] focus:border-[var(--theme-accent)] outline-none" placeholder={t('Your full name')} required />
+                                                    <input type="text" name="contact_name_field" autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} className="w-full bg-transparent border border-[var(--theme-border-strong)] rounded-lg p-3 text-sm text-[var(--theme-text)] focus:border-[var(--theme-accent)] outline-none" placeholder={t('Your full name')} defaultValue={draft?.name || ''} required />
                                                 </div>
                                                 <div className="form-group">
                                                     <label className="block text-xs font-mono text-[var(--theme-text-secondary)] mb-2 text-left rtl:text-right" dir="auto"><span className="text-[var(--theme-accent)] mr-2 rtl:mr-0 rtl:ml-2" dir="ltr">$</span> {t('Email')}</label>
-                                                    <input type="email" name="contact_email_field" autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} className="w-full bg-transparent border border-[var(--theme-border-strong)] rounded-lg p-3 text-sm text-[var(--theme-text)] focus:border-[var(--theme-accent)] outline-none" placeholder={t('your@email.com')} required />
+                                                    <input type="email" name="contact_email_field" autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} className="w-full bg-transparent border border-[var(--theme-border-strong)] rounded-lg p-3 text-sm text-[var(--theme-text)] focus:border-[var(--theme-accent)] outline-none" placeholder={t('your@email.com')} defaultValue={draft?.email || ''} required />
                                                 </div>
                                             </div>
                                             <div className="form-group">
@@ -302,7 +312,7 @@ const Contact = () => {
                                             </div>
                                             <div className="form-group">
                                                 <label className="block text-xs font-mono text-[var(--theme-text-secondary)] mb-2 text-left rtl:text-right" dir="auto"><span className="text-[var(--theme-accent)] mr-2 rtl:mr-0 rtl:ml-2" dir="ltr">$</span> {t('Message')}</label>
-                                                <textarea name="message" rows="4" className="w-full bg-transparent border border-[var(--theme-border-strong)] rounded-lg p-3 text-sm text-[var(--theme-text)] focus:border-[var(--theme-accent)] outline-none resize-none" placeholder={t('Tell me about the opportunity...')} required></textarea>
+                                                <textarea name="message" rows="4" className="w-full bg-transparent border border-[var(--theme-border-strong)] rounded-lg p-3 text-sm text-[var(--theme-text)] focus:border-[var(--theme-accent)] outline-none resize-none" placeholder={t('Tell me about the opportunity...')} defaultValue={draft?.message || ''} required></textarea>
                                             </div>
                                             <button type="submit" className="terminal-submit-btn w-full py-4 bg-[var(--theme-accent)] text-[var(--theme-btn-text)] font-black uppercase text-sm rounded-xl flex items-center justify-center gap-3 hover:shadow-[0_0_20px_var(--theme-accent-soft)] transition-all flex-row-reverse rtl:flex-row">
                                                 <i className="fas fa-paper-plane rtl:rotate-180"></i> {t('Send Message')}
@@ -316,6 +326,12 @@ const Contact = () => {
                                                 </div>
                                             ))}
                                             <div className="log-line text-[var(--theme-accent)] animate-pulse">_</div>
+                                            {status === "FAILED" && (
+                                                <div className="flex flex-wrap gap-3 pt-4 font-sans">
+                                                    <a href={mailtoFallback} className="px-4 py-2 bg-[var(--theme-accent)] text-[var(--theme-btn-text)] font-bold rounded-lg text-sm">{t('Send via email app')}</a>
+                                                    <button type="button" onClick={() => { setStatus("READY"); setLogLines([]); }} className="px-4 py-2 border border-[var(--theme-border-strong)] text-[var(--theme-text)] font-bold rounded-lg text-sm">{t('Back to form')}</button>
+                                                </div>
+                                            )}
                                         </div>
                                     )
                                 ) : (

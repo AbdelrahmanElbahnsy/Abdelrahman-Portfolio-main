@@ -91,13 +91,10 @@ These need either a local git push or one approval card per file through
 the GitHub connector (snapshot push cannot delete or rename paths), so
 they are collected here instead of drip-fed:
 
-- **Dashboard folder rename** (`components/Dashboard` → `dashboard`, plus
-  `Layout/`/`Modals/`/`UI/` normalization): one local commit —
-  Not done via snapshot push because the old paths would remain as
-  duplicates. Exact local sequence:
-  `git mv src/components/Dashboard src/components/dashboard`, then
-  `grep -rl "components/Dashboard" src | xargs sed -i 's|components/Dashboard|components/dashboard|g'`,
-  `npm run lint && npm run build`, commit and push.
+- ~~**Dashboard folder rename**~~ — `components/Dashboard` →
+  `components/dashboard` done 2026-12-26 (53 files moved, imports in
+  `src/pages/Admin.jsx` + `src/cms/components/MediaPicker.jsx` updated;
+  inner `Layout/`/`Modals/`/`UI/` kept capitalized).
 - ~~**`src/components/Dashboard/GenericListManager.jsx`**~~ — deleted
   2026-12-26 (`92c149a`) after verifying zero imports.
 - ~~**Docs bulk**~~ — all 156 archived files deleted 2026-12-26.

@@ -1,23 +1,23 @@
 import React, { lazy, Suspense, memo } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
-import AdminLayout from '../components/Dashboard/Layout/AdminLayout';
+import AdminLayout from '../components/dashboard/Layout/AdminLayout';
 
 // Lazy loaded dashboard sections for bundle optimization
-const OverviewDashboard = lazy(() => import('../components/Dashboard/OverviewDashboard'));
-const AnalyticsDashboard = lazy(() => import('../components/Dashboard/AnalyticsDashboard'));
-const ProjectsManager = lazy(() => import('../components/Dashboard/ProjectsManager'));
-const SkillsManager = lazy(() => import('../components/Dashboard/SkillsManager'));
-const AccountCenter = lazy(() => import('../components/Dashboard/AccountCenter'));
-const ContactManager = lazy(() => import('../components/Dashboard/ContactManager'));
-const FeatureUnavailable = lazy(() => import('../components/Dashboard/FeatureUnavailable'));
-const HeroManager = lazy(() => import('../components/Dashboard/HeroManager'));
-const AboutManager = lazy(() => import('../components/Dashboard/AboutManager'));
-const JourneyManager = lazy(() => import('../components/Dashboard/JourneyManager'));
-const CertificationsManager = lazy(() => import('../components/Dashboard/CertificationsManager'));
-const SocialsManager = lazy(() => import('../components/Dashboard/SocialsManager'));
-const NavbarManager = lazy(() => import('../components/Dashboard/NavbarManager'));
-const SettingsManager = lazy(() => import('../components/Dashboard/SettingsManager'));
-const MediaManager = lazy(() => import('../components/Dashboard/MediaManager'));
+const OverviewDashboard = lazy(() => import('../components/dashboard/OverviewDashboard'));
+const AnalyticsDashboard = lazy(() => import('../components/dashboard/AnalyticsDashboard'));
+const ProjectsManager = lazy(() => import('../components/dashboard/ProjectsManager'));
+const SkillsManager = lazy(() => import('../components/dashboard/SkillsManager'));
+const AccountCenter = lazy(() => import('../components/dashboard/AccountCenter'));
+const ContactManager = lazy(() => import('../components/dashboard/ContactManager'));
+const FeatureUnavailable = lazy(() => import('../components/dashboard/FeatureUnavailable'));
+const HeroManager = lazy(() => import('../components/dashboard/HeroManager'));
+const AboutManager = lazy(() => import('../components/dashboard/AboutManager'));
+const JourneyManager = lazy(() => import('../components/dashboard/JourneyManager'));
+const CertificationsManager = lazy(() => import('../components/dashboard/CertificationsManager'));
+const SocialsManager = lazy(() => import('../components/dashboard/SocialsManager'));
+const NavbarManager = lazy(() => import('../components/dashboard/NavbarManager'));
+const SettingsManager = lazy(() => import('../components/dashboard/SettingsManager'));
+const MediaManager = lazy(() => import('../components/dashboard/MediaManager'));
 
 const SectionSkeleton = () => (
   <div className="w-full space-y-6 animate-pulse">

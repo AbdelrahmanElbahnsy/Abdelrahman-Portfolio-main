@@ -126,7 +126,7 @@ Firebase Authentication handles identity; the Firestore `admins/{uid}` document 
 │   │   ├── sections/         # Public page sections (Hero, About, Projects, …)
 │   │   ├── layout/           # Public Navbar / Footer
 │   │   ├── ui/               # Public shared widgets
-│   │   └── Dashboard/        # AdminOS managers (+ feature subfolders)
+│   │   └── dashboard/        # AdminOS managers (+ feature subfolders)
 │   ├── cms/                  # CMS engine: hooks, crudService, schemas, validators
 │   ├── context/              # Appearance, visitor preferences, dashboard state
 │   ├── i18n/                 # EN/AR language context

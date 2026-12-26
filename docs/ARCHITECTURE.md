@@ -14,7 +14,7 @@ Data lives in Firestore; `api/` holds Vercel serverless functions
 | `components/sections/` | Public page sections (Hero, About, Skills, Projects, Journey, Certifications, Contact, Toolchain). Read Firestore via shared hooks; fall back to `data/portfolioData.js`. |
 | `components/layout/` | Public Navbar/Footer. |
 | `components/ui/` | Public shared widgets (ProjectCard/Modal, AirplaneSocial, AnimatedBackground, SplashScreen, PortfolioGate, …). |
-| `components/Dashboard/` | AdminOS managers. Large managers are split into feature subfolders (below). |
+| `components/dashboard/` | AdminOS managers. Large managers are split into feature subfolders (below). |
 | `cms/` | CMS engine: `hooks/` (`useFirestoreCrud`, `useFirestoreSingleDoc`, `useImageUpload`), `services/crudService.js` (shared listeners/cache), `schemas/`, `validators/`, `components/` (ConfirmDeleteDialog, ImageUploader, MediaPicker). |
 | `context/`, `i18n/` | Appearance, visitor preferences, dashboard state, language (EN/AR). |
 | `hooks/`, `utils/`, `services/` | Small shared hooks/utilities; `services/firebase.js` is the Firebase app init. |
@@ -49,7 +49,7 @@ Convention for new splits: constants/helpers (non-components) go in
 ## Admin UI system
 
 There is one admin UI approach: manager-local Tailwind components, the
-shared `components/Dashboard/UI/FormFields.jsx` (`SectionHeader`,
+shared `components/dashboard/UI/FormFields.jsx` (`SectionHeader`,
 `InputField`, `PageSection` — two preserved visual variants:
 `bordered`/`translucent` and `line`/`solid`), plus the three shared
 `cms/components` above. The former parallel systems were
@@ -65,9 +65,8 @@ into `cms/components`) when that file is next touched.
    Socials, Journey, Skills, Media variants; Navbar uses the shared
    `cms/components/ConfirmDeleteDialog`). The variants differ in props and
    copy, so extraction needs a per-manager visual check.
-2. Folder naming: `components/Dashboard` (capital, plus `Layout/`,
-   `Modals/`, `UI/` inside it) vs lowercase siblings. Renaming is
-   mechanical but the GitHub snapshot push cannot delete the old paths —
-   it needs one local `git mv` commit (see CLEANUP-STATUS.md).
+2. Folder naming: `components/dashboard` is lowercase like its siblings
+   (renamed 2026-12-26); `Layout/`, `Modals/`, `UI/` inside it remain
+   capitalized.
 3. `data/portfolioData.js` fallback can drift from Firestore content;
    treat Firestore as source of truth.

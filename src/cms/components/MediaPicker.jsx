@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { UploadCloud, Image as ImageIcon, X, Loader2 } from 'lucide-react';
-import MediaPickerModal from '../../components/Dashboard/MediaPickerModal';
+import MediaPickerModal from '../../components/dashboard/MediaPickerModal';
 import { useImageUpload } from '../hooks/useImageUpload';
 import toast from 'react-hot-toast';
 

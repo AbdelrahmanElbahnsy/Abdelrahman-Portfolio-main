@@ -109,8 +109,10 @@ const JourneyManager = () => {
   const handleSave = async (formData) => {
     setIsSaving(true);
     try {
-      const payload = { ...formData };
-      
+      // The editor spreads the whole document into formData; never write
+      // the document id or timestamps back as fields.
+      const { id: _docId, createdAt: _createdAt, updatedAt: _updatedAt, ...payload } = formData;
+
       // Auto-assign order if new and not provided
       if (!editingExperience && (!payload.order || payload.order === '')) {
         let maxOrder = 0;

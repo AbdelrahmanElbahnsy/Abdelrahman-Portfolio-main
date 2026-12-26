@@ -1,8 +1,32 @@
 rules_version = '2';
 
+// Firestore security rules — portfolio CMS (AdminOS).
+//
+// Hardened 2026-12-26 (cleanup Batch C): every collection now validates the
+// full document shape with keys().hasOnly(...) in addition to the existing
+// RBAC + per-field type checks, so an editor account cannot stash arbitrary
+// fields in content documents.
+//
+// IMPORTANT — read before deploying (see docs/FIRESTORE-DEPLOY.md):
+// * These rules live in the repo only until they are deployed from the
+//   Firebase Console / CLI. Editing this file changes nothing live.
+// * request.resource.data is the COMPLETE document after the write (merge
+//   sets and updateDoc included), so each hasOnly list must contain every
+//   field a document may legitimately already carry — schema fields
+//   (src/cms/schemas/index.js), fields AdminOS managers write, the
+//   createdAt/updatedAt timestamps crudService stamps on every write, and
+//   legacy fields the public site still reads (marked "legacy" below).
+//   Removing a legacy entry before the stored documents are cleaned up
+//   would make those documents impossible to update from AdminOS.
+// * 'order' is a number in every collection EXCEPT journey, whose stored
+//   values are zero-padded strings ("01", "02", ...) written by
+//   JourneyManager. Journey therefore accepts number|string until the
+//   stored data is migrated; the client sorts both forms numerically
+//   (crudService.sortByOrderField).
+
 service cloud.firestore {
   match /databases/{database}/documents {
-    
+
     // ─── ROLE-BASED ACCESS CONTROL (RBAC) FUNCTIONS ──────────────────────────
 
     function isAuthenticated() {
@@ -42,12 +66,22 @@ service cloud.firestore {
     function isValidNumber(data, field) { return !(field in data) || isNumberSafe(data[field]); }
     function isValidBool(data, field)   { return !(field in data) || isBoolSafe(data[field]); }
     function isValidList(data, field)   { return !(field in data) || isListSafe(data[field]); }
+    function isValidTimestamp(data, field) {
+      return !(field in data) || data[field] is timestamp;
+    }
+    // crudService stamps createdAt on create and updatedAt on set/update.
+    function validTimestamps(data) {
+      return isValidTimestamp(data, 'createdAt')
+        && isValidTimestamp(data, 'updatedAt');
+    }
 
     // Required field type validators (field must exist AND have correct type)
     function requiredString(data, field) { return (field in data) && isStringSafe(data[field]); }
 
 
     // ─── ADMINS & USERS COLLECTION ───────────────────────────────────────────
+    // Role documents are written only by the serverless API (Admin SDK,
+    // which bypasses rules); clients can never write them.
     match /admins/{userId} {
       allow read: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
       allow write: if false;
@@ -58,6 +92,13 @@ service cloud.firestore {
     match /hero/{document=**} {
       allow read: if true;
       allow create, update: if isEditor()
+        && request.resource.data.keys().hasOnly([
+          'firstName', 'lastName', 'badge', 'roles', 'description', 'portrait',
+          'cvUrl', 'availabilityStatus', 'cta1', 'cta2',
+          'availabilityStatusAr', // legacy: read by Footer, not written by AdminOS
+          'createdAt', 'updatedAt'
+        ])
+        && validTimestamps(request.resource.data)
         && isValidString(request.resource.data, 'firstName')
         && isValidString(request.resource.data, 'lastName')
         && isValidString(request.resource.data, 'badge')
@@ -66,6 +107,7 @@ service cloud.firestore {
         && isValidString(request.resource.data, 'portrait')
         && isValidString(request.resource.data, 'cvUrl')
         && isValidString(request.resource.data, 'availabilityStatus')
+        && isValidString(request.resource.data, 'availabilityStatusAr')
         && isValidString(request.resource.data, 'cta1')
         && isValidString(request.resource.data, 'cta2');
       allow delete: if isEditor();
@@ -74,18 +116,37 @@ service cloud.firestore {
     match /about/{document=**} {
       allow read: if true;
       allow create, update: if isEditor()
+        && request.resource.data.keys().hasOnly([
+          'title', 'subtitle', 'lead', 'paragraphsJson', 'badgesJson',
+          'terminalItemsJson',
+          // legacy Arabic variants read by the About section
+          'titleAr', 'subtitleAr', 'leadAr', 'paragraphsAr',
+          'createdAt', 'updatedAt'
+        ])
+        && validTimestamps(request.resource.data)
         && isValidString(request.resource.data, 'title')
         && isValidString(request.resource.data, 'subtitle')
         && isValidString(request.resource.data, 'lead')
         && isValidString(request.resource.data, 'paragraphsJson')
         && isValidString(request.resource.data, 'badgesJson')
-        && isValidString(request.resource.data, 'terminalItemsJson');
+        && isValidString(request.resource.data, 'terminalItemsJson')
+        && isValidString(request.resource.data, 'titleAr')
+        && isValidString(request.resource.data, 'subtitleAr')
+        && isValidString(request.resource.data, 'leadAr')
+        && (!('paragraphsAr' in request.resource.data)
+          || request.resource.data.paragraphsAr is list
+          || request.resource.data.paragraphsAr is string);
       allow delete: if isEditor();
     }
 
     match /skills/{document=**} {
       allow read: if true;
       allow create, update: if isEditor()
+        && request.resource.data.keys().hasOnly([
+          'name', 'category', 'categoryIcon', 'circularSub', 'percent',
+          'order', 'isCircular', 'createdAt', 'updatedAt'
+        ])
+        && validTimestamps(request.resource.data)
         && isValidString(request.resource.data, 'name')
         && isValidString(request.resource.data, 'category')
         && isValidString(request.resource.data, 'categoryIcon')
@@ -99,8 +160,22 @@ service cloud.firestore {
     match /journey/{document=**} {
       allow read: if true;
       allow create, update: if isEditor()
+        && request.resource.data.keys().hasOnly([
+          'title', 'order', 'company', 'organization', 'description', 'date',
+          'badge', 'technologies', 'status', 'icon', 'color',
+          // legacy: Arabic variants + phase alias read by the Journey
+          // section; 'id' was copied into stored docs by an older editor
+          // that spread the whole document into the write payload
+          'titleAr', 'descriptionAr', 'phase', 'id',
+          'createdAt', 'updatedAt'
+        ])
+        && validTimestamps(request.resource.data)
         && isValidString(request.resource.data, 'title')
-        && isValidString(request.resource.data, 'order')
+        // order: number|string — stored journey docs use "01"-style strings
+        // (see header). Tighten to number after the data migration.
+        && (!('order' in request.resource.data)
+          || request.resource.data.order is number
+          || request.resource.data.order is string)
         && isValidString(request.resource.data, 'company')
         && isValidString(request.resource.data, 'organization')
         && isValidString(request.resource.data, 'description')
@@ -109,38 +184,81 @@ service cloud.firestore {
         && isValidString(request.resource.data, 'technologies')
         && isValidString(request.resource.data, 'status')
         && isValidString(request.resource.data, 'icon')
-        && isValidString(request.resource.data, 'color');
+        && isValidString(request.resource.data, 'color')
+        && isValidString(request.resource.data, 'titleAr')
+        && isValidString(request.resource.data, 'descriptionAr')
+        && isValidString(request.resource.data, 'id')
+        && (!('phase' in request.resource.data)
+          || request.resource.data.phase is number
+          || request.resource.data.phase is string);
       allow delete: if isEditor();
     }
 
     match /projects/{document=**} {
       allow read: if true;
       allow create, update: if isEditor()
+        && request.resource.data.keys().hasOnly([
+          'title', 'description', 'github', 'live', 'image', 'status',
+          'technologies', 'order',
+          // legacy link/tag aliases still read by projectUtils /
+          // projectTechnologies; AdminOS writes only github/live/technologies
+          'githubLink', 'githubUrl', 'repo', 'repository',
+          'liveLink', 'liveUrl', 'demo', 'tags',
+          'createdAt', 'updatedAt'
+        ])
+        && validTimestamps(request.resource.data)
         && isValidString(request.resource.data, 'title')
         && isValidString(request.resource.data, 'description')
         && isValidString(request.resource.data, 'github')
         && isValidString(request.resource.data, 'live')
         && isValidString(request.resource.data, 'image')
         && isValidString(request.resource.data, 'status')
-        && isValidString(request.resource.data, 'technologies');
+        // technologies: AdminOS writes a comma-separated string; older
+        // documents may hold a list (normalizeProjectTechnologies reads both)
+        && (!('technologies' in request.resource.data)
+          || request.resource.data.technologies is string
+          || request.resource.data.technologies is list)
+        && isValidNumber(request.resource.data, 'order')
+        && isValidString(request.resource.data, 'githubLink')
+        && isValidString(request.resource.data, 'githubUrl')
+        && isValidString(request.resource.data, 'repo')
+        && isValidString(request.resource.data, 'repository')
+        && isValidString(request.resource.data, 'liveLink')
+        && isValidString(request.resource.data, 'liveUrl')
+        && isValidString(request.resource.data, 'demo')
+        && (!('tags' in request.resource.data)
+          || request.resource.data.tags is string
+          || request.resource.data.tags is list);
       allow delete: if isEditor();
     }
 
     match /certifications/{document=**} {
       allow read: if true;
       allow create, update: if isEditor()
+        && request.resource.data.keys().hasOnly([
+          'title', 'issuer', 'link', 'icon', 'date', 'order',
+          'titleAr', 'issuerAr', // legacy Arabic variants read by the section
+          'createdAt', 'updatedAt'
+        ])
+        && validTimestamps(request.resource.data)
         && isValidString(request.resource.data, 'title')
         && isValidString(request.resource.data, 'issuer')
         && isValidString(request.resource.data, 'link')
         && isValidString(request.resource.data, 'icon')
         && isValidString(request.resource.data, 'date')
-        && isValidNumber(request.resource.data, 'order');
+        && isValidNumber(request.resource.data, 'order')
+        && isValidString(request.resource.data, 'titleAr')
+        && isValidString(request.resource.data, 'issuerAr');
       allow delete: if isEditor();
     }
 
     match /socials/{document=**} {
       allow read: if true;
       allow create, update: if isEditor()
+        && request.resource.data.keys().hasOnly([
+          'platform', 'url', 'icon', 'order', 'createdAt', 'updatedAt'
+        ])
+        && validTimestamps(request.resource.data)
         && isValidString(request.resource.data, 'platform')
         && isValidString(request.resource.data, 'url')
         && isValidString(request.resource.data, 'icon')
@@ -151,6 +269,11 @@ service cloud.firestore {
     match /contact/{document=**} {
       allow read: if true;
       allow create, update: if isEditor()
+        && request.resource.data.keys().hasOnly([
+          'email', 'phone', 'location', 'emails', 'phones', 'locations',
+          'createdAt', 'updatedAt'
+        ])
+        && validTimestamps(request.resource.data)
         && isValidString(request.resource.data, 'email')
         && isValidString(request.resource.data, 'phone')
         && isValidString(request.resource.data, 'location')
@@ -163,15 +286,30 @@ service cloud.firestore {
     match /navbarItems/{document=**} {
       allow read: if true;
       allow create, update: if isEditor()
+        && request.resource.data.keys().hasOnly([
+          'label', 'href', 'order',
+          'labelAr', 'nameAr', // legacy Arabic variants read by Navbar
+          'createdAt', 'updatedAt'
+        ])
+        && validTimestamps(request.resource.data)
         && isValidString(request.resource.data, 'label')
         && isValidString(request.resource.data, 'href')
-        && isValidNumber(request.resource.data, 'order');
+        && isValidNumber(request.resource.data, 'order')
+        && isValidString(request.resource.data, 'labelAr')
+        && isValidString(request.resource.data, 'nameAr');
       allow delete: if isEditor();
     }
 
     match /profile/{document=**} {
       allow read: if true;
       allow create, update: if isEditor()
+        && request.resource.data.keys().hasOnly([
+          'fullName', 'firstName', 'lastName', 'bio', 'email', 'github',
+          'linkedin', 'resumeUrl', 'avatar', 'fullNameAr', 'firstNameAr',
+          'lastNameAr', 'footerTagline', 'footerTaglineAr',
+          'createdAt', 'updatedAt'
+        ])
+        && validTimestamps(request.resource.data)
         && isValidString(request.resource.data, 'fullName')
         && isValidString(request.resource.data, 'firstName')
         && isValidString(request.resource.data, 'lastName')
@@ -189,20 +327,43 @@ service cloud.firestore {
       allow delete: if isEditor();
     }
 
+    // Two documents: settings/general (SettingsManager) and
+    // settings/appearance (AppearanceManager). The allowlist is the union
+    // of both payloads.
     match /settings/{docId} {
       allow read: if true;
       allow create, update: if isEditor()
         && (docId in ['appearance', 'general'])
+        && request.resource.data.keys().hasOnly([
+          // settings/general
+          'siteTitle', 'siteDescription', 'theme', 'portfolioEnabled',
+          // settings/appearance
+          'language', 'primaryColor', 'backgroundColor', 'surfaceColor',
+          'textColor',
+          'createdAt', 'updatedAt'
+        ])
+        && validTimestamps(request.resource.data)
         && isValidString(request.resource.data, 'siteTitle')
         && isValidString(request.resource.data, 'siteDescription')
         && isValidString(request.resource.data, 'theme')
-        && isValidBool(request.resource.data, 'portfolioEnabled');
+        && isValidBool(request.resource.data, 'portfolioEnabled')
+        && isValidString(request.resource.data, 'language')
+        && isValidString(request.resource.data, 'primaryColor')
+        && isValidString(request.resource.data, 'backgroundColor')
+        && isValidString(request.resource.data, 'surfaceColor')
+        && isValidString(request.resource.data, 'textColor');
     }
 
     // ─── MEDIA LIBRARY ───────────────────────────────────────────────────────
     match /media/{document=**} {
       allow read: if isAuthenticated();
       allow create, update: if isEditor()
+        && request.resource.data.keys().hasOnly([
+          'url', 'publicId', 'format', 'bytes', 'width', 'height',
+          'originalFilename', 'resourceType', 'uploadedBy',
+          'createdAt', 'updatedAt'
+        ])
+        && validTimestamps(request.resource.data)
         && isValidString(request.resource.data, 'url')
         && isValidString(request.resource.data, 'publicId')
         && isValidString(request.resource.data, 'format')
@@ -228,10 +389,14 @@ service cloud.firestore {
     // ─── INTERNAL AUDIT TRAIL ────────────────────────────────────────────────
     match /activityLog/{document=**} {
       allow create: if isAuthenticated()
+        && request.resource.data.keys().hasOnly([
+          'type', 'collectionName', 'documentId', 'title', 'timestamp'
+        ])
         && requiredString(request.resource.data, 'type')
         && requiredString(request.resource.data, 'collectionName')
         && requiredString(request.resource.data, 'documentId')
-        && requiredString(request.resource.data, 'title');
+        && requiredString(request.resource.data, 'title')
+        && isValidTimestamp(request.resource.data, 'timestamp');
       allow read, update, delete: if isAdmin();
     }
 

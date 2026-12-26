@@ -7,6 +7,13 @@ const OWNER_EMAILS = (process.env.OWNER_EMAILS || "")
   .map(email => email.trim().toLowerCase())
   .filter(Boolean);
 
+// Roles assignable through user management. 'owner' is never assignable here:
+// it comes only from the OWNER_EMAILS allowlist (see verifyTokenAndRole).
+const ASSIGNABLE_ROLES = ['admin', 'editor', 'viewer'];
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const isNonEmptyString = (value, maxLength) =>
+  typeof value === 'string' && value.trim().length > 0 && value.length <= maxLength;
+
 // Helper to initialize and retrieve Firebase Admin securely
 const initFirebaseAdmin = () => {
   if (getApps().length === 0) {
@@ -40,7 +47,7 @@ const verifyTokenAndRole = async (req, db, auth) => {
   let decodedToken;
   try {
     decodedToken = await auth.verifyIdToken(authHeader.split('Bearer ')[1]);
-  } catch (err) {
+  } catch {
     throw new Error('Unauthorized');
   }
   
@@ -52,7 +59,7 @@ const verifyTokenAndRole = async (req, db, auth) => {
   let adminDoc;
   try {
     adminDoc = await db.collection('admins').doc(decodedToken.uid).get();
-  } catch (err) {
+  } catch {
     throw new Error('Firestore lookup failed');
   }
 
@@ -98,6 +105,7 @@ export default async function handler(req, res) {
   }
   
   res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS,PATCH,DELETE,POST');
+  res.setHeader('Cache-Control', 'no-store');
   res.setHeader('Access-Control-Allow-Headers', 'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization');
 
   if (req.method === 'OPTIONS') return res.status(200).json({ success: true });
@@ -170,12 +178,15 @@ export default async function handler(req, res) {
 
       const { email, password, displayName, role } = req.body || {};
 
-      if (!email || !password || !role) {
-        return res.status(400).json({ success: false, error: { message: 'Invalid request fields' } });
-      }
-
       if (role === 'owner') {
         return res.status(403).json({ success: false, error: { message: 'Owner role cannot be assigned through User Management.' } });
+      }
+
+      if (!isNonEmptyString(email, 254) || !EMAIL_PATTERN.test(email.trim())
+        || typeof password !== 'string' || password.length < 6 || password.length > 128
+        || (displayName !== undefined && (typeof displayName !== 'string' || displayName.length > 100))
+        || !ASSIGNABLE_ROLES.includes(role)) {
+        return res.status(400).json({ success: false, error: { message: 'Invalid request fields' } });
       }
 
       if (caller.role === 'admin' && role === 'admin') {
@@ -184,12 +195,17 @@ export default async function handler(req, res) {
 
       let userRecord;
       try {
-        userRecord = await auth.createUser({ email, password, displayName: displayName || '' });
+        userRecord = await auth.createUser({ email: email.trim(), password, displayName: displayName || '' });
         await db.collection('admins').doc(userRecord.uid).set({
           role,
           createdAt: FieldValue.serverTimestamp(),
         });
       } catch (err) {
+        // Roll back the Auth user if the role document could not be written,
+        // so a failed create never leaves an orphan account behind.
+        if (userRecord?.uid && err?.code !== 'auth/email-already-exists') {
+          await auth.deleteUser(userRecord.uid).catch(() => {});
+        }
         console.error('API Diagnostic Error [createUser]:', err);
         if (err?.code === 'auth/email-already-exists') {
           return res.status(409).json({ success: false, error: { message: 'Duplicate email' } });
@@ -207,7 +223,15 @@ export default async function handler(req, res) {
       }
 
       const { uid, role, disabled, displayName } = req.body || {};
-      if (!uid) return res.status(400).json({ success: false, error: { message: 'User ID is required' } });
+      if (!isNonEmptyString(uid, 128)) return res.status(400).json({ success: false, error: { message: 'User ID is required' } });
+      if ((role !== undefined && role !== 'owner' && !ASSIGNABLE_ROLES.includes(role))
+        || (disabled !== undefined && typeof disabled !== 'boolean')
+        || (displayName !== undefined && (typeof displayName !== 'string' || displayName.length > 100))) {
+        return res.status(400).json({ success: false, error: { message: 'Invalid request fields' } });
+      }
+      if (disabled === true && caller.uid === uid) {
+        return res.status(403).json({ success: false, error: { message: 'You cannot disable your own account' } });
+      }
 
       let targetDoc, targetAuthRecord;
       try {
@@ -240,6 +264,10 @@ export default async function handler(req, res) {
         if (targetRole === 'admin' && caller.uid !== uid) {
            return res.status(403).json({ success: false, error: { message: 'Admins cannot modify other Admins' } });
         }
+        // Same rule as POST: admins cannot grant the admin role.
+        if (role === 'admin' && targetRole !== 'admin') {
+           return res.status(403).json({ success: false, error: { message: 'Admins cannot grant the Admin role' } });
+        }
       }
       // -----------------------------
 
@@ -268,8 +296,11 @@ export default async function handler(req, res) {
         return res.status(403).json({ success: false, error: { message: 'Forbidden' } });
       }
 
-      const { uid } = req.query || {}; 
-      if (!uid) return res.status(400).json({ success: false, error: { message: 'User ID is required' } });
+      const { uid } = req.query || {};
+      if (!isNonEmptyString(uid, 128)) return res.status(400).json({ success: false, error: { message: 'User ID is required' } });
+      if (caller.uid === uid) {
+        return res.status(403).json({ success: false, error: { message: 'You cannot delete your own account' } });
+      }
 
       let targetDoc, targetAuthRecord;
       try {
@@ -307,6 +338,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ success: true, message: 'User deleted successfully' });
     }
 
+    res.setHeader('Allow', 'GET, POST, PATCH, DELETE, OPTIONS');
     return res.status(405).json({ success: false, error: { message: 'Method not allowed' } });
 
   } catch (error) {

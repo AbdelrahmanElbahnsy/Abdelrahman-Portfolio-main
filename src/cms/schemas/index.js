@@ -1,3 +1,9 @@
+// CMS collection schemas. These mirror firestore.rules: the rules validate
+// exactly these fields (plus createdAt/updatedAt, stamped by crudService on
+// every write, and legacy fields marked in the rules). Keep the two in sync
+// when adding a field. 'order' is a number everywhere except journey, whose
+// stored values are zero-padded strings ("01") — see firestore.rules header.
+
 export const heroSchema = {
   collectionName: 'hero',
   docId: 'main',
@@ -40,9 +46,12 @@ export const projectsSchema = {
     { name: 'title', label: 'Title', type: 'text', required: true },
     { name: 'description', label: 'Description', type: 'textarea', required: true },
     { name: 'image', label: 'Project Image', type: 'image' },
-    { name: 'technologies', label: 'Technologies', type: 'array' }, // Custom array or tag input
+    // AdminOS writes technologies as a comma-separated string; older
+    // documents may hold a list. Rules accept both.
+    { name: 'technologies', label: 'Technologies (Comma separated)', type: 'text' },
     { name: 'github', label: 'GitHub URL', type: 'url' },
     { name: 'live', label: 'Live URL', type: 'url' },
+    { name: 'status', label: 'Status (published / draft)', type: 'text' },
     { name: 'order', label: 'Display Order', type: 'number' }
   ]
 };
@@ -72,6 +81,8 @@ export const journeySchema = {
     { name: 'organization', label: 'Organization', type: 'text' },
     { name: 'description', label: 'Description', type: 'textarea' },
     { name: 'date', label: 'Date', type: 'text' },
+    // Stored as a zero-padded string ("01"); rules accept number|string
+    // until the data is migrated to numbers like every other collection.
     { name: 'order', label: 'Order / Phase Number (e.g. 01)', type: 'text', required: true },
     { name: 'badge', label: 'Badge', type: 'text' },
     { name: 'technologies', label: 'Technologies (Comma separated)', type: 'text' },
@@ -89,6 +100,7 @@ export const certificationsSchema = {
     { name: 'title', label: 'Certificate Title', type: 'text', required: true },
     { name: 'issuer', label: 'Issuing Organization', type: 'text', required: true },
     { name: 'link', label: 'Credential URL', type: 'url' },
+    { name: 'icon', label: 'Icon', type: 'text' },
     { name: 'date', label: 'Issue Date', type: 'date' },
     { name: 'order', label: 'Display Order', type: 'number' }
   ]
@@ -146,7 +158,58 @@ export const mediaSchema = {
     { name: 'width', label: 'Width', type: 'number' },
     { name: 'height', label: 'Height', type: 'number' },
     { name: 'originalFilename', label: 'Original Filename', type: 'text' },
-    { name: 'resourceType', label: 'Resource Type', type: 'text' }
+    { name: 'resourceType', label: 'Resource Type', type: 'text' },
+    { name: 'uploadedBy', label: 'Uploaded By (uid)', type: 'text' }
+  ]
+};
+
+export const navbarItemsSchema = {
+  collectionName: 'navbarItems',
+  title: 'Navbar Items',
+  isSingleDoc: false,
+  fields: [
+    { name: 'label', label: 'Label', type: 'text', required: true },
+    { name: 'href', label: 'Link', type: 'text', required: true },
+    { name: 'order', label: 'Display Order', type: 'number' }
+  ]
+};
+
+export const profileSchema = {
+  collectionName: 'profile',
+  docId: 'main',
+  title: 'Profile',
+  isSingleDoc: true,
+  fields: [
+    { name: 'fullName', label: 'Full Name', type: 'text' },
+    { name: 'firstName', label: 'First Name', type: 'text' },
+    { name: 'lastName', label: 'Last Name', type: 'text' },
+    { name: 'bio', label: 'Bio', type: 'textarea' },
+    { name: 'email', label: 'Email', type: 'email' },
+    { name: 'github', label: 'GitHub URL', type: 'url' },
+    { name: 'linkedin', label: 'LinkedIn URL', type: 'url' },
+    { name: 'resumeUrl', label: 'Resume URL', type: 'url' },
+    { name: 'avatar', label: 'Avatar', type: 'image' },
+    { name: 'fullNameAr', label: 'Full Name (Arabic)', type: 'text' },
+    { name: 'firstNameAr', label: 'First Name (Arabic)', type: 'text' },
+    { name: 'lastNameAr', label: 'Last Name (Arabic)', type: 'text' },
+    { name: 'footerTagline', label: 'Footer Tagline', type: 'text' },
+    { name: 'footerTaglineAr', label: 'Footer Tagline (Arabic)', type: 'text' }
+  ]
+};
+
+// settings/appearance — written by AppearanceManager (settingsSchema above
+// is settings/general, written by SettingsManager).
+export const appearanceSchema = {
+  collectionName: 'settings',
+  docId: 'appearance',
+  title: 'Appearance Settings',
+  isSingleDoc: true,
+  fields: [
+    { name: 'language', label: 'Language', type: 'text' },
+    { name: 'primaryColor', label: 'Primary Color', type: 'text' },
+    { name: 'backgroundColor', label: 'Background Color', type: 'text' },
+    { name: 'surfaceColor', label: 'Surface Color', type: 'text' },
+    { name: 'textColor', label: 'Text Color', type: 'text' }
   ]
 };
 
@@ -160,5 +223,8 @@ export const schemas = {
   contact: contactSchema,
   socialLinks: socialLinksSchema,
   settings: settingsSchema,
+  appearance: appearanceSchema,
   media: mediaSchema,
+  navbarItems: navbarItemsSchema,
+  profile: profileSchema,
 };

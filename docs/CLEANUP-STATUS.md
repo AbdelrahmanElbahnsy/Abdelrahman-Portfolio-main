@@ -91,13 +91,13 @@ Kept: `ARCHITECTURE.md`, `FIRESTORE-DEPLOY.md`, `CLEANUP-STATUS.md`,
 `docs/assets/*.png` (README showcase images).
 
 10 more files were deleted after Batch D (through `8c13ad3`). The
-remaining **138 files (~13.7 MB)** are listed below (minus the 10
+remaining **125 files (~13.6 MB)** are listed below (minus the 10
 deleted). They were not
 deleted one-by-one because each deletion through the GitHub connector needs
 its own approval card. To remove them all in one commit from a local clone:
 
 ```bash
-git rm -r docs/screenshots docs/history docs/audits docs/scratch
+git rm -r docs/screenshots docs/history docs/scratch
 git commit -m "chore: remove archived audit screenshots and history dumps"
 git push
 ```
@@ -269,17 +269,19 @@ they are collected here instead of drip-fed:
 
 - **Dashboard folder rename** (`components/Dashboard` → `dashboard`, plus
   `Layout/`/`Modals/`/`UI/` normalization): one local commit —
-  `git mv src/components/Dashboard src/components/dashboard` + import
-  updates + build. Not done via snapshot push because the old paths
-  would remain as duplicates.
-- **`src/components/Dashboard/GenericListManager.jsx`** is no longer
-  imported anywhere; delete it with the docs bulk if schema-driven
-  generic CRUD is not wanted back.
-- **Docs bulk**: 138 archived files (~13.7 MB) remain under
+  Not done via snapshot push because the old paths would remain as
+  duplicates. Exact local sequence:
+  `git mv src/components/Dashboard src/components/dashboard`, then
+  `grep -rl "components/Dashboard" src | xargs sed -i 's|components/Dashboard|components/dashboard|g'`,
+  `npm run lint && npm run build`, commit and push.
+- ~~**`src/components/Dashboard/GenericListManager.jsx`**~~ — deleted
+  2026-12-26 (`92c149a`) after verifying zero imports.
+- **Docs bulk**: 125 archived files (~13.6 MB) remain under
   `docs/screenshots|history|audits|scratch`; one local
   `git rm -r` commit (command above).
 - **CI workflow**: manual paste still pending — see `CI-SETUP.md`
   (GitHub App lacks the `workflows` permission).
-- Firestore: deploy hardened rules, export data, migrate `journey.order`
-  strings to numbers, review `admins`/Auth users — checklist in
-  `FIRESTORE-DEPLOY.md`. **Pending Firebase Console sign-in.**
+- Firestore: hardened rules were deployed via Firebase Console and
+  verified live 2026-12-26. Remaining optional: export data, migrate
+  `journey.order` strings to numbers, review `admins`/Auth users —
+  checklist in `FIRESTORE-DEPLOY.md`.

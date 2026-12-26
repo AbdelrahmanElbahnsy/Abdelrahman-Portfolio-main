@@ -145,7 +145,7 @@ Firebase Authentication handles identity; the Firestore `admins/{uid}` document 
 ## 🛠️ Local Development
 
 ### Requirements
-- Node.js 20+ (CI uses Node 22)
+- Node.js 20+ (CI workflow uses Node 22)
 - A Firebase project (Auth + Firestore) for live data — the app builds and renders fallback content without one
 - Cloudinary + EmailJS accounts for media uploads / contact form (optional for UI work)
 
@@ -194,7 +194,7 @@ npm run build   # production build to dist/
 
 - **Site + API:** Vercel, connected to this repo's `main` branch. Every push to `main` builds (`npm run build`) and deploys the SPA plus `api/` serverless functions. Set all environment variables above in Vercel → Project → Settings → Environment Variables (server secrets included). `vercel.json` handles SPA rewrites and security headers.
 - **Firestore rules:** **not** deployed by Vercel or CI. Deploy manually from the Firebase Console or CLI — see [`docs/FIRESTORE-DEPLOY.md`](./docs/FIRESTORE-DEPLOY.md).
-- **CI:** GitHub Actions (`.github/workflows/ci.yml`) runs `npm ci`, lint, and a production build on every push/PR to `main`. The build uses placeholder `VITE_*` values; no secrets are needed in CI.
+- **CI:** a GitHub Actions workflow (`npm ci` + strict lint + production build with placeholder `VITE_*` values, no secrets) is ready in [`docs/CI-SETUP.md`](./docs/CI-SETUP.md) — one manual paste into `.github/workflows/ci.yml` is still needed because the automation GitHub App lacks the `workflows` permission.
 
 ---
 

@@ -24,8 +24,13 @@ the owner's Firebase Console sign-in — see
 - **Batch D — quality:** ESLint 171 problems → **0 errors** (below),
   dependency audit (no removals — every runtime dep is used;
   `@tsparticles/engine` is a peer of `@tsparticles/react`), README rewrite,
-  CI workflow (`.github/workflows/ci.yml`: `npm ci` + strict lint + build),
-  and deletion of the 12 largest archived audit screenshots (~4.9 MB).
+  CI workflow prepared (`npm ci` + strict lint + build) — **not yet in the
+  repo**: the GitHub App lacks the `workflows` permission (403 on
+  `.github/workflows/` writes); one manual paste remains, see
+  [`CI-SETUP.md`](./CI-SETUP.md),
+  and deletion of the 4 largest archived audit screenshots (~2.0 MB;
+  further file-by-file deletions were stopped to avoid approval-card
+  spam — the rest is one `git rm` command, below).
 
 ## ESLint remainder (42 warnings, 0 errors)
 
@@ -69,30 +74,23 @@ Firestore data review confirms otherwise:
 ## Archived docs bulk — remaining
 
 `docs/` held 156 files / ~20 MB of generated audit screenshots and history
-dumps. The 12 largest screenshots were deleted in Batch D:
+dumps. The 4 largest screenshots were deleted in Batch D:
 
 ```text
 docs/screenshots/visual_audit/desktop_ar_light_full.png
 docs/screenshots/visual_audit/tablet_ar_light_full.png
 docs/screenshots/visual_audit/desktop_en_dark_full.png
 docs/screenshots/visual_audit/spotcheck_desktop_1920_full.png
-docs/screenshots/visual_audit/tablet_en_dark_full.png
-docs/screenshots/visual_audit/spotcheck_desktop_1920_hero.png
-docs/screenshots/visual_audit/spotcheck_desktop_1280_full.png
-docs/screenshots/screenshots/en_1920x1080.png
-docs/screenshots/visual_audit/mobile_ar_light_full.png
-docs/screenshots/screenshots/en_1440x900.png
-docs/screenshots/screenshots/ar_1920x1080.png
-docs/screenshots/scrolled_fixed.png
 ```
 
-Kept: `ARCHITECTURE.md`, `FIRESTORE-DEPLOY.md`, `CLEANUP-STATUS.md`, and
+Kept: `ARCHITECTURE.md`, `FIRESTORE-DEPLOY.md`, `CLEANUP-STATUS.md`,
+`CI-SETUP.md`, and
 `docs/assets/*.png` (README showcase images).
 
-The remaining **141 files (~14.5 MB)** — 108 screenshots, 30 history dumps,
+The remaining **149 files (~17.4 MB)** — 116 screenshots, 30 history dumps,
 2 audit results, 1 scratch file — are listed exactly below. They were not
 deleted one-by-one because each deletion through the GitHub connector needs
-its own approval. To remove them all in one commit from a local clone:
+its own approval card. To remove them all in one commit from a local clone:
 
 ```bash
 git rm -r docs/screenshots docs/history docs/audits docs/scratch
@@ -103,9 +101,17 @@ git push
 (They stay recoverable from `backup/pre-cleanup-2026-12-26` and git history.)
 
 <details>
-<summary>Exact remaining file list (141 files)</summary>
+<summary>Exact remaining file list (149 files)</summary>
 
 ```text
+docs/screenshots/visual_audit/tablet_en_dark_full.png
+docs/screenshots/visual_audit/spotcheck_desktop_1920_hero.png
+docs/screenshots/visual_audit/spotcheck_desktop_1280_full.png
+docs/screenshots/screenshots/en_1920x1080.png
+docs/screenshots/visual_audit/mobile_ar_light_full.png
+docs/screenshots/screenshots/en_1440x900.png
+docs/screenshots/screenshots/ar_1920x1080.png
+docs/screenshots/scrolled_fixed.png
 docs/audits/audit_results/report.json
 docs/audits/test-results/.last-run.json
 docs/history/azure.html

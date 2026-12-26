@@ -28,9 +28,8 @@ the owner's Firebase Console sign-in — see
   repo**: the GitHub App lacks the `workflows` permission (403 on
   `.github/workflows/` writes); one manual paste remains, see
   [`CI-SETUP.md`](./CI-SETUP.md),
-  and deletion of the 4 largest archived audit screenshots (~2.0 MB;
-  further file-by-file deletions were stopped to avoid approval-card
-  spam — the rest is one `git rm` command, below).
+  and deletion of the archived audit screenshots/history dumps
+  (all 156 files / ~20 MB removed by 2026-12-26; see below).
 
 ## ESLint remainder (17 warnings, 0 errors)
 
@@ -74,192 +73,17 @@ Firestore data review confirms otherwise:
 - Vite template leftovers (`react.svg`, `vite.svg`, `icons.svg`,
   `favicon.svg`) were deleted after Batch D (through `f1ffb56`).
 
-## Archived docs bulk — remaining
+## Archived docs bulk — done
 
 `docs/` held 156 files / ~20 MB of generated audit screenshots and history
-dumps. The 4 largest screenshots were deleted in Batch D:
-
-```text
-docs/screenshots/visual_audit/desktop_ar_light_full.png
-docs/screenshots/visual_audit/tablet_ar_light_full.png
-docs/screenshots/visual_audit/desktop_en_dark_full.png
-docs/screenshots/visual_audit/spotcheck_desktop_1920_full.png
-```
+dumps under `docs/screenshots`, `docs/history`, `docs/audits`, and
+`docs/scratch`. All of them were deleted by 2026-12-26 (largest first in
+Batch D, then batched connector deletions; final head before this update
+`fd1b105`). They stay recoverable from `backup/pre-cleanup-2026-12-26`
+and git history.
 
 Kept: `ARCHITECTURE.md`, `FIRESTORE-DEPLOY.md`, `CLEANUP-STATUS.md`,
-`CI-SETUP.md`, and
-`docs/assets/*.png` (README showcase images).
-
-10 more files were deleted after Batch D (through `8c13ad3`). The
-remaining **125 files (~13.6 MB)** are listed below (minus the 10
-deleted). They were not
-deleted one-by-one because each deletion through the GitHub connector needs
-its own approval card. To remove them all in one commit from a local clone:
-
-```bash
-git rm -r docs/screenshots docs/history docs/scratch
-git commit -m "chore: remove archived audit screenshots and history dumps"
-git push
-```
-
-(They stay recoverable from `backup/pre-cleanup-2026-12-26` and git history.)
-
-<details>
-<summary>File list as of Batch D (149 files; 10 since deleted)</summary>
-
-```text
-docs/screenshots/visual_audit/tablet_en_dark_full.png
-docs/screenshots/visual_audit/spotcheck_desktop_1920_hero.png
-docs/screenshots/visual_audit/spotcheck_desktop_1280_full.png
-docs/screenshots/screenshots/en_1920x1080.png
-docs/screenshots/visual_audit/mobile_ar_light_full.png
-docs/screenshots/screenshots/en_1440x900.png
-docs/screenshots/screenshots/ar_1920x1080.png
-docs/screenshots/scrolled_fixed.png
-docs/audits/audit_results/report.json
-docs/audits/test-results/.last-run.json
-docs/history/azure.html
-docs/history/azure_index.js
-docs/history/branch.html
-docs/history/certs_history.txt
-docs/history/de671a9_App.jsx
-docs/history/de671a9_Contact.jsx
-docs/history/de671a9_Navbar.jsx
-docs/history/de671a9_portfolioData.js
-docs/history/deploy.html
-docs/history/diff_analysis.txt
-docs/history/git_history.txt
-docs/history/headers_abdelrahman-portfolio-azure.vercel.app.txt
-docs/history/headers_abdelrahman-portfolio-g0qvpgdze.vercel.app.txt
-docs/history/headers_abdelrahman-portfolio-kenuubxbl.vercel.app.txt
-docs/history/home_history.txt
-docs/history/index_abdelrahman-portfolio-azure.vercel.app.html
-docs/history/index_abdelrahman-portfolio-g0qvpgdze.vercel.app.html
-docs/history/index_abdelrahman-portfolio-kenuubxbl.vercel.app.html
-docs/history/language_history.txt
-docs/history/logs.txt
-docs/history/logs2.txt
-docs/history/logs3.txt
-docs/history/navbar_full_history.txt
-docs/history/navbar_history2.txt
-docs/history/navbar_history_zindex.txt
-docs/history/original_Navbar.jsx
-docs/history/original_Navbar_utf8.jsx
-docs/history/skills_history.txt
-docs/history/skills_history2.txt
-docs/history/uppercase_results.json
-docs/scratch/scratch/skills_desktop.png
-docs/screenshots/screenshots/Mobile XS_320px_ar_dark.png
-docs/screenshots/screenshots/Mobile XS_320px_ar_light.png
-docs/screenshots/screenshots/Mobile XS_320px_en_dark.png
-docs/screenshots/screenshots/Mobile XS_320px_en_light.png
-docs/screenshots/screenshots/ar_1024x768.png
-docs/screenshots/screenshots/ar_1280x800.png
-docs/screenshots/screenshots/ar_1440x900.png
-docs/screenshots/screenshots/ar_320x800.png
-docs/screenshots/screenshots/ar_375x812.png
-docs/screenshots/screenshots/ar_390x844.png
-docs/screenshots/screenshots/ar_414x896.png
-docs/screenshots/screenshots/ar_768x1024.png
-docs/screenshots/screenshots/ar_820x1180.png
-docs/screenshots/screenshots/en_1024x768.png
-docs/screenshots/screenshots/en_1280x800.png
-docs/screenshots/screenshots/en_320x800.png
-docs/screenshots/screenshots/en_375x812.png
-docs/screenshots/screenshots/en_390x844.png
-docs/screenshots/screenshots/en_414x896.png
-docs/screenshots/screenshots/en_768x1024.png
-docs/screenshots/screenshots/en_820x1180.png
-docs/screenshots/unscrolled_overlap.png
-docs/screenshots/visual_audit/desktop_ar_light_about.png
-docs/screenshots/visual_audit/desktop_ar_light_certifications.png
-docs/screenshots/visual_audit/desktop_ar_light_contact.png
-docs/screenshots/visual_audit/desktop_ar_light_footer.png
-docs/screenshots/visual_audit/desktop_ar_light_hero.png
-docs/screenshots/visual_audit/desktop_ar_light_journey.png
-docs/screenshots/visual_audit/desktop_ar_light_projects.png
-docs/screenshots/visual_audit/desktop_ar_light_skills.png
-docs/screenshots/visual_audit/desktop_en_dark_about.png
-docs/screenshots/visual_audit/desktop_en_dark_certifications.png
-docs/screenshots/visual_audit/desktop_en_dark_contact.png
-docs/screenshots/visual_audit/desktop_en_dark_footer.png
-docs/screenshots/visual_audit/desktop_en_dark_hero.png
-docs/screenshots/visual_audit/desktop_en_dark_journey.png
-docs/screenshots/visual_audit/desktop_en_dark_projects.png
-docs/screenshots/visual_audit/desktop_en_dark_skills.png
-docs/screenshots/visual_audit/mobile_ar_light_about.png
-docs/screenshots/visual_audit/mobile_ar_light_certifications.png
-docs/screenshots/visual_audit/mobile_ar_light_contact.png
-docs/screenshots/visual_audit/mobile_ar_light_footer.png
-docs/screenshots/visual_audit/mobile_ar_light_hero.png
-docs/screenshots/visual_audit/mobile_ar_light_journey.png
-docs/screenshots/visual_audit/mobile_ar_light_projects.png
-docs/screenshots/visual_audit/mobile_ar_light_skills.png
-docs/screenshots/visual_audit/mobile_en_dark_about.png
-docs/screenshots/visual_audit/mobile_en_dark_certifications.png
-docs/screenshots/visual_audit/mobile_en_dark_contact.png
-docs/screenshots/visual_audit/mobile_en_dark_footer.png
-docs/screenshots/visual_audit/mobile_en_dark_full.png
-docs/screenshots/visual_audit/mobile_en_dark_hero.png
-docs/screenshots/visual_audit/mobile_en_dark_journey.png
-docs/screenshots/visual_audit/mobile_en_dark_projects.png
-docs/screenshots/visual_audit/mobile_en_dark_skills.png
-docs/screenshots/visual_audit/modal_1024_open.png
-docs/screenshots/visual_audit/modal_1024_scrolled.png
-docs/screenshots/visual_audit/modal_1440_open.png
-docs/screenshots/visual_audit/modal_1440_scrolled.png
-docs/screenshots/visual_audit/modal_320_open.png
-docs/screenshots/visual_audit/modal_320_scrolled.png
-docs/screenshots/visual_audit/modal_375_open.png
-docs/screenshots/visual_audit/modal_375_scrolled.png
-docs/screenshots/visual_audit/modal_412_open.png
-docs/screenshots/visual_audit/modal_412_scrolled.png
-docs/screenshots/visual_audit/modal_430_open.png
-docs/screenshots/visual_audit/modal_430_scrolled.png
-docs/screenshots/visual_audit/modal_540_open.png
-docs/screenshots/visual_audit/modal_540_scrolled.png
-docs/screenshots/visual_audit/modal_768_open.png
-docs/screenshots/visual_audit/modal_768_scrolled.png
-docs/screenshots/visual_audit/nav_01_top_closed.png
-docs/screenshots/visual_audit/nav_02_top_open.png
-docs/screenshots/visual_audit/nav_03_mid_closed.png
-docs/screenshots/visual_audit/nav_04_mid_open.png
-docs/screenshots/visual_audit/nav_fix_1_closed.png
-docs/screenshots/visual_audit/nav_fix_2_open.png
-docs/screenshots/visual_audit/nav_fix_3_scroll.png
-docs/screenshots/visual_audit/nav_fix_4_scroll_open.png
-docs/screenshots/visual_audit/scroll_test_journey.png
-docs/screenshots/visual_audit/spotcheck_desktop_1280_hero.png
-docs/screenshots/visual_audit/spotcheck_phablet_540_full.png
-docs/screenshots/visual_audit/spotcheck_phablet_540_hero.png
-docs/screenshots/visual_audit/spotcheck_tablet_820_full.png
-docs/screenshots/visual_audit/spotcheck_tablet_820_hero.png
-docs/screenshots/visual_audit/tablet_ar_light_about.png
-docs/screenshots/visual_audit/tablet_ar_light_certifications.png
-docs/screenshots/visual_audit/tablet_ar_light_contact.png
-docs/screenshots/visual_audit/tablet_ar_light_footer.png
-docs/screenshots/visual_audit/tablet_ar_light_hero.png
-docs/screenshots/visual_audit/tablet_ar_light_journey.png
-docs/screenshots/visual_audit/tablet_ar_light_projects.png
-docs/screenshots/visual_audit/tablet_ar_light_skills.png
-docs/screenshots/visual_audit/tablet_en_dark_about.png
-docs/screenshots/visual_audit/tablet_en_dark_certifications.png
-docs/screenshots/visual_audit/tablet_en_dark_contact.png
-docs/screenshots/visual_audit/tablet_en_dark_footer.png
-docs/screenshots/visual_audit/tablet_en_dark_hero.png
-docs/screenshots/visual_audit/tablet_en_dark_journey.png
-docs/screenshots/visual_audit/tablet_en_dark_projects.png
-docs/screenshots/visual_audit/tablet_en_dark_skills.png
-docs/screenshots/visual_audit/verify_desktop_1440_anchor_journey.png
-docs/screenshots/visual_audit/verify_mobile_320_overlap_journey.png
-docs/screenshots/visual_audit/verify_mobile_375_ar_hero.png
-docs/screenshots/visual_audit/verify_mobile_375_overlap_journey.png
-docs/screenshots/visual_audit/verify_mobile_412_overlap_journey.png
-docs/screenshots/visual_audit/verify_mobile_430_overlap_journey.png
-docs/screenshots/visual_audit/verify_navbar_open.png
-```
-
-</details>
+`CI-SETUP.md`, and `docs/assets/*.png` (README showcase images).
 
 ## Other known remainder / pending approvals
 
@@ -276,9 +100,7 @@ they are collected here instead of drip-fed:
   `npm run lint && npm run build`, commit and push.
 - ~~**`src/components/Dashboard/GenericListManager.jsx`**~~ — deleted
   2026-12-26 (`92c149a`) after verifying zero imports.
-- **Docs bulk**: 125 archived files (~13.6 MB) remain under
-  `docs/screenshots|history|audits|scratch`; one local
-  `git rm -r` commit (command above).
+- ~~**Docs bulk**~~ — all 156 archived files deleted 2026-12-26.
 - **CI workflow**: manual paste still pending — see `CI-SETUP.md`
   (GitHub App lacks the `workflows` permission).
 - Firestore: hardened rules were deployed via Firebase Console and

@@ -161,7 +161,8 @@ const Certifications = () => {
                                                     </p>
                                                 </div>
 
-                                                {/* Bottom Section */}
+                                                {/* Bottom Section — only when a credential link exists */}
+                                                {safeUrl(cert.link) && (
                                                 <div className="mt-auto relative z-10">
                                                     <div className={`h-[1px] w-full bg-gradient-to-r from-transparent via-[var(--theme-border-strong)] to-transparent mb-6 transition-opacity duration-500 ${isActive ? 'opacity-100' : 'opacity-0'}`}></div>
                                                     
@@ -179,6 +180,7 @@ const Certifications = () => {
                                                         <i className="fas fa-arrow-right text-xs rtl:rotate-180"></i>
                                                     </a>
                                                 </div>
+                                                )}
                                             </div>
                                         )}
                                     </SwiperSlide>

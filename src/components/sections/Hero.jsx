@@ -58,6 +58,7 @@ const Hero = ({ splashDone = true }) => {
 
     // Refs for GSAP targets
     const sectionRef = useRef(null);
+    const avatarRef = useRef(null);
     const badgeRef = useRef(null);
     const nameRef = useRef(null);
     const subtitleRef = useRef(null);
@@ -112,6 +113,7 @@ const Hero = ({ splashDone = true }) => {
     useGSAP(
         () => {
             const targets = [
+                avatarRef.current,
                 badgeRef.current,
                 nameRef.current,
                 subtitleRef.current,
@@ -134,7 +136,8 @@ const Hero = ({ splashDone = true }) => {
                 delay: 0.15,
             });
 
-            tl.to(badgeRef.current, { opacity: 1, y: 0, duration: 0.4, ease: 'back.out(1.4)' });
+            tl.to(avatarRef.current, { opacity: 1, y: 0, duration: 0.5, ease: 'back.out(1.4)' });
+            tl.to(badgeRef.current, { opacity: 1, y: 0, duration: 0.4, ease: 'back.out(1.4)' }, '-=0.25');
 
             // Block name reveal (safer for responsive layouts)
             tl.to(nameRef.current, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '-=0.1');
@@ -197,6 +200,17 @@ const Hero = ({ splashDone = true }) => {
             <div className="container px-6 sm:px-8 mx-auto h-full flex flex-col justify-start lg:justify-center">
                 <div className="grid items-center grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)] gap-8 md:gap-12 lg:gap-[clamp(2rem,5vw,5rem)] hero-grid w-full max-w-full min-w-0" dir="ltr">
                     <div className="hero-left flex flex-col justify-center min-w-0 w-full" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+                        <div ref={avatarRef} className="mb-5 flex justify-start">
+                            <img
+                                src={portrait}
+                                alt={fullName}
+                                className="w-28 h-28 md:w-32 md:h-32 rounded-full object-cover object-top border-2 border-[var(--theme-border-strong)] shadow-[var(--theme-shadow-strong)]"
+                                loading="eager"
+                                fetchPriority="high"
+                                width="256"
+                                height="256"
+                            />
+                        </div>
                         <div ref={badgeRef} className="hero-badge-wrapper mb-4 text-left rtl:text-right" dir="auto">
                             <div className="hero-badge" dir="auto">
                                 <i className="fas fa-wand-magic-sparkles sparkle-icon"></i>
@@ -276,7 +290,7 @@ const Hero = ({ splashDone = true }) => {
                         </div>
                     </div>
 
-                    <div className="hero-right flex justify-start lg:justify-center items-start lg:items-center w-full min-w-0 mt-4 lg:mt-0">
+                    <div className="hero-right hidden lg:flex justify-start lg:justify-center items-start lg:items-center w-full min-w-0 mt-4 lg:mt-0">
                         <div ref={portraitRef} className="relative w-[min(92vw,420px)] lg:w-[min(100%,520px)] mx-auto lg:mx-0 lg:ml-auto hero-portrait group">
                             <div className="portrait-frame relative w-full h-auto rounded-[30px] overflow-hidden border border-[var(--theme-border-strong)] shadow-[var(--theme-shadow-strong)] bg-gradient-to-b from-[var(--theme-surface)] to-[var(--theme-surface-soft)] flex justify-center">
                                 <img

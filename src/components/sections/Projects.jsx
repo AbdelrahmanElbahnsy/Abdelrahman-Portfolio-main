@@ -24,6 +24,25 @@ const getProjectRepo = (project) => {
 
 const getProjectKey = (project, index) => project.id ?? getProjectRepo(project) ?? `project-${index}`;
 
+// Firestore orderBy('order') silently excludes documents that lack the
+// 'order' field, and the admin project form does not set one — so fetch
+// unordered and sort here: explicit order first, then oldest first.
+const getCreatedAtMillis = (project) => {
+  const value = project?.createdAt;
+  if (!value) return Number.MAX_SAFE_INTEGER;
+  if (typeof value.toMillis === 'function') return value.toMillis();
+  if (typeof value.seconds === 'number') return value.seconds * 1000;
+  const parsed = new Date(value).getTime();
+  return Number.isNaN(parsed) ? Number.MAX_SAFE_INTEGER : parsed;
+};
+
+const sortProjects = (list) => [...list].sort((a, b) => {
+  const orderA = Number.isFinite(a?.order) ? a.order : Number.MAX_SAFE_INTEGER;
+  const orderB = Number.isFinite(b?.order) ? b.order : Number.MAX_SAFE_INTEGER;
+  if (orderA !== orderB) return orderA - orderB;
+  return getCreatedAtMillis(a) - getCreatedAtMillis(b);
+});
+
 const normalizeProject = (project, index, t) => ({
   ...project,
   id: getProjectKey(project, index),
@@ -37,7 +56,7 @@ const normalizeProject = (project, index, t) => ({
 const Projects = () => {
   const { t, language } = useLanguage();
   const [selectedProject, setSelectedProject] = useState(null);
-  const { data: firestoreProjects, loading, error, subscribe } = useFirestoreCrud('projects', { orderByField: 'order', orderDirection: 'asc' });
+  const { data: firestoreProjects, loading, error, subscribe } = useFirestoreCrud('projects');
 
   const sectionRef = useRef(null);
   const headerRef = useRef(null);
@@ -50,7 +69,7 @@ const Projects = () => {
   }, [subscribe]);
 
   const projects = useMemo(() => {
-    const dataToUse = (firestoreProjects && firestoreProjects.length > 0) ? firestoreProjects : localProjects;
+    const dataToUse = sortProjects((firestoreProjects && firestoreProjects.length > 0) ? firestoreProjects : localProjects);
     
     return dataToUse.map(proj => {
       return {

@@ -42,7 +42,8 @@ export const projectsSchema = {
     { name: 'image', label: 'Project Image', type: 'image' },
     { name: 'technologies', label: 'Technologies', type: 'array' }, // Custom array or tag input
     { name: 'github', label: 'GitHub URL', type: 'url' },
-    { name: 'live', label: 'Live URL', type: 'url' }
+    { name: 'live', label: 'Live URL', type: 'url' },
+    { name: 'order', label: 'Display Order', type: 'number' }
   ]
 };
 

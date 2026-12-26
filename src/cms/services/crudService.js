@@ -16,6 +16,106 @@ import {
 } from 'firebase/firestore';
 import { db } from '../../services/firebase';
 
+
+/**
+ * Shared subscription cache (one Firestore listener per collection+options
+ * or per document, refcounted). The public page previously opened duplicate
+ * listeners for hero/main (Hero+Footer), profile/main (Navbar+Footer),
+ * socials (FloatingSocial+AirplaneSocial) and settings/general
+ * (AppearanceContext+PortfolioGate); subscribers now share one listener and
+ * late subscribers immediately receive the last snapshot.
+ */
+const subscriptionCache = new Map();
+
+const stableStringify = (value) => {
+  if (value === null || typeof value !== 'object') return JSON.stringify(value);
+  if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;
+  return `{${Object.keys(value).sort().map((k) => `${JSON.stringify(k)}:${stableStringify(value[k])}`).join(',')}}`;
+};
+
+const sharedSubscribe = (key, start, callback, onError) => {
+  let entry = subscriptionCache.get(key);
+  if (!entry) {
+    entry = { listeners: new Set(), unsubscribe: null, hasData: false, lastData: undefined };
+    subscriptionCache.set(key, entry);
+    try {
+      entry.unsubscribe = start(
+      (data) => {
+        entry.hasData = true;
+        entry.lastData = data;
+        entry.listeners.forEach((listener) => listener.onData(data));
+      },
+      (error) => {
+        const listeners = [...entry.listeners];
+        if (subscriptionCache.get(key) === entry) subscriptionCache.delete(key);
+        if (entry.unsubscribe) entry.unsubscribe();
+        listeners.forEach((listener) => listener.onError && listener.onError(error));
+      }
+      );
+    } catch (error) {
+      if (subscriptionCache.get(key) === entry) subscriptionCache.delete(key);
+      throw error;
+    }
+  }
+  const listener = { onData: callback, onError };
+  entry.listeners.add(listener);
+  if (entry.hasData) {
+    const { lastData } = entry;
+    queueMicrotask(() => {
+      if (entry.listeners.has(listener)) callback(lastData);
+    });
+  }
+  return () => {
+    entry.listeners.delete(listener);
+    if (entry.listeners.size === 0 && subscriptionCache.get(key) === entry) {
+      subscriptionCache.delete(key);
+      if (entry.unsubscribe) entry.unsubscribe();
+    }
+  };
+};
+
+/**
+ * Firestore orderBy('order') silently excludes documents that lack the
+ * 'order' field (the trap fixed earlier in Projects.jsx). For orderByField
+ * 'order' we fetch unordered and sort client-side instead: numeric order
+ * first (numeric strings like journey's "01" coerced), documents without an
+ * order last, ties broken by createdAt ascending.
+ */
+const getCreatedAtMillis = (item) => {
+  const value = item?.createdAt;
+  if (!value) return Number.MAX_SAFE_INTEGER;
+  if (typeof value.toMillis === 'function') return value.toMillis();
+  if (typeof value.seconds === 'number') return value.seconds * 1000;
+  const parsed = new Date(value).getTime();
+  return Number.isNaN(parsed) ? Number.MAX_SAFE_INTEGER : parsed;
+};
+
+const numericOrder = (item) => {
+  const value = item?.order;
+  if (value === null || value === undefined || value === '') return null;
+  const num = Number(value);
+  return Number.isFinite(num) ? num : null;
+};
+
+export const sortByOrderField = (list, direction = 'asc') => {
+  const dir = direction === 'desc' ? -1 : 1;
+  return [...list].sort((a, b) => {
+    const orderA = numericOrder(a);
+    const orderB = numericOrder(b);
+    if (orderA === null && orderB === null) return getCreatedAtMillis(a) - getCreatedAtMillis(b);
+    if (orderA === null) return 1;
+    if (orderB === null) return -1;
+    if (orderA !== orderB) return (orderA - orderB) * dir;
+    return getCreatedAtMillis(a) - getCreatedAtMillis(b);
+  });
+};
+
+const applyClientOrder = (data, options) => {
+  let result = sortByOrderField(data, options.orderDirection || 'asc');
+  if (options.limitCount) result = result.slice(0, options.limitCount);
+  return result;
+};
+
 /**
  * Generic CRUD Service for Firestore Collections
  */
@@ -83,16 +183,18 @@ export const crudService = {
         });
       }
       
-      if (options.orderByField) {
+      const clientOrder = options.orderByField === 'order';
+      if (options.orderByField && !clientOrder) {
         q = query(q, orderBy(options.orderByField, options.orderDirection || 'desc'));
       }
-      
-      if (options.limitCount) {
+
+      if (options.limitCount && !clientOrder) {
         q = query(q, limit(options.limitCount));
       }
 
       const snapshot = await getDocs(q);
-      return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      const data = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      return clientOrder ? applyClientOrder(data, options) : data;
     } catch (error) {
       console.error(`Error fetching from ${collectionName}:`, error);
       throw error;
@@ -193,45 +295,48 @@ export const crudService = {
   },
 
   subscribe(collectionName, callback, onError, options = {}) {
-    let q = collection(db, collectionName);
-    
-    if (options.filters && Array.isArray(options.filters)) {
-      options.filters.forEach(f => {
-        q = query(q, where(f.field, f.operator, f.value));
-      });
-    }
-    
-    if (options.orderByField) {
-      q = query(q, orderBy(options.orderByField, options.orderDirection || 'desc'));
-    }
-    
-    if (options.limitCount) {
-      q = query(q, limit(options.limitCount));
-    }
+    const key = `collection:${collectionName}:${stableStringify(options)}`;
+    return sharedSubscribe(key, (onData, onErr) => {
+      let q = collection(db, collectionName);
 
-    return onSnapshot(q, (snapshot) => {
-      const data = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-      callback(data);
-    }, (error) => {
-      console.error(`Realtime subscription error for ${collectionName}:`, error);
-      if (onError) onError(error);
-    });
+      if (options.filters && Array.isArray(options.filters)) {
+        options.filters.forEach(f => {
+          q = query(q, where(f.field, f.operator, f.value));
+        });
+      }
+
+      const clientOrder = options.orderByField === 'order';
+      if (options.orderByField && !clientOrder) {
+        q = query(q, orderBy(options.orderByField, options.orderDirection || 'desc'));
+      }
+
+      if (options.limitCount && !clientOrder) {
+        q = query(q, limit(options.limitCount));
+      }
+
+      return onSnapshot(q, (snapshot) => {
+        const data = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        onData(clientOrder ? applyClientOrder(data, options) : data);
+      }, (error) => {
+        console.error(`Realtime subscription error for ${collectionName}:`, error);
+        onErr(error);
+      });
+    }, callback, onError);
   },
 
   /**
    * Subscribe to real-time updates for a single document
    */
   subscribeOne(collectionName, id, callback, onError) {
-    const docRef = doc(db, collectionName, id);
-    return onSnapshot(docRef, (snapshot) => {
-      if (snapshot.exists()) {
-        callback({ id: snapshot.id, ...snapshot.data() });
-      } else {
-        callback(null);
-      }
-    }, (error) => {
-      console.error(`Realtime subscription error for ${collectionName}/${id}:`, error);
-      if (onError) onError(error);
-    });
+    const key = `doc:${collectionName}/${id}`;
+    return sharedSubscribe(key, (onData, onErr) => {
+      const docRef = doc(db, collectionName, id);
+      return onSnapshot(docRef, (snapshot) => {
+        onData(snapshot.exists() ? { id: snapshot.id, ...snapshot.data() } : null);
+      }, (error) => {
+        console.error(`Realtime subscription error for ${collectionName}/${id}:`, error);
+        onErr(error);
+      });
+    }, callback, onError);
   }
 };

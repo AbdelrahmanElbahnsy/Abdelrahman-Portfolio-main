@@ -12,20 +12,9 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
-  build: {
-    rollupOptions: {
-      output: {
-        manualChunks(id) {
-          if (id.includes('node_modules')) {
-            if (id.includes('gsap')) return 'gsap-vendor';
-            if (id.includes('swiper')) return 'swiper-vendor';
-            if (id.includes('firebase')) return 'firebase-vendor';
-            if (id.includes('framer-motion')) return 'framer-motion-vendor';
-            if (id.includes('react') || id.includes('react-dom') || id.includes('react-router')) return 'react-vendor';
-            return 'vendor';
-          }
-        },
-      },
-    },
-  },
+  // No manualChunks: the previous catch-all 'vendor' chunk merged admin-only
+  // deps (recharts, date-fns, framer-motion, react-hot-toast) with visitor
+  // deps (lenis, tsparticles), so index.html preloaded ~566 kB of vendor JS
+  // for every visitor. Rollup's natural splitting keeps lazy admin/login
+  // code in lazy chunks.
 })

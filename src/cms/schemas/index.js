@@ -89,7 +89,8 @@ export const certificationsSchema = {
     { name: 'title', label: 'Certificate Title', type: 'text', required: true },
     { name: 'issuer', label: 'Issuing Organization', type: 'text', required: true },
     { name: 'link', label: 'Credential URL', type: 'url' },
-    { name: 'date', label: 'Issue Date', type: 'date' }
+    { name: 'date', label: 'Issue Date', type: 'date' },
+    { name: 'order', label: 'Display Order', type: 'number' }
   ]
 };
 
@@ -115,7 +116,8 @@ export const socialLinksSchema = {
   fields: [
     { name: 'platform', label: 'Platform (e.g. GitHub, LinkedIn)', type: 'text', required: true },
     { name: 'url', label: 'Profile URL', type: 'url', required: true },
-    { name: 'icon', label: 'Icon Name', type: 'text' }
+    { name: 'icon', label: 'Icon Name', type: 'text' },
+    { name: 'order', label: 'Display Order', type: 'number' }
   ]
 };
 

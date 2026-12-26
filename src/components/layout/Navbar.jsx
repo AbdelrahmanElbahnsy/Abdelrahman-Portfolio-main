@@ -8,6 +8,7 @@ import { IconRenderer } from '../ui/IconRenderer';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { useVisitorPreferences } from '../../context/VisitorPreferencesContext';
 import { safeUrl } from '../../utils/safeUrl';
+import { getLenis } from '../../utils/smoothScroll';
 
 const Navbar = ({ splashDone = true }) => {
     const { data: profileData, subscribe: subscribeProfile } = useFirestoreSingleDoc('profile', 'main');
@@ -101,27 +102,64 @@ const Navbar = ({ splashDone = true }) => {
             });
     }, [navbarItemsData, language, t]);
 
+    const navScrollTokenRef = useRef(0);
+
+    const scrollToSection = (id, immediate = false) => {
+        const target = document.getElementById(id);
+        if (!target) return false;
+        const headerOffset = headerRef.current ? headerRef.current.offsetHeight : 80;
+        const lenis = getLenis();
+        if (lenis) {
+            // Native smooth scrolling fights Lenis (it owns the scroll
+            // position), which made nav clicks appear to do nothing.
+            lenis.scrollTo(target, { offset: -headerOffset, duration: 1.0, immediate });
+        } else {
+            const top = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+            window.scrollTo({ top, behavior: immediate ? 'auto' : 'smooth' });
+        }
+        return true;
+    };
+
     const handleNavClick = (e, id) => {
         if (e && e.preventDefault) e.preventDefault();
         isScrollingRef.current = true;
         setActiveSection(id);
         if (isMenuOpen) toggleMenu();
-        
+
         const hash = id === 'hero' ? 'home' : id;
         window.history.pushState(null, '', `#${hash}`);
-        
+
+        const token = ++navScrollTokenRef.current;
+        // Cancel correction passes if the visitor scrolls manually.
+        const cancelCorrections = () => { navScrollTokenRef.current += 1; };
+        window.addEventListener('wheel', cancelCorrections, { once: true, passive: true });
+        window.addEventListener('touchmove', cancelCorrections, { once: true, passive: true });
+
         if (id === 'hero') {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            const lenis = getLenis();
+            if (lenis) lenis.scrollTo(0, { duration: 1.0 });
+            else window.scrollTo({ top: 0, behavior: 'smooth' });
         } else {
-            const target = document.getElementById(id);
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth' });
-            }
+            // Mount every lazy section first so the target exists at its
+            // final position, then scroll; correct once chunks have loaded
+            // and section heights settle.
+            window.dispatchEvent(new Event('portfolio:mount-all-sections'));
+            requestAnimationFrame(() => scrollToSection(id));
+            [700, 1500].forEach((delay) => {
+                setTimeout(() => {
+                    if (navScrollTokenRef.current !== token) return;
+                    const target = document.getElementById(id);
+                    if (!target) return;
+                    const headerOffset = headerRef.current ? headerRef.current.offsetHeight : 80;
+                    const top = target.getBoundingClientRect().top;
+                    if (top > headerOffset + 60 || top < -10) scrollToSection(id, true);
+                }, delay);
+            });
         }
 
         setTimeout(() => {
             isScrollingRef.current = false;
-        }, 1200);
+        }, 1800);
     };
 
     useEffect(() => {
@@ -145,13 +183,10 @@ const Navbar = ({ splashDone = true }) => {
         if (initialTargetId) {
             setActiveSection(initialTargetId);
             isScrollingRef.current = true; // Lock observer
+            window.dispatchEvent(new Event('portfolio:mount-all-sections'));
             setTimeout(() => {
-                const target = document.getElementById(initialTargetId);
-                if (target) {
-                    const headerOffset = headerRef.current ? headerRef.current.offsetHeight : 80;
-                    const elementPosition = target.getBoundingClientRect().top;
-                    window.scrollTo({ top: elementPosition + window.scrollY - headerOffset, behavior: 'auto' });
-                }
+                scrollToSection(initialTargetId, true);
+                setTimeout(() => scrollToSection(initialTargetId, true), 800);
                 setTimeout(() => {
                     isScrollingRef.current = false;
                 }, 1000);

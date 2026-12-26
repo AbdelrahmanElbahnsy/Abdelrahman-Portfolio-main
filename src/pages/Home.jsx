@@ -22,10 +22,21 @@ const LazySection = ({ id, minHeight = '50vh', children }) => {
   const [hasMounted, setHasMounted] = useState(() => {
     if (typeof window !== 'undefined') {
       const hash = window.location.hash.replace('#', '').toLowerCase();
-      return hash === id || (hash === 'home' && id === 'hero');
+      // A section hash mounts every section so heights above the target are
+      // final before scrolling; otherwise unmounted 50vh shells expand
+      // during the scroll and the target lands in the wrong place.
+      return Boolean(hash) && hash !== 'home' && hash !== 'hero';
     }
     return false;
   });
+
+  // Anchor navigation (Navbar) asks every section to mount before scrolling.
+  useEffect(() => {
+    if (hasMounted) return;
+    const mountAll = () => setHasMounted(true);
+    window.addEventListener('portfolio:mount-all-sections', mountAll);
+    return () => window.removeEventListener('portfolio:mount-all-sections', mountAll);
+  }, [hasMounted]);
   
   const observerRef = useRef(null);
 

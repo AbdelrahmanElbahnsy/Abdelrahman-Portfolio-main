@@ -1,16 +1,16 @@
 import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { normalizeProjectTechnologies } from '../../utils/projectTechnologies';
 import TechTags from './TechTags';
+import ProjectPlaceholder from './ProjectPlaceholder';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { safeUrl } from '../../utils/safeUrl';
 
-const FALLBACK_IMAGE = '/portfolio-preview.png';
 
 const ProjectModal = ({ project, onClose }) => {
   const { t } = useLanguage();
   const modalRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
-  const [imageSrc, setImageSrc] = useState(FALLBACK_IMAGE);
+  const [imageSrc, setImageSrc] = useState('');
 
   useEffect(() => {
     if (!project) {
@@ -37,13 +37,11 @@ const ProjectModal = ({ project, onClose }) => {
 
   useEffect(() => {
     if (!project) {
-      setImageSrc(FALLBACK_IMAGE);
+      setImageSrc('');
       return;
     }
 
-    const nextImage = typeof project.image === 'string' && project.image.trim().length > 0
-      ? project.image.trim()
-      : FALLBACK_IMAGE;
+    const nextImage = typeof project.image === 'string' ? project.image.trim() : '';
 
     setImageSrc(nextImage);
   }, [project]);
@@ -69,7 +67,7 @@ const ProjectModal = ({ project, onClose }) => {
   }, [onClose]);
 
   const handleImageError = useCallback(() => {
-    setImageSrc(FALLBACK_IMAGE);
+    setImageSrc('');
   }, []);
 
   if (!project) {
@@ -91,17 +89,21 @@ const ProjectModal = ({ project, onClose }) => {
       >
         {/* Sticky header: image + close button — never scrolls away */}
         <div className="relative h-40 shrink-0 overflow-hidden bg-slate-950 sm:h-[250px]">
-          <img
-            src={imageSrc}
-            alt={project.title}
-            loading="eager"
-            decoding="async"
-            referrerPolicy="no-referrer"
-            onError={handleImageError}
-            width="800"
-            height="500"
-            className="h-full w-full object-cover"
-          />
+          {imageSrc ? (
+            <img
+              src={imageSrc}
+              alt={project.title}
+              loading="eager"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              onError={handleImageError}
+              width="800"
+              height="500"
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <ProjectPlaceholder title={project.title} technologies={technologies} />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-[#0a0e17]/95 via-[#0a0e17]/60 to-transparent" />
           <div className="absolute left-4 top-4 z-10 flex items-center gap-2">
             <span className="h-3 w-3 rounded-full bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.45)]" />

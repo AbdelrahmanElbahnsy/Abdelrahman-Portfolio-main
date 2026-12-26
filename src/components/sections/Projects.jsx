@@ -48,7 +48,8 @@ const normalizeProject = (project, index, t) => ({
   id: getProjectKey(project, index),
   title: project.title || (t ? t('Untitled Project') : 'Untitled Project'),
   description: project.description || project.desc || (t ? t('No description available.') : 'No description available.'),
-  image: typeof project.image === 'string' ? project.image.trim() : '/portfolio-preview.png',
+  // Empty string = no image; card/modal render a generated cover instead.
+  image: typeof project.image === 'string' ? project.image.trim() : '',
   repo: getProjectRepo(project),
   technologies: normalizeProjectTechnologies(project),
 });

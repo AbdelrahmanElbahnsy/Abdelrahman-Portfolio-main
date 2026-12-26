@@ -1,24 +1,19 @@
-import React, { memo, useCallback, useMemo, useRef } from 'react';
+import React, { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { normalizeProjectTechnologies } from '../../utils/projectTechnologies';
 import TechTags from './TechTags';
+import ProjectPlaceholder from './ProjectPlaceholder';
 import { useTiltEffect } from '../../hooks/useTiltEffect';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { safeUrl } from '../../utils/safeUrl';
 
-const FALLBACK_IMAGE = '/portfolio-preview.png';
-
-const isValidImageSource = (value) => {
-  if (typeof value !== 'string') {
-    return false;
-  }
-
-  return value.trim().length > 0;
-};
+const isValidImageSource = (value) => typeof value === 'string' && value.trim().length > 0;
 
 const ProjectCard = ({ project, onClickDetails }) => {
   const { t, language } = useLanguage();
   const cardRef = useRef(null);
-  const imageSrc = isValidImageSource(project?.image) ? project.image.trim() : FALLBACK_IMAGE;
+  const [failedImageSrc, setFailedImageSrc] = useState('');
+  const imageSrc = isValidImageSource(project?.image) ? project.image.trim() : '';
+  const showImage = imageSrc.length > 0 && failedImageSrc !== imageSrc;
   const technologies = useMemo(() => normalizeProjectTechnologies(project), [project]);
 
   // 3D tilt effect with spotlight glare
@@ -30,11 +25,9 @@ const ProjectCard = ({ project, onClickDetails }) => {
     }
   }, [onClickDetails, project]);
 
-  const handleImageError = useCallback((event) => {
-    if (event.currentTarget.src !== FALLBACK_IMAGE) {
-      event.currentTarget.src = FALLBACK_IMAGE;
-    }
-  }, []);
+  const handleImageError = useCallback(() => {
+    setFailedImageSrc(imageSrc);
+  }, [imageSrc]);
 
   return (
     <article
@@ -42,18 +35,22 @@ const ProjectCard = ({ project, onClickDetails }) => {
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--theme-border)] bg-[var(--theme-surface-elevated)] shadow-[var(--theme-shadow)] transition duration-300 hover:-translate-y-1 hover:border-[var(--theme-accent)] hover:shadow-[var(--theme-shadow-strong)]"
     >
       <div className="relative h-44 overflow-hidden bg-[var(--theme-bg)]">
-        <img
-          src={imageSrc}
-          alt={project?.title || 'Project preview'}
-          loading="lazy"
-          decoding="async"
-          referrerPolicy="no-referrer"
-          onError={handleImageError}
-          width="600"
-          height="400"
-          className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[var(--theme-bg)] via-[var(--theme-bg)]/30 to-transparent" />
+        {showImage ? (
+          <img
+            src={imageSrc}
+            alt={project?.title || 'Project preview'}
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            onError={handleImageError}
+            width="600"
+            height="400"
+            className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+          />
+        ) : (
+          <ProjectPlaceholder title={project?.title} technologies={technologies} />
+        )}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--theme-bg)] via-[var(--theme-bg)]/30 to-transparent" />
       </div>
 
       <div className="flex flex-1 flex-col p-5">

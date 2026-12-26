@@ -1,32 +1,26 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { useImageUpload } from '../../../cms/hooks/useImageUpload';
 import { Edit2, X, Upload } from 'lucide-react';
-import { InputField, ModalSectionHeader, CopyButton } from './shared';
+import { CopyButton } from './shared';
+import { InputField, SectionHeader as ModalSectionHeader } from '../UI/FormFields';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // EDIT PROFILE MODAL (renamed from "Edit Account")
 // ─────────────────────────────────────────────────────────────────────────────
 
 const ProfileEditorModal = ({ isOpen, onClose, user, onSave, isSaving }) => {
-  const { uploadImage, isUploading, resetUploadState, uploadProgress } = useImageUpload();
+  const { uploadImage, isUploading, uploadProgress } = useImageUpload();
   const fileInputRef = useRef(null);
 
-  const [formData, setFormData]     = useState({ displayName: '', photoURL: '' });
-  const [initialData, setInitialData] = useState({ displayName: '', photoURL: '' });
+  // Parent mounts this modal only while open, so state initializes
+  // from the user prop and upload state starts fresh each open.
+  const initialProfile = {
+    displayName: user?.displayName || '',
+    photoURL: user?.photoURL || '',
+  };
+  const [formData, setFormData]     = useState(initialProfile);
+  const [initialData] = useState(initialProfile);
   const [avatarFile, setAvatarFile] = useState(null);
-
-  useEffect(() => {
-    if (isOpen && user) {
-      const pData = {
-        displayName: user.displayName || '',
-        photoURL: user.photoURL || '',
-      };
-      setFormData(pData);
-      setInitialData(pData);
-      setAvatarFile(null);
-      resetUploadState();
-    }
-  }, [isOpen, user, resetUploadState]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {

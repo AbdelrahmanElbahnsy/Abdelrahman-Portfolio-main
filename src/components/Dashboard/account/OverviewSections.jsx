@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react';
 import { sendEmailVerification } from 'firebase/auth';
 import { Shield, CheckCircle2, Clock, Calendar, Lock, Activity, Edit2, Key, ShieldCheck, ShieldAlert, UserCircle, Mail, Fingerprint, Globe, Zap, ChevronRight, Info, WifiOff } from 'lucide-react';
 import toast from 'react-hot-toast';
-import { InfoRow, PageSection, CopyButton } from './shared';
+import { InfoRow, CopyButton } from './shared';
+import { PageSection } from '../UI/FormFields';
 import { ROLE_LABELS, ACCESS_LEVELS, ROLE_COLORS, getPermissions } from './constants';
 
 // ─────────────────────────────────────────────────────────────────────────────

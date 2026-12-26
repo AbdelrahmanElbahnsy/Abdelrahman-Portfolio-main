@@ -9,7 +9,11 @@ const GenericListManager = ({ title, collectionName, fields }) => {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
-  const [formData, setFormData] = useState({});
+  const [formData, setFormData] = useState(() => {
+    const defaultState = {};
+    fields.forEach(f => { defaultState[f.name] = ''; });
+    return defaultState;
+  });
 
   const { data: items, loading, create, update, remove, subscribe } = useFirestoreCrud(collectionName, {
     orderByField: 'order',
@@ -17,10 +21,6 @@ const GenericListManager = ({ title, collectionName, fields }) => {
   });
 
   useEffect(() => {
-    const defaultState = {};
-    fields.forEach(f => { defaultState[f.name] = ''; });
-    setFormData(defaultState);
-
     const unsubscribe = subscribe();
     return () => {
       if (unsubscribe) unsubscribe();

@@ -59,45 +59,21 @@ const DeleteDialog = ({ item, isDeleting, onCancel, onConfirm }) => {
   );
 };
 
-const EditorDrawer = ({ isOpen, item, initialCategory, initialIsCircular, availableCategories, skillCount, onClose, onSave }) => {
+const EditorDrawer = ({ item, initialCategory, initialIsCircular, availableCategories, skillCount, onClose, onSave }) => {
   const isEditing = !!item;
-  const [name, setName] = useState('');
-  const [category, setCategory] = useState('');
-  const [categoryIcon, setCategoryIcon] = useState('');
-  const [percent, setPercent] = useState(0);
-  const [isCircular, setIsCircular] = useState(false);
-  const [circularSub, setCircularSub] = useState('');
-  const [order, setOrder] = useState(0);
+  // Parent mounts this drawer only while open, so state initializes
+  // from props (same pattern as SocialEditor).
+  const [name, setName] = useState(item?.name || '');
+  const [category, setCategory] = useState(item ? (item.category || '') : (initialCategory || ''));
+  const [categoryIcon, setCategoryIcon] = useState(item?.categoryIcon || '');
+  const [percent, setPercent] = useState(item?.percent ?? 0);
+  const [isCircular, setIsCircular] = useState(item ? (item.isCircular || false) : (initialIsCircular || false));
+  const [circularSub, setCircularSub] = useState(item?.circularSub || '');
+  const [order, setOrder] = useState(item ? (item.order ?? 0) : skillCount + 1);
 
   const [isSaving, setIsSaving] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
-  const [showNewCategory, setShowNewCategory] = useState(false);
-
-  useEffect(() => {
-    if (isOpen) {
-      if (item) {
-        setName(item.name || '');
-        setCategory(item.category || '');
-        setCategoryIcon(item.categoryIcon || '');
-        setPercent(item.percent ?? 0);
-        setIsCircular(item.isCircular || false);
-        setCircularSub(item.circularSub || '');
-        setOrder(item.order ?? 0);
-        setShowNewCategory(false);
-      } else {
-        setName('');
-        setCategory(initialCategory || '');
-        setCategoryIcon('');
-        setPercent(0);
-        setIsCircular(initialIsCircular || false);
-        setCircularSub('');
-        setOrder(skillCount + 1);
-        setShowNewCategory(!initialCategory);
-      }
-      setIsSaving(false);
-      setIsSuccess(false);
-    }
-  }, [isOpen, item, initialCategory, initialIsCircular, skillCount]);
+  const [showNewCategory, setShowNewCategory] = useState(!item && !initialCategory);
 
   const isDirty = useMemo(() => {
     if (!isEditing) {
@@ -621,7 +597,6 @@ export default function SkillsManager() {
 
       {editorState.isOpen && (
         <EditorDrawer 
-          isOpen={editorState.isOpen} 
           item={editorState.item} 
           initialCategory={editorState.initialCategory} 
           initialIsCircular={editorState.initialIsCircular} 

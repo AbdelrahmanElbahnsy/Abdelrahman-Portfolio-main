@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { useAppearance } from './AppearanceContext';
 
 const VisitorPreferencesContext = createContext();
@@ -24,7 +24,7 @@ export const VisitorPreferencesProvider = ({ children }) => {
   const { activeSettings } = useAppearance();
 
   // Load initial preferences from localStorage
-  const [preferences, setPreferences] = useState(() => {
+  const [storedPreferences, setStoredPreferences] = useState(() => {
     try {
       const stored = localStorage.getItem('visitor-preferences');
       if (stored) return JSON.parse(stored);
@@ -32,15 +32,17 @@ export const VisitorPreferencesProvider = ({ children }) => {
     return { theme: null, language: null, themeFingerprint: null, languageFingerprint: null };
   });
 
-  // Reconcile and invalidate stale preferences when canonical activeSettings change
-  useEffect(() => {
-    if (!activeSettings) return;
+  // Reconcile and invalidate stale preferences when canonical
+  // activeSettings change. Derived during render; the effect below only
+  // persists the reconciled value back to localStorage.
+  const preferences = useMemo(() => {
+    if (!activeSettings) return storedPreferences;
 
     let updated = false;
     const currentThemeFingerprint = generateThemeFingerprint(activeSettings);
     const currentLanguageFingerprint = generateLanguageFingerprint(activeSettings);
 
-    const newPreferences = { ...preferences };
+    const newPreferences = { ...storedPreferences };
 
     // Check if the stored theme preference is stale
     if (newPreferences.theme && newPreferences.themeFingerprint !== currentThemeFingerprint) {
@@ -56,13 +58,16 @@ export const VisitorPreferencesProvider = ({ children }) => {
       updated = true;
     }
 
-    if (updated) {
-      setPreferences(newPreferences);
+    return updated ? newPreferences : storedPreferences;
+  }, [activeSettings, storedPreferences]);
+
+  useEffect(() => {
+    if (preferences !== storedPreferences) {
       try {
-        localStorage.setItem('visitor-preferences', JSON.stringify(newPreferences));
+        localStorage.setItem('visitor-preferences', JSON.stringify(preferences));
       } catch { /* ignore: keep fallback */ }
     }
-  }, [activeSettings, preferences]);
+  }, [preferences, storedPreferences]);
 
   // Compute the EFFECTIVE state
   const effectiveTheme = preferences.theme || activeSettings?.theme || 'dark';
@@ -79,7 +84,7 @@ export const VisitorPreferencesProvider = ({ children }) => {
       themeFingerprint: currentThemeFingerprint
     };
     
-    setPreferences(newPreferences);
+    setStoredPreferences(newPreferences);
     try {
       localStorage.setItem('visitor-preferences', JSON.stringify(newPreferences));
     } catch { /* ignore: keep fallback */ }
@@ -96,7 +101,7 @@ export const VisitorPreferencesProvider = ({ children }) => {
       languageFingerprint: currentLanguageFingerprint
     };
     
-    setPreferences(newPreferences);
+    setStoredPreferences(newPreferences);
     try {
       localStorage.setItem('visitor-preferences', JSON.stringify(newPreferences));
     } catch { /* ignore: keep fallback */ }

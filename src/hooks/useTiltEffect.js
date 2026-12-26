@@ -26,7 +26,7 @@ export function useTiltEffect(ref, { maxTilt = 8, glare = true, disabled = false
         if (!el || disabled || isTouchDevice) return;
 
         // Set perspective on parent for 3D effect
-        el.style.transformStyle = 'preserve-3d';
+        el.style.setProperty('transform-style', 'preserve-3d');
 
         // Create glare overlay if enabled
         let glareEl = null;

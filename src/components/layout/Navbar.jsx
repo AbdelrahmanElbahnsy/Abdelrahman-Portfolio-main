@@ -64,7 +64,11 @@ const Navbar = ({ splashDone = true }) => {
 
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const [activeSection, setActiveSection] = useState('hero');
+    const [activeSection, setActiveSection] = useState(() => {
+        const cleanHash = window.location.hash.replace('#', '').toLowerCase();
+        if (!cleanHash) return 'hero';
+        return cleanHash === 'home' ? 'hero' : cleanHash;
+    });
 
     const headerRef = useRef(null);
     const navRef = useRef(null);
@@ -182,7 +186,6 @@ const Navbar = ({ splashDone = true }) => {
         const initialTargetId = getValidSectionId(window.location.hash);
         
         if (initialTargetId) {
-            setActiveSection(initialTargetId);
             isScrollingRef.current = true; // Lock observer
             window.dispatchEvent(new Event('portfolio:mount-all-sections'));
             setTimeout(() => {

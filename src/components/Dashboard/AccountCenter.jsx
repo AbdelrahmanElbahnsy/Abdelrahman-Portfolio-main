@@ -6,7 +6,7 @@ import AppearanceManager from './AppearanceManager';
 import { updatePassword, EmailAuthProvider, reauthenticateWithCredential, updateProfile } from 'firebase/auth';
 import { Shield, LogOut, Users } from 'lucide-react';
 import toast from 'react-hot-toast';
-import { InputField } from './account/shared';
+import { InputField } from './UI/FormFields';
 import { TABS } from './account/constants';
 import { ProfileEditorModal } from './account/ProfileEditorModal';
 import { OverviewTab, EmailVerificationCard } from './account/OverviewSections';
@@ -284,6 +284,7 @@ const AccountCenter = () => {
       </div>
 
       {/* Edit Profile Modal */}
+      {isEditorOpen && (
       <ProfileEditorModal
         isOpen={isEditorOpen}
         onClose={() => setIsEditorOpen(false)}
@@ -291,6 +292,7 @@ const AccountCenter = () => {
         onSave={handleAccountSave}
         isSaving={isSavingAccount}
       />
+      )}
     </div>
   );
 };

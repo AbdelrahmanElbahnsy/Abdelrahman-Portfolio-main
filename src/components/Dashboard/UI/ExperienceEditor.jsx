@@ -2,50 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { X, Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import ExperienceCard from './ExperienceCard'; // We will use it for preview
-
-const SectionHeader = ({ number, title }) => (
-  <div className="flex items-center gap-3 mb-5 mt-8 first:mt-0">
-    <span className="text-[10px] font-mono text-gray-500 uppercase tracking-widest">{number} / {title}</span>
-    <div className="h-px bg-[#1e293b] flex-grow"></div>
-  </div>
-);
-
-const InputField = ({ id, label, name, value, onChange, required, placeholder, helper, isMonospace, type = 'text', maxLength }) => (
-  <div className="w-full">
-    <label htmlFor={id} className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 flex justify-between">
-      <span>{label} {required && <span className="text-[#14f195]">*</span>}</span>
-      {maxLength && type === 'textarea' && (
-        <span className="text-gray-600 font-normal">
-          {(value || '').length} / {maxLength}
-        </span>
-      )}
-    </label>
-    {type === 'textarea' ? (
-      <textarea 
-        id={id}
-        name={name}
-        value={value || ''}
-        onChange={onChange}
-        maxLength={maxLength}
-        className="w-full px-4 py-3 bg-[#0a0f1c] border border-[#1e293b] rounded-lg focus:border-[#14f195] text-white outline-none transition-colors min-h-[140px] resize-y"
-        required={required}
-        placeholder={placeholder}
-      />
-    ) : (
-      <input 
-        id={id}
-        type="text"
-        name={name}
-        value={value || ''}
-        onChange={onChange}
-        className={`w-full px-4 h-[48px] bg-[#0a0f1c] border border-[#1e293b] rounded-lg focus:border-[#14f195] text-white outline-none transition-colors ${isMonospace ? 'font-mono text-sm' : ''}`}
-        required={required}
-        placeholder={placeholder}
-      />
-    )}
-    {helper && <p className="text-xs text-gray-500 mt-2">{helper}</p>}
-  </div>
-);
+import { SectionHeader, InputField } from './FormFields';
 
 const ExperienceEditor = ({ isOpen, onClose, experience, onSave, isSaving }) => {
   const [formData, setFormData] = useState(experience ? { ...experience } : {
@@ -139,9 +96,9 @@ const ExperienceEditor = ({ isOpen, onClose, experience, onSave, isSaving }) => 
             <div className="flex-grow">
               <form id="experience-form" onSubmit={handleSubmit} className="space-y-2">
                 
-                <SectionHeader number="01" title="CORE INFORMATION" />
+                <SectionHeader variant="line" number="01" title="CORE INFORMATION" />
                 <div className="space-y-5">
-                  <InputField 
+                  <InputField variant="solid" 
                     id="experience-title"
                     label="TITLE / ROLE" 
                     name="title" 
@@ -150,7 +107,7 @@ const ExperienceEditor = ({ isOpen, onClose, experience, onSave, isSaving }) => 
                     required 
                     placeholder="Networking foundations"
                   />
-                  <InputField 
+                  <InputField variant="solid" 
                     id="experience-description"
                     label="DESCRIPTION" 
                     name="description" 
@@ -162,9 +119,9 @@ const ExperienceEditor = ({ isOpen, onClose, experience, onSave, isSaving }) => 
                   />
                 </div>
 
-                <SectionHeader number="02" title="JOURNEY POSITION" />
+                <SectionHeader variant="line" number="02" title="JOURNEY POSITION" />
                 <div className="space-y-5 w-1/2">
-                  <InputField 
+                  <InputField variant="solid" 
                     id="experience-order"
                     label="ORDER / PHASE" 
                     name="order" 
@@ -177,7 +134,7 @@ const ExperienceEditor = ({ isOpen, onClose, experience, onSave, isSaving }) => 
                   />
                 </div>
 
-                <SectionHeader number="03" title="TECHNICAL STACK" />
+                <SectionHeader variant="line" number="03" title="TECHNICAL STACK" />
                 <div className="space-y-5">
                   <div className="w-full">
                     <label htmlFor="experience-technologies" className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">
@@ -212,22 +169,22 @@ const ExperienceEditor = ({ isOpen, onClose, experience, onSave, isSaving }) => 
                   </div>
                 </div>
 
-                <SectionHeader number="04" title="ADDITIONAL DETAILS (OPTIONAL)" />
+                <SectionHeader variant="line" number="04" title="ADDITIONAL DETAILS (OPTIONAL)" />
                 <div className="space-y-5">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <InputField id="experience-company" label="COMPANY" name="company" value={formData.company} onChange={handleChange} />
-                    <InputField id="experience-organization" label="ORGANIZATION" name="organization" value={formData.organization} onChange={handleChange} />
+                    <InputField variant="solid" id="experience-company" label="COMPANY" name="company" value={formData.company} onChange={handleChange} />
+                    <InputField variant="solid" id="experience-organization" label="ORGANIZATION" name="organization" value={formData.organization} onChange={handleChange} />
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <InputField id="experience-date" label="DATE" name="date" value={formData.date} onChange={handleChange} placeholder="e.g. 2021 - Present" />
-                    <InputField id="experience-badge" label="BADGE" name="badge" value={formData.badge} onChange={handleChange} />
+                    <InputField variant="solid" id="experience-date" label="DATE" name="date" value={formData.date} onChange={handleChange} placeholder="e.g. 2021 - Present" />
+                    <InputField variant="solid" id="experience-badge" label="BADGE" name="badge" value={formData.badge} onChange={handleChange} />
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <InputField id="experience-status" label="STATUS" name="status" value={formData.status} onChange={handleChange} />
-                    <InputField id="experience-icon" label="ICON" name="icon" value={formData.icon} onChange={handleChange} isMonospace />
+                    <InputField variant="solid" id="experience-status" label="STATUS" name="status" value={formData.status} onChange={handleChange} />
+                    <InputField variant="solid" id="experience-icon" label="ICON" name="icon" value={formData.icon} onChange={handleChange} isMonospace />
                   </div>
                   <div className="w-1/2">
-                    <InputField id="experience-color" label="COLOR" name="color" value={formData.color} onChange={handleChange} isMonospace placeholder="#14f195" />
+                    <InputField variant="solid" id="experience-color" label="COLOR" name="color" value={formData.color} onChange={handleChange} isMonospace placeholder="#14f195" />
                   </div>
                 </div>
 

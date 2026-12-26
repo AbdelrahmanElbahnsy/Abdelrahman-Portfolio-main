@@ -32,18 +32,22 @@ the owner's Firebase Console sign-in — see
   further file-by-file deletions were stopped to avoid approval-card
   spam — the rest is one `git rm` command, below).
 
-## ESLint remainder (42 warnings, 0 errors)
+## ESLint remainder (17 warnings, 0 errors)
 
-`npm run lint` exits 0. The warnings are deliberate, documented in
-`eslint.config.js`, and tracked here so they are not forgotten:
+`npm run lint` exits 0. Burned down from 42 on 2026-12-26 (batch E:
+manager splits, shared `UI/FormFields`, editor init-from-props,
+render-adjust resets, derived state, `iconRegistry.js` split). The
+remaining warnings are deliberate and tracked here:
 
 | Rule | Count | Why it stays a warning |
 |---|---|---|
-| `react-hooks/set-state-in-effect` | 26 | New react-hooks v7 compiler rule; flags the subscribe-then-setState pattern used across AdminOS/public sections. Refactoring 26 effects without visual regression testing is riskier than the warning. Migrate manager by manager. |
-| `react-refresh/only-export-components` | 7 | Context modules export provider + hook (standard pattern). Splitting files only for HMR granularity is churn. |
-| `react-hooks/static-components` | 4 | Modals/renderers defined inside managers (`ContactManager`, `AboutManager`, `HeroManager`). Extracting them is the right fix, done with visual checks per manager. |
-| `react-hooks/immutability` | 3 | `ContactManager` form mutation, `SystemDiagnosticsModal`/`useTiltEffect` patterns. |
-| `react-hooks/purity` | 2 | `Date.now()`/`new Date()` during `AnalyticsDashboard` render (date labels). |
+| `react-hooks/set-state-in-effect` | 11 | 6 are Firestore subscribe-then-sync guards (`AboutManager`, `HeroManager`, `ContactManager`, `AppearanceManager` draft, `SettingsManager` form, `AppearanceContext`) whose `!isDirty`/cache semantics need per-manager visual testing; 3 are fetch-on-mount/open with a synchronous loading flag (`UsersManager`, `SettingsManager` health, `SystemDiagnosticsModal`); 2 are the public `ProjectModal` visibility/image-preload animation. |
+| `react-refresh/only-export-components` | 5 | Context modules export provider + hook (standard pattern). Splitting files only for HMR granularity is churn. |
+| `react-hooks/immutability` | 1 | `useTiltEffect` mutates the DOM node/glare ref inside an effect — intended; compiler false positive for ref props. |
+
+`static-components` and `purity` warnings are gone (Contact modals
+extracted to `contact/ContactModals.jsx`, About/Hero previews are JSX
+variables, Analytics date labels computed once on mount).
 
 Config notes: `docs/` is lint-ignored (archived history/screenshots, not app
 code); `api/`, `scripts/`, and root configs get Node globals;
@@ -67,9 +71,8 @@ Firestore data review confirms otherwise:
 
 - `public/assets/hero.png` (45 kB), `public/assets/kkk.jpeg` (133 kB) —
   plausible CMS image paths.
-- `public/assets/react.svg`, `public/assets/vite.svg`, `public/icons.svg`,
-  `public/favicon.svg` — Vite template leftovers (~22 kB total); delete with
-  the docs bulk below once confirmed unreferenced in Firestore.
+- Vite template leftovers (`react.svg`, `vite.svg`, `icons.svg`,
+  `favicon.svg`) were deleted after Batch D (through `f1ffb56`).
 
 ## Archived docs bulk — remaining
 
@@ -87,8 +90,9 @@ Kept: `ARCHITECTURE.md`, `FIRESTORE-DEPLOY.md`, `CLEANUP-STATUS.md`,
 `CI-SETUP.md`, and
 `docs/assets/*.png` (README showcase images).
 
-The remaining **149 files (~17.4 MB)** — 116 screenshots, 30 history dumps,
-2 audit results, 1 scratch file — are listed exactly below. They were not
+10 more files were deleted after Batch D (through `8c13ad3`). The
+remaining **138 files (~13.7 MB)** are listed below (minus the 10
+deleted). They were not
 deleted one-by-one because each deletion through the GitHub connector needs
 its own approval card. To remove them all in one commit from a local clone:
 
@@ -101,7 +105,7 @@ git push
 (They stay recoverable from `backup/pre-cleanup-2026-12-26` and git history.)
 
 <details>
-<summary>Exact remaining file list (149 files)</summary>
+<summary>File list as of Batch D (149 files; 10 since deleted)</summary>
 
 ```text
 docs/screenshots/visual_audit/tablet_en_dark_full.png
@@ -257,15 +261,25 @@ docs/screenshots/visual_audit/verify_navbar_open.png
 
 </details>
 
-## Other known remainder
+## Other known remainder / pending approvals
 
-- `src/components/Dashboard/GenericListManager.jsx` is no longer imported
-  anywhere (its last lazy import was removed in Batch D) but the file was
-  kept; delete it with the docs bulk if schema-driven generic CRUD is not
-  wanted back.
-- `SocialsManager` / `NavbarManager` still need the manager split the other
-  large managers got; shared `SectionHeader`/`InputField`/`DeleteDialog`
-  extraction is listed in `ARCHITECTURE.md`.
+These need either a local git push or one approval card per file through
+the GitHub connector (snapshot push cannot delete or rename paths), so
+they are collected here instead of drip-fed:
+
+- **Dashboard folder rename** (`components/Dashboard` → `dashboard`, plus
+  `Layout/`/`Modals/`/`UI/` normalization): one local commit —
+  `git mv src/components/Dashboard src/components/dashboard` + import
+  updates + build. Not done via snapshot push because the old paths
+  would remain as duplicates.
+- **`src/components/Dashboard/GenericListManager.jsx`** is no longer
+  imported anywhere; delete it with the docs bulk if schema-driven
+  generic CRUD is not wanted back.
+- **Docs bulk**: 138 archived files (~13.7 MB) remain under
+  `docs/screenshots|history|audits|scratch`; one local
+  `git rm -r` commit (command above).
+- **CI workflow**: manual paste still pending — see `CI-SETUP.md`
+  (GitHub App lacks the `workflows` permission).
 - Firestore: deploy hardened rules, export data, migrate `journey.order`
   strings to numbers, review `admins`/Auth users — checklist in
   `FIRESTORE-DEPLOY.md`. **Pending Firebase Console sign-in.**

@@ -7,46 +7,7 @@ import {
   Settings, Save, Moon, Sun, Trash2, AlertTriangle, 
   RefreshCw, CheckCircle2, ShieldAlert, Server, Globe
 } from 'lucide-react';
-
-const PageSection = ({ title, subtitle, children, className = '' }) => (
-  <section className={`space-y-4 ${className}`}>
-    <div className="flex items-baseline gap-3">
-      <h2 className="text-lg font-bold text-white tracking-tight">{title}</h2>
-      {subtitle && <p className="text-xs text-gray-500 font-mono hidden sm:block">{subtitle}</p>}
-    </div>
-    {children}
-  </section>
-);
-
-const InputField = ({ label, name, value, onChange, type = 'text', placeholder, helper, isMonospace, disabled }) => (
-  <div className="w-full">
-    <label className="block text-[11px] font-mono font-bold text-gray-400 mb-2 uppercase tracking-widest">
-      {label}
-    </label>
-    {type === 'textarea' ? (
-      <textarea
-        name={name}
-        value={value ?? ''}
-        onChange={onChange}
-        placeholder={placeholder}
-        disabled={disabled}
-        rows={3}
-        className={`w-full bg-[#030814]/50 border border-[#1e293b] rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#14f195]/50 focus:ring-1 focus:ring-[#14f195]/50 transition-all resize-none ${disabled ? 'opacity-50 cursor-not-allowed' : ''} ${isMonospace ? 'font-mono text-sm' : ''}`}
-      />
-    ) : (
-      <input
-        type={type}
-        name={name}
-        value={value ?? ''}
-        onChange={onChange}
-        placeholder={placeholder}
-        disabled={disabled}
-        className={`w-full bg-[#030814]/50 border border-[#1e293b] rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#14f195]/50 focus:ring-1 focus:ring-[#14f195]/50 transition-all ${disabled ? 'opacity-50 cursor-not-allowed' : ''} ${isMonospace ? 'font-mono text-sm' : ''}`}
-      />
-    )}
-    {helper && <p className="text-xs text-gray-500 mt-2">{helper}</p>}
-  </div>
-);
+import { InputField, PageSection } from './UI/FormFields';
 
 const ConfirmDeleteDialog = ({ isOpen, onClose, onConfirm, title, message }) => {
   if (!isOpen) return null;

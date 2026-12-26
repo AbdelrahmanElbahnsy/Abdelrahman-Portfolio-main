@@ -12,8 +12,14 @@ const ConfirmModal = ({ isOpen, onClose, onConfirm, title, message, confirmLabel
   const [inputVal, setInputVal] = useState('');
   const inputRef = useRef(null);
 
+  const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
+  if (isOpen !== prevIsOpen) {
+    setPrevIsOpen(isOpen);
+    if (isOpen) setInputVal('');
+  }
+
   useEffect(() => {
-    if (isOpen) { setInputVal(''); setTimeout(() => inputRef.current?.focus(), 100); }
+    if (isOpen) { setTimeout(() => inputRef.current?.focus(), 100); }
   }, [isOpen]);
 
   useEffect(() => {
@@ -288,7 +294,11 @@ const UserDetailsModal = ({ isOpen, onClose, user, currentUserRole, onEdit, onRe
 const AddUserModal = ({ isOpen, onClose, onAdd, isSaving, currentUserRole }) => {
   const [form, setForm] = useState({ email: '', password: '', displayName: '', role: 'viewer' });
 
-  useEffect(() => { if (isOpen) setForm({ email: '', password: '', displayName: '', role: 'viewer' }); }, [isOpen]);
+  const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
+  if (isOpen !== prevIsOpen) {
+    setPrevIsOpen(isOpen);
+    if (isOpen) setForm({ email: '', password: '', displayName: '', role: 'viewer' });
+  }
   useEffect(() => {
     const h = (e) => { if (e.key === 'Escape' && isOpen && !isSaving) onClose(); };
     window.addEventListener('keydown', h);
@@ -366,9 +376,11 @@ const AddUserModal = ({ isOpen, onClose, onAdd, isSaving, currentUserRole }) => 
 const EditUserModal = ({ isOpen, onClose, user, currentUserRole, onSave, isSaving }) => {
   const [form, setForm] = useState({ displayName: '', role: 'viewer', disabled: false });
 
-  useEffect(() => {
+  const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
+  if (isOpen !== prevIsOpen) {
+    setPrevIsOpen(isOpen);
     if (isOpen && user) setForm({ displayName: user.displayName || '', role: user.role || 'viewer', disabled: user.disabled || false });
-  }, [isOpen, user]);
+  }
 
   useEffect(() => {
     const h = (e) => { if (e.key === 'Escape' && isOpen && !isSaving) onClose(); };

@@ -50,19 +50,18 @@ const JourneyManager = () => {
   });
 
   const [isEditorOpen, setIsEditorOpen] = useState(false);
-  const [editingExperience, setEditingExperience] = useState(null);
   const [activePhaseId, setActivePhaseId] = useState(null);
+  const [editingExperience, setEditingExperience] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [deletingExperience, setDeletingExperience] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  // Update active phase to the latest item by default if none selected
-  useEffect(() => {
-    if (items && items.length > 0 && !activePhaseId) {
-      setActivePhaseId(items[items.length - 1].id);
-    }
-  }, [items, activePhaseId]);
+  // Default the active phase to the latest item once items load
+  // (adjust state during render instead of setState in an effect)
+  if (items && items.length > 0 && !activePhaseId) {
+    setActivePhaseId(items[items.length - 1].id);
+  }
 
   // Subscribe to real-time updates
   useEffect(() => {

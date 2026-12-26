@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Activity, Database, Cloud, GitBranch, RefreshCw } from 'lucide-react';
 import { checkSystemHealth } from '../../../utils/systemHealth';
@@ -8,14 +8,7 @@ const SystemDiagnosticsModal = ({ isOpen, onClose, initialServiceKey }) => {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [selectedService, setSelectedService] = useState(initialServiceKey || 'firestore');
 
-  useEffect(() => {
-    if (isOpen) {
-      if (initialServiceKey) setSelectedService(initialServiceKey);
-      fetchDiagnostics();
-    }
-  }, [isOpen, initialServiceKey]);
-
-  const fetchDiagnostics = async () => {
+  const fetchDiagnostics = useCallback(async () => {
     setIsRefreshing(true);
     try {
       const data = await checkSystemHealth();
@@ -24,7 +17,22 @@ const SystemDiagnosticsModal = ({ isOpen, onClose, initialServiceKey }) => {
       console.error(err);
     }
     setIsRefreshing(false);
-  };
+  }, []);
+
+  // Sync the selected service when the modal opens with a target service
+  // (adjust state during render instead of setState in an effect)
+  const [prevOpenKey, setPrevOpenKey] = useState(null);
+  const openKey = isOpen ? (initialServiceKey || 'firestore') : null;
+  if (openKey !== prevOpenKey) {
+    setPrevOpenKey(openKey);
+    if (openKey) setSelectedService(openKey);
+  }
+
+  useEffect(() => {
+    if (isOpen) {
+      fetchDiagnostics();
+    }
+  }, [isOpen, fetchDiagnostics]);
 
   if (!isOpen) return null;
 

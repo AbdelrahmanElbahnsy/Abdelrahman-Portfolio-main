@@ -2,28 +2,17 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { X, Loader2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { IconRenderer } from '../../ui/IconRenderer';
-import { SectionHeader, InputField } from './shared';
+import { SectionHeader, InputField } from '../UI/FormFields';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // EDITOR MODAL
 // ─────────────────────────────────────────────────────────────────────────────
 const CertificationEditor = ({ isOpen, onClose, certification, onSave, isSaving, nextOrderNumber }) => {
-  const [formData, setFormData] = useState({});
-  const [initialData, setInitialData] = useState({});
-
-  useEffect(() => {
-    if (isOpen) {
-      if (certification) {
-        const data = { ...certification };
-        setFormData(data);
-        setInitialData(data);
-      } else {
-        const empty = { title: '', issuer: '', link: '', icon: '', order: '', date: '' };
-        setFormData(empty);
-        setInitialData(empty);
-      }
-    }
-  }, [isOpen, certification]);
+  // Parent mounts this editor only while open, so state initializes
+  // from the certification prop (same pattern as SocialEditor).
+  const defaultEmpty = { title: '', issuer: '', link: '', icon: '', order: '', date: '' };
+  const [formData, setFormData] = useState(certification ? { ...certification } : defaultEmpty);
+  const [initialData] = useState(certification ? { ...certification } : defaultEmpty);
 
   // Handle escape key to close
   useEffect(() => {
@@ -115,9 +104,9 @@ const CertificationEditor = ({ isOpen, onClose, certification, onSave, isSaving,
         <div className="flex-grow overflow-y-auto p-6 md:p-8 scrollbar-thin scrollbar-thumb-[#1e293b] scrollbar-track-transparent">
           <form id="certification-form" onSubmit={handleSubmit} className="space-y-2">
 
-            <SectionHeader number="01" title="IDENTITY" />
+            <SectionHeader variant="line" number="01" title="IDENTITY" />
             <div className="space-y-5">
-              <InputField
+              <InputField variant="solid" variant="solid"
                 id="certification-title"
                 label="CERTIFICATION TITLE"
                 name="title"
@@ -126,7 +115,7 @@ const CertificationEditor = ({ isOpen, onClose, certification, onSave, isSaving,
                 required
                 placeholder="e.g. CCNA (Routing & Switching)"
               />
-              <InputField
+              <InputField variant="solid" variant="solid"
                 id="certification-issuer"
                 label="ISSUER / INSTRUCTOR"
                 name="issuer"
@@ -137,9 +126,9 @@ const CertificationEditor = ({ isOpen, onClose, certification, onSave, isSaving,
               />
             </div>
 
-            <SectionHeader number="02" title="CREDENTIAL DETAILS" />
+            <SectionHeader variant="line" number="02" title="CREDENTIAL DETAILS" />
             <div className="space-y-5">
-              <InputField
+              <InputField variant="solid" variant="solid"
                 id="certification-link"
                 label="CREDENTIAL URL"
                 name="link"
@@ -177,10 +166,10 @@ const CertificationEditor = ({ isOpen, onClose, certification, onSave, isSaving,
               </div>
             </div>
 
-            <SectionHeader number="03" title="DISPLAY" />
+            <SectionHeader variant="line" number="03" title="DISPLAY" />
             <div className="space-y-5">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <InputField
+                <InputField variant="solid" variant="solid"
                   id="certification-order"
                   label="DISPLAY ORDER"
                   name="order"
@@ -194,7 +183,7 @@ const CertificationEditor = ({ isOpen, onClose, certification, onSave, isSaving,
                 {/* Only show Date field if editing an existing cert that already has a date value,
                     or when creating new (empty, user can optionally fill) */}
                 {(hasDate || !certification) && (
-                  <InputField
+                  <InputField variant="solid" variant="solid"
                     id="certification-date"
                     label="ISSUE DATE"
                     name="date"

@@ -38,36 +38,4 @@ const DeleteDialog = ({ certification, isDeleting, onCancel, onConfirm }) => {
   );
 };
 
-// ─────────────────────────────────────────────────────────────────────────────
-// EDITOR SECTION HEADER
-// ─────────────────────────────────────────────────────────────────────────────
-const SectionHeader = ({ number, title }) => (
-  <div className="flex items-center gap-3 mb-5 mt-8 first:mt-0">
-    <span className="text-[10px] font-mono text-gray-500 uppercase tracking-widest">{number} / {title}</span>
-    <div className="h-px bg-[#1e293b] flex-grow"></div>
-  </div>
-);
-
-// ─────────────────────────────────────────────────────────────────────────────
-// INPUT FIELD
-// ─────────────────────────────────────────────────────────────────────────────
-const InputField = ({ id, label, name, value, onChange, required, placeholder, helper, isMonospace, type = 'text' }) => (
-  <div className="w-full">
-    <label htmlFor={id} className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">
-      <span>{label} {required && <span className="text-[#14f195]">*</span>}</span>
-    </label>
-    <input
-      id={id}
-      type={type}
-      name={name}
-      value={value || ''}
-      onChange={onChange}
-      className={`w-full px-4 h-[48px] bg-[#0a0f1c] border border-[#1e293b] rounded-lg focus:border-[#14f195] text-white outline-none transition-colors ${isMonospace ? 'font-mono text-sm' : ''}`}
-      required={required}
-      placeholder={placeholder}
-    />
-    {helper && <p className="text-xs text-gray-500 mt-2">{helper}</p>}
-  </div>
-);
-
-export { DeleteDialog, SectionHeader, InputField };
+export { DeleteDialog };

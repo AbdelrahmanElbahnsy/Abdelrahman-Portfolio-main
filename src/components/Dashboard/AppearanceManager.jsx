@@ -28,7 +28,6 @@ const AppearanceManager = ({ currentUserRole }) => {
   
   const [draftSettings, setDraftSettings] = useState(DEFAULT_SETTINGS);
   const [isSaving, setIsSaving] = useState(false);
-  const [isDirty, setIsDirty] = useState(false);
 
   // Initialize draft from global settings
   useEffect(() => {
@@ -37,19 +36,15 @@ const AppearanceManager = ({ currentUserRole }) => {
     }
   }, [activeSettings]);
 
-  // Check for unsaved changes
-  useEffect(() => {
-    if (!activeSettings) return;
-    const isChanged = 
-      draftSettings.theme !== (activeSettings.theme || DEFAULT_SETTINGS.theme) ||
-      draftSettings.language !== (activeSettings.language || DEFAULT_SETTINGS.language) ||
-      draftSettings.primaryColor !== (activeSettings.primaryColor || DEFAULT_SETTINGS.primaryColor) ||
-      draftSettings.backgroundColor !== (activeSettings.backgroundColor || DEFAULT_SETTINGS.backgroundColor) ||
-      draftSettings.surfaceColor !== (activeSettings.surfaceColor || DEFAULT_SETTINGS.surfaceColor) ||
-      draftSettings.textColor !== (activeSettings.textColor || DEFAULT_SETTINGS.textColor);
-      
-    setIsDirty(isChanged);
-  }, [draftSettings, activeSettings]);
+  // Unsaved-changes flag is derived from draft vs active settings
+  const isDirty = !!activeSettings && (
+    draftSettings.theme !== (activeSettings.theme || DEFAULT_SETTINGS.theme) ||
+    draftSettings.language !== (activeSettings.language || DEFAULT_SETTINGS.language) ||
+    draftSettings.primaryColor !== (activeSettings.primaryColor || DEFAULT_SETTINGS.primaryColor) ||
+    draftSettings.backgroundColor !== (activeSettings.backgroundColor || DEFAULT_SETTINGS.backgroundColor) ||
+    draftSettings.surfaceColor !== (activeSettings.surfaceColor || DEFAULT_SETTINGS.surfaceColor) ||
+    draftSettings.textColor !== (activeSettings.textColor || DEFAULT_SETTINGS.textColor)
+  );
 
   const handleChange = (key, value) => {
     setDraftSettings(prev => ({ ...prev, [key]: value }));
@@ -75,7 +70,6 @@ const AppearanceManager = ({ currentUserRole }) => {
       // settings/appearance
       await crudService.set('settings', 'appearance', sanitizedPayload);
       toast.success('Portfolio appearance updated successfully!');
-      setIsDirty(false);
     } catch (err) {
       console.error('Firebase Save Error:', err);
       // Temporarily expose the exact Firebase error code/message to the UI
@@ -88,7 +82,6 @@ const AppearanceManager = ({ currentUserRole }) => {
   const handleReset = () => {
     if (confirm('Are you sure you want to reset the public portfolio to its default appearance? This will not delete any content.')) {
       setDraftSettings(DEFAULT_SETTINGS);
-      setIsDirty(true);
     }
   };
 

@@ -142,12 +142,11 @@ const HeroManager = () => {
   }
 
   // Proper Desktop-Oriented Live Preview Component
-  const LivePreview = () => {
-    const previewImage = imageFiles['portrait'] 
-      ? URL.createObjectURL(imageFiles['portrait']) 
-      : formData.portrait;
+  const previewImage = imageFiles['portrait']
+    ? URL.createObjectURL(imageFiles['portrait'])
+    : formData.portrait;
 
-    return (
+  const livePreview = (
       <div className="w-full flex flex-col">
         {/* Browser Frame */}
         <div className="bg-[#0a0f1c] rounded-xl border border-[#1e293b] shadow-2xl overflow-hidden flex flex-col w-full min-h-[400px]">
@@ -227,8 +226,7 @@ const HeroManager = () => {
           Preview reflects current unsaved form values.
         </p>
       </div>
-    );
-  };
+  );
 
   return (
     <div className="max-w-[1600px] mx-auto pb-16 animate-in fade-in duration-500">
@@ -488,7 +486,7 @@ const HeroManager = () => {
 
           {/* RIGHT COLUMN: Live Preview (40%) */}
           <div className="sticky top-6 pt-0 space-y-3">
-            <LivePreview />
+            {livePreview}
           </div>
 
         </form>

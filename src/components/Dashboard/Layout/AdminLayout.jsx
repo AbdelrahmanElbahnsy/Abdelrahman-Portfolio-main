@@ -16,10 +16,13 @@ const AdminLayoutContent = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
-  // Close mobile menu on route change
-  useEffect(() => {
+  // Close mobile menu on route change (adjust state during render,
+  // per React docs, instead of setState in an effect)
+  const [prevPathname, setPrevPathname] = useState(location.pathname);
+  if (location.pathname !== prevPathname) {
+    setPrevPathname(location.pathname);
     setIsMobileMenuOpen(false);
-  }, [location.pathname]);
+  }
 
   // Lenis smooth scroll must not run inside the Dashboard — it intercepts
   // ALL wheel/touch events globally and prevents our scroll containers from working.

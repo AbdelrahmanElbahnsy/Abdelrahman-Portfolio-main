@@ -35,6 +35,12 @@ views, shared bits, constants):
 - `UsersManager.jsx` → `users/` (UserModals, shared, constants)
 - `ProjectsManager.jsx` → `projects/` (EditorDrawer, shared, projectUtils)
 - `CertificationsManager.jsx` → `certifications/` (CertificationEditor, CertificationViews, shared)
+- `SocialsManager.jsx` → `socials/` (SocialEditor, SocialCard, shared)
+- `NavbarManager.jsx` → `navbar/` (NavbarEditor, NavbarCard)
+- `ContactManager.jsx` → `contact/` (ContactModals: EditorModal, DeleteModal)
+
+Editors initialize form state from props and are mounted only while open
+(SocialEditor pattern) — do not reintroduce reset-on-open effects.
 
 Convention for new splits: constants/helpers (non-components) go in
 `constants.js`/`*Utils.js`, components in `shared.jsx` — mixing them trips
@@ -42,8 +48,11 @@ Convention for new splits: constants/helpers (non-components) go in
 
 ## Admin UI system
 
-There is one admin UI approach: manager-local Tailwind components plus the
-three shared `cms/components` above. The former parallel systems were
+There is one admin UI approach: manager-local Tailwind components, the
+shared `components/Dashboard/UI/FormFields.jsx` (`SectionHeader`,
+`InputField`, `PageSection` — two preserved visual variants:
+`bordered`/`translucent` and `line`/`solid`), plus the three shared
+`cms/components` above. The former parallel systems were
 removed in the 2026-12-26 cleanup (Batch B) because they had zero usage:
 all `Premium*` components and 8 of 9 `UI/Enterprise/*` components.
 The sole survivor is `UI/Enterprise/State/EnterpriseEmptyState.jsx`,
@@ -52,16 +61,13 @@ into `cms/components`) when that file is next touched.
 
 ## Known remaining duplication (next steps, in order)
 
-1. `SocialsManager.jsx` (798 lines) and `NavbarManager.jsx` (722) still
-   need the same split as the four managers above.
-2. `SectionHeader`, `InputField`, and `DeleteDialog` are re-implemented
-   per manager (Certifications, Socials, Navbar, Journey, Skills, Media,
-   Settings variants). Extract one shared set into
-   `components/Dashboard/UI/` and migrate manager by manager, verifying
-   visually — the variants differ slightly in props/spacing, so this is
-   not a blind find-replace.
-3. Folder naming: `components/Dashboard` (capital) vs lowercase siblings.
-   Renaming is mechanical but touches every import; do it as its own
-   isolated commit if desired.
-4. `data/portfolioData.js` fallback can drift from Firestore content;
+1. `DeleteDialog` is still re-implemented per manager (Certifications,
+   Socials, Journey, Skills, Media variants; Navbar uses the shared
+   `cms/components/ConfirmDeleteDialog`). The variants differ in props and
+   copy, so extraction needs a per-manager visual check.
+2. Folder naming: `components/Dashboard` (capital, plus `Layout/`,
+   `Modals/`, `UI/` inside it) vs lowercase siblings. Renaming is
+   mechanical but the GitHub snapshot push cannot delete the old paths —
+   it needs one local `git mv` commit (see CLEANUP-STATUS.md).
+3. `data/portfolioData.js` fallback can drift from Firestore content;
    treat Firestore as source of truth.

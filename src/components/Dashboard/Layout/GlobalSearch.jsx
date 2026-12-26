@@ -12,11 +12,20 @@ export const GlobalSearch = ({ isOpen, onClose }) => {
   const inputRef = useRef(null);
   const navigate = useNavigate();
 
+  // Reset query/selection each time the palette opens (adjust state
+  // during render instead of setState in an effect)
+  const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
+  if (isOpen !== prevIsOpen) {
+    setPrevIsOpen(isOpen);
+    if (isOpen) {
+      setQuery('');
+      setSelectedIndex(0);
+    }
+  }
+
   useEffect(() => {
     if (isOpen) {
       setTimeout(() => inputRef.current?.focus(), 100);
-      setQuery('');
-      setSelectedIndex(0);
     }
   }, [isOpen]);
 
@@ -84,10 +93,6 @@ export const GlobalSearch = ({ isOpen, onClose }) => {
     : searchIndex.filter(item => item.title.toLowerCase().includes(query.toLowerCase()) || item.type.toLowerCase().includes(query.toLowerCase()));
 
   useEffect(() => {
-    setSelectedIndex(0);
-  }, [query]);
-
-  useEffect(() => {
     const handleKeyDown = (e) => {
       if (!isOpen) return;
       if (e.key === 'ArrowDown') {
@@ -134,7 +139,7 @@ export const GlobalSearch = ({ isOpen, onClose }) => {
               className="flex-1 bg-transparent border-none outline-none text-white placeholder-gray-500 text-lg"
               placeholder="Search anything (Projects, Skills, Pages...)"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => { setQuery(e.target.value); setSelectedIndex(0); }}
             />
             <div className="flex items-center gap-1">
               <kbd className="hidden sm:inline-block px-2 py-1 text-xs text-gray-400 bg-white/5 border border-white/10 rounded">ESC</kbd>

@@ -186,7 +186,7 @@ const AboutManager = () => {
     return <div className="flex justify-center p-12"><Loader2 className="w-10 h-10 animate-spin text-[#14f195]" /></div>;
   }
 
-  const LivePreview = () => (
+  const livePreview = (
     <div className="w-full flex flex-col bg-[#0a0f1c] rounded-2xl border border-[#1e293b] p-6 shadow-xl relative overflow-hidden">
       <div className="mb-6">
         <span className="text-[#14f195] font-mono uppercase tracking-widest text-[10px] mb-2 block">
@@ -536,7 +536,7 @@ const AboutManager = () => {
         {/* PREVIEW COLUMN (25%) */}
         <div className="w-full lg:w-[25%] lg:min-w-[320px] lg:max-w-[380px] shrink-0 lg:sticky lg:top-[100px]">
           <h3 className="text-[11px] font-bold text-gray-500 uppercase tracking-widest mb-4">Live Preview</h3>
-          <LivePreview />
+          {livePreview}
         </div>
 
       </form>

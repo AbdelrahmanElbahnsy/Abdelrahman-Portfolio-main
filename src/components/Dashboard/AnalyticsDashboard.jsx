@@ -36,6 +36,13 @@ const AnalyticsDashboard = () => {
     recentDailyVisits: [],
   });
   const [loading, setLoading] = useState(true);
+  // Date-range labels are fixed for the lifetime of the dashboard view;
+  // compute once instead of calling Date.now() during render.
+  const [dateLabels] = useState(() => ({
+    todayDate: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+    start7: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+    start30: new Date(Date.now() - 29 * 24 * 60 * 60 * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+  }));
   const [error, setError] = useState(null);
 
   useEffect(() => {
@@ -101,9 +108,7 @@ const AnalyticsDashboard = () => {
 
   const hasVisits = stats?.totalVisits > 0;
 
-  const todayDate = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-  const start7 = new Date(Date.now() - 6 * 24 * 60 * 60 * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-  const start30 = new Date(Date.now() - 29 * 24 * 60 * 60 * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  const { todayDate, start7, start30 } = dateLabels;
 
   return (
     <motion.div variants={containerVariants} initial="hidden" animate="show" className="w-full space-y-6 pb-20 pt-4 md:pt-8">

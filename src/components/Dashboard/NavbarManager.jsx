@@ -349,7 +349,7 @@ const NavbarManager = () => {
       await remove(deletingItem.id);
       toast.success('Navigation link deleted');
       setDeletingItem(null);
-    } catch (err) {
+    } catch {
       toast.error('Failed to delete link');
     }
   }, [deletingItem, remove]);
@@ -413,7 +413,7 @@ const NavbarManager = () => {
         update(prevItem.id, { order: currentOrder })
       ]);
       toast.success('Order updated');
-    } catch (err) {
+    } catch {
       toast.error('Failed to update order');
     }
   }, [items, update]);
@@ -431,7 +431,7 @@ const NavbarManager = () => {
         update(nextItem.id, { order: currentOrder })
       ]);
       toast.success('Order updated');
-    } catch (err) {
+    } catch {
       toast.error('Failed to update order');
     }
   }, [items, update]);

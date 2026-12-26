@@ -233,7 +233,7 @@ export default function MediaLibraryCore({ isSelectionMode = false, onSelectAsse
       await remove(deleteTarget.id);
       await fetchAll();
       toast.success('Removed from Media Library.', { id: 'delete' });
-    } catch (err) {
+    } catch {
       toast.error('Failed to remove asset.', { id: 'delete' });
     } finally {
       setDeleteTarget(null);

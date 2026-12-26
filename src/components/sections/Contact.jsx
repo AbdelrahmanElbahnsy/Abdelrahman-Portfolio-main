@@ -9,7 +9,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { safeUrl } from '../../utils/safeUrl';
 
 const Contact = () => {
-    const { t, language } = useLanguage();
+    const { t } = useLanguage();
     const [status, setStatus] = useState("READY");
     const [logLines, setLogLines] = useState([]);
     const [finalSuccess, setFinalSuccess] = useState(false);
@@ -48,7 +48,7 @@ const Contact = () => {
     const leftRef = useRef(null);
     const rightRef = useRef(null);
     const oppsRef = useRef(null);
-    const { data: firestoreData, loading, error, subscribe } = useFirestoreSingleDoc('contact', 'main');
+    const { data: firestoreData, subscribe } = useFirestoreSingleDoc('contact', 'main');
     
     useEffect(() => {
         const unsubscribe = subscribe();

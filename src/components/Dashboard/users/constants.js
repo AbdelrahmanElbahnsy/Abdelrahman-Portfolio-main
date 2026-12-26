@@ -1,4 +1,3 @@
-import { Users, Check } from 'lucide-react';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // CONSTANTS & HELPERS

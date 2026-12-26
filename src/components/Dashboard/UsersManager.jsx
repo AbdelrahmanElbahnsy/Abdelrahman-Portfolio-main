@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { useAuth } from '../../hooks/useAuth';
-import { Users, UserPlus, CheckCircle2, Search, Edit2, Key, AlertTriangle, X, Filter, Lock, ShieldCheck, Eye, Trash2, MoreVertical, LockOpen, RefreshCw, ChevronDown, UserX, Circle } from 'lucide-react';
+import { UserPlus, CheckCircle2, Search, Edit2, Key, AlertTriangle, X, Filter, Lock, ShieldCheck, Eye, Trash2, MoreVertical, LockOpen, RefreshCw, ChevronDown, UserX, Circle } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { UserAvatar, TableSkeleton } from './users/shared';
 import { ROLE_LABELS, ROLE_COLORS, getProviderLabel, getProviderBadge, fmtDate, fmtDateTime, safeFetchJson } from './users/constants';

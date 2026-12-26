@@ -11,8 +11,8 @@ import { safeUrl } from '../../utils/safeUrl';
 
 const Footer = () => {
     const { t, language } = useLanguage();
-    const { data: profileData, loading: profileLoading, error: profileError, subscribe: subscribeProfile } = useFirestoreSingleDoc('profile', 'main');
-    const { data: heroData, loading: heroLoading, error: heroError, subscribe: subscribeHero } = useFirestoreSingleDoc('hero', 'main');
+    const { data: profileData, subscribe: subscribeProfile } = useFirestoreSingleDoc('profile', 'main');
+    const { data: heroData, subscribe: subscribeHero } = useFirestoreSingleDoc('hero', 'main');
 
     useEffect(() => {
         const unsubscribeProfile = subscribeProfile();

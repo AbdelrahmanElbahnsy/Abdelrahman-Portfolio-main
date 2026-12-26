@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Activity, Database, Cloud, GitBranch, RefreshCw, CheckCircle, AlertTriangle } from 'lucide-react';
+import { X, Activity, Database, Cloud, GitBranch, RefreshCw } from 'lucide-react';
 import { checkSystemHealth } from '../../../utils/systemHealth';
 
 const SystemDiagnosticsModal = ({ isOpen, onClose, initialServiceKey }) => {

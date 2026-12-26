@@ -4,6 +4,11 @@ import { checkSystemHealth } from '../utils/systemHealth';
 
 const DashboardContext = createContext();
 
+const COLLECTIONS = [
+  'projects', 'skills', 'certifications', 'journey',
+  'socials', 'navbarItems', 'hero', 'about', 'profile', 'contact'
+];
+
 export const useDashboard = () => useContext(DashboardContext);
 
 export const DashboardProvider = ({ children }) => {
@@ -21,11 +26,6 @@ export const DashboardProvider = ({ children }) => {
     isRefetching: false,
     error: null,
   });
-
-  const COLLECTIONS = [
-    'projects', 'skills', 'certifications', 'journey', 
-    'socials', 'navbarItems', 'hero', 'about', 'profile', 'contact'
-  ];
 
   const fetchMetrics = useCallback(async (isRefresh = false) => {
     if (isRefresh) {

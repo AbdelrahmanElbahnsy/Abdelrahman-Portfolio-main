@@ -4,9 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../hooks/useAuth';
 import { useFirestoreSingleDoc } from '../../../cms/hooks/useFirestoreSingleDoc';
-import { 
-  User, Settings, Palette, LogOut, ChevronDown, Shield, Keyboard, Key
-} from 'lucide-react';
+import { User, Settings, LogOut, ChevronDown, Shield } from 'lucide-react';
 
 const ROLE_LABELS = {
   owner: 'Owner',

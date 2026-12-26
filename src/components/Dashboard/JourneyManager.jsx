@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, memo } from 'react';
+import React, { useState, useEffect, memo } from 'react';
 import { useFirestoreCrud } from '../../cms/hooks/useFirestoreCrud';
 import { Plus, Loader2, FolderOpen, AlertTriangle } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -99,7 +99,7 @@ const JourneyManager = () => {
       await remove(deletingExperience.id);
       toast.success('Experience deleted successfully');
       setDeletingExperience(null);
-    } catch (err) {
+    } catch {
       toast.error('Failed to delete experience');
     } finally {
       setIsDeleting(false);
@@ -157,7 +157,7 @@ const JourneyManager = () => {
         update(prevItem.id, { order: tempOrder })
       ]);
       toast.success('Order updated');
-    } catch (err) {
+    } catch {
       toast.error('Failed to update order');
     }
   };
@@ -174,7 +174,7 @@ const JourneyManager = () => {
         update(nextItem.id, { order: tempOrder })
       ]);
       toast.success('Order updated');
-    } catch (err) {
+    } catch {
       toast.error('Failed to update order');
     }
   };
@@ -233,7 +233,6 @@ const JourneyManager = () => {
                   <div className="flex flex-col md:flex-row items-stretch md:items-start justify-between min-w-full mx-auto max-w-[1200px]">
                     {items.map((item, idx) => {
                       const isActive = activePhaseId === item.id;
-                      const nextItem = items[idx + 1];
                       const prevItem = items[idx - 1];
 
                       return (

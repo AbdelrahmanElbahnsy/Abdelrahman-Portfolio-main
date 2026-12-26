@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { sendEmailVerification } from 'firebase/auth';
-import { Shield, CheckCircle2, Clock, Calendar, Lock, Activity, Edit2, Users, Copy, Check, Key, ShieldCheck, ShieldAlert, UserCircle, Mail, Fingerprint, Globe, Zap, ChevronRight, Info, WifiOff } from 'lucide-react';
+import { Shield, CheckCircle2, Clock, Calendar, Lock, Activity, Edit2, Key, ShieldCheck, ShieldAlert, UserCircle, Mail, Fingerprint, Globe, Zap, ChevronRight, Info, WifiOff } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { InfoRow, PageSection, CopyButton } from './shared';
 import { ROLE_LABELS, ACCESS_LEVELS, ROLE_COLORS, getPermissions } from './constants';
@@ -468,7 +468,7 @@ const EmailVerificationCard = ({ user, isEmailVerified, refreshUser }) => {
       } else {
         toast.error('Email is still unverified.');
       }
-    } catch (err) {
+    } catch {
       toast.error('Failed to check verification status.');
     } finally {
       setIsChecking(false);

@@ -1,12 +1,11 @@
-import React, { useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { 
-  Activity, Database, Cloud, Zap, CheckCircle2, Clock, CheckCircle, 
-  FileText, Code, Image as ImageIcon, Briefcase,
-  AlertTriangle, FolderOpen, LayoutTemplate, Link as LinkIcon, Award,
-  Terminal, Home, Info, Phone, Edit, ExternalLink, RefreshCw, GitBranch, User, Settings, Filter,
-  Bell, HardDrive, ShieldCheck, ChevronRight, Search, X
+import {
+  Activity, Database, Cloud, Zap, CheckCircle2, Clock, CheckCircle, FileText, Code,
+  Image as ImageIcon, Briefcase, AlertTriangle, FolderOpen, LayoutTemplate, Link as LinkIcon,
+  Award, Terminal, Home, Info, Phone, ExternalLink, RefreshCw, GitBranch, User, Settings,
+  HardDrive, ShieldCheck, ChevronRight, Search, X
 } from 'lucide-react';
 import { 
   PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip
@@ -15,7 +14,7 @@ import AnalyticsIntegrationModal from './Modals/AnalyticsIntegrationModal';
 import HealthDiagnosticsModal from './Modals/HealthDiagnosticsModal';
 import SystemDiagnosticsModal from './Modals/SystemDiagnosticsModal';
 import { useDashboard } from '../../context/DashboardContext';
-import { formatDistanceToNow, isToday, isYesterday, isThisWeek, isThisMonth } from 'date-fns';
+import { formatDistanceToNow } from 'date-fns';
 
 const CustomTooltip = ({ active, payload }) => {
   if (active && payload && payload.length) {
@@ -36,7 +35,7 @@ const CustomTooltip = ({ active, payload }) => {
 
 const OverviewDashboard = () => {
   const { 
-    counts, latestUpdates, recentActivity, pendingTasks, 
+    counts, latestUpdates, pendingTasks, 
     notifications, healthScore, healthDiagnostics, storageStats,
     systemHealth, isLoading, isRefetching, refreshDashboard 
   } = useDashboard();

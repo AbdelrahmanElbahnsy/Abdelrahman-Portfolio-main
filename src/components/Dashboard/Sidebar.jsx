@@ -1,10 +1,9 @@
-import React, { memo, useRef } from 'react';
+import React, { memo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
-import { 
-  Briefcase, Code, Terminal, User, BookOpen, LogOut, Home, 
-  Info, Award, Phone, BarChart3, Navigation, Link as LinkIcon, 
-  ChevronLeft, Settings, Database, Activity, LayoutDashboard 
+import {
+  Briefcase, Code, Terminal, User, Home, Info, Award, Phone, BarChart3, Navigation,
+  Link as LinkIcon, ChevronLeft, Settings, Database, LayoutDashboard
 } from 'lucide-react';
 import { useDashboard } from '../../context/DashboardContext';
 

@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { useImageUpload } from '../../../cms/hooks/useImageUpload';
-import { Edit2, X, Upload, Copy } from 'lucide-react';
+import { Edit2, X, Upload } from 'lucide-react';
 import { InputField, ModalSectionHeader, CopyButton } from './shared';
 
 // ─────────────────────────────────────────────────────────────────────────────

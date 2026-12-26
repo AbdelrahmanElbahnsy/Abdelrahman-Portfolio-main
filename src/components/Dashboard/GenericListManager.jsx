@@ -98,7 +98,7 @@ const GenericListManager = ({ title, collectionName, fields }) => {
       try {
         await remove(id);
         toast.success('Item Deleted');
-      } catch (err) {
+      } catch {
         toast.error('Failed to delete');
       }
     }

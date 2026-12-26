@@ -110,7 +110,7 @@ export const useImageUpload = () => {
 
       xhr.send(formData);
     });
-  }, []);
+  }, [user]);
 
   const resetUploadState = useCallback(() => {
     if (xhrRef.current) xhrRef.current.abort();

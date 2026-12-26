@@ -16,7 +16,6 @@ import {
 } from 'firebase/firestore';
 import { db } from '../../services/firebase';
 
-
 /**
  * Shared subscription cache (one Firestore listener per collection+options
  * or per document, refcounted). The public page previously opened duplicate
@@ -283,7 +282,7 @@ export const crudService = {
           const d = snap.data();
           title = d.title || d.name || d.label || 'Item';
         }
-      } catch (e) {}
+      } catch { /* ignore: keep fallback */ }
 
       await deleteDoc(docRef);
       await this._logActivity('delete', collectionName, id, `Deleted ${title}`);

@@ -7,7 +7,7 @@ import { useGSAP } from '@gsap/react';
 import { heroTechSlider, personalInfo } from '../../data/portfolioData';
 import { IconRenderer } from '../ui/IconRenderer';
 import { useMagneticEffect } from '../../hooks/useMagneticEffect';
-import SplitText from '../ui/SplitText';
+
 import Lightbox from '../ui/Lightbox';
 import { useFirestoreSingleDoc } from '../../cms/hooks/useFirestoreSingleDoc';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -29,8 +29,6 @@ const Hero = ({ splashDone = true }) => {
     const dataSource = firestoreData;
     
     const badge = language === 'ar' ? (dataSource?.badgeAr || personalInfo.badgeAr || t(dataSource?.badge || personalInfo.badge || '')) : (dataSource?.badge || personalInfo.badge || '');
-    const firstName = dataSource?.firstName || personalInfo.firstName || '';
-    const lastName = dataSource?.lastName || personalInfo.lastName || '';
     const fullNameAr = dataSource?.fullNameAr || personalInfo.fullNameAr || '';
     const description = language === 'ar' ? (dataSource?.descriptionAr || personalInfo.descriptionAr || t(dataSource?.description || personalInfo.description || '')) : (dataSource?.description || personalInfo.description || '');
 

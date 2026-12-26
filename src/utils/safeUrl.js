@@ -20,7 +20,7 @@ export const safeUrl = (url) => {
             return trimmed;
         }
         return null;
-    } catch (err) {
+    } catch {
         if (trimmed.includes(':')) {
             return null;
         }

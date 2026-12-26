@@ -36,7 +36,7 @@ async function runTests() {
     try {
       await page.goto(url, { waitUntil: 'load', timeout: 5000 });
       break;
-    } catch (e) {
+    } catch {
       await new Promise(r => setTimeout(r, 2000));
     }
   }

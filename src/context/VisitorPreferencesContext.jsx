@@ -28,7 +28,7 @@ export const VisitorPreferencesProvider = ({ children }) => {
     try {
       const stored = localStorage.getItem('visitor-preferences');
       if (stored) return JSON.parse(stored);
-    } catch (e) {}
+    } catch { /* ignore: keep fallback */ }
     return { theme: null, language: null, themeFingerprint: null, languageFingerprint: null };
   });
 
@@ -60,7 +60,7 @@ export const VisitorPreferencesProvider = ({ children }) => {
       setPreferences(newPreferences);
       try {
         localStorage.setItem('visitor-preferences', JSON.stringify(newPreferences));
-      } catch (e) {}
+      } catch { /* ignore: keep fallback */ }
     }
   }, [activeSettings, preferences]);
 
@@ -82,7 +82,7 @@ export const VisitorPreferencesProvider = ({ children }) => {
     setPreferences(newPreferences);
     try {
       localStorage.setItem('visitor-preferences', JSON.stringify(newPreferences));
-    } catch (e) {}
+    } catch { /* ignore: keep fallback */ }
   };
 
   const toggleVisitorLanguage = () => {
@@ -99,7 +99,7 @@ export const VisitorPreferencesProvider = ({ children }) => {
     setPreferences(newPreferences);
     try {
       localStorage.setItem('visitor-preferences', JSON.stringify(newPreferences));
-    } catch (e) {}
+    } catch { /* ignore: keep fallback */ }
   };
 
   return (

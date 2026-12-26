@@ -19,7 +19,7 @@ export async function checkSystemHealth() {
     await getDocs(q);
     status.firestore.latency = Math.round(performance.now() - start);
     status.firestore.status = 'online';
-  } catch (error) {
+  } catch {
     status.firestore.status = 'error';
     status.firestore.reason = 'Database connection failed or permission denied.';
   }

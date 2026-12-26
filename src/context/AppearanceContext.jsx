@@ -14,7 +14,7 @@ export const AppearanceProvider = ({ children }) => {
       if (cached) {
         return JSON.parse(cached);
       }
-    } catch (e) {}
+    } catch { /* ignore: keep fallback */ }
     return null;
   });
 
@@ -40,7 +40,7 @@ export const AppearanceProvider = ({ children }) => {
       
       try {
         localStorage.setItem('portfolio-appearance-cache', JSON.stringify(mergedSettings));
-      } catch(e) {}
+      } catch { /* ignore: keep fallback */ }
       
       if (mergedSettings.language) {
         localStorage.setItem('portfolio-language', mergedSettings.language);

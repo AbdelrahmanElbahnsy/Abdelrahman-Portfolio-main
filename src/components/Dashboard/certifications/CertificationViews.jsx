@@ -1,4 +1,4 @@
-import { Edit2, Trash2, ExternalLink, Grid, ArrowUp, ArrowDown } from 'lucide-react';
+import { Edit2, Trash2, ExternalLink, ArrowUp, ArrowDown } from 'lucide-react';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // CERTIFICATION CARD (Grid View)

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, FileText, ChevronRight, Briefcase, Code, Award, Home, Info, Terminal, Phone, Link as LinkIcon, Navigation, Loader2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -17,26 +17,33 @@ export const GlobalSearch = ({ isOpen, onClose }) => {
       setTimeout(() => inputRef.current?.focus(), 100);
       setQuery('');
       setSelectedIndex(0);
-
-      if (searchableDocs.length === 0) {
-        const fetchAllDocs = async () => {
-          setIsLoading(true);
-          const collections = ['projects', 'skills', 'certifications', 'journey', 'hero', 'about', 'navbarItems', 'socials'];
-          try {
-            const promises = collections.map(col => 
-              crudService.getAll(col).then(docs => docs.map(d => ({ ...d, _collection: col })))
-            );
-            const results = await Promise.all(promises);
-            setSearchableDocs(results.flat());
-          } catch (error) {
-            console.error("Search fetch error", error);
-          }
-          setIsLoading(false);
-        };
-        fetchAllDocs();
-      }
     }
   }, [isOpen]);
+
+  useEffect(() => {
+    if (isOpen && searchableDocs.length === 0) {
+      const fetchAllDocs = async () => {
+        setIsLoading(true);
+        const collections = ['projects', 'skills', 'certifications', 'journey', 'hero', 'about', 'navbarItems', 'socials'];
+        try {
+          const promises = collections.map(col =>
+            crudService.getAll(col).then(docs => docs.map(d => ({ ...d, _collection: col })))
+          );
+          const results = await Promise.all(promises);
+          setSearchableDocs(results.flat());
+        } catch (error) {
+          console.error("Search fetch error", error);
+        }
+        setIsLoading(false);
+      };
+      fetchAllDocs();
+    }
+  }, [isOpen, searchableDocs.length]);
+
+  const handleSelect = useCallback((link) => {
+    navigate(link);
+    onClose();
+  }, [navigate, onClose]);
 
   const searchIndex = useMemo(() => {
     const staticRoutes = [
@@ -98,12 +105,8 @@ export const GlobalSearch = ({ isOpen, onClose }) => {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, filteredResults, selectedIndex, onClose]);
+  }, [isOpen, filteredResults, selectedIndex, onClose, handleSelect]);
 
-  const handleSelect = (link) => {
-    navigate(link);
-    onClose();
-  };
 
   if (!isOpen) return null;
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useFirestoreSingleDoc } from '../../cms/hooks/useFirestoreSingleDoc';
 import { Mail, Phone, MapPin, Loader2, Check, Edit2, Trash2, ArrowUp, ArrowDown, Plus, X, AlertTriangle } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -108,7 +108,7 @@ const ContactManager = () => {
       
       setIsSuccess(true);
       setTimeout(() => setIsSuccess(false), 3000);
-    } catch (err) {
+    } catch {
       toast.error('Failed to update contact info');
     } finally {
       setIsSaving(false);
@@ -149,15 +149,17 @@ const ContactManager = () => {
 
   // === EDITOR MODAL COMPONENT ===
   const EditorModal = () => {
-    if (!editorState.isOpen) return null;
     const { type, mode, item } = editorState;
-    
-    const [form, setForm] = useState(item || { 
-      id: generateId(), 
-      value: '', 
+
+    // Hook must run unconditionally (before the closed-state return below).
+    const [form, setForm] = useState(item || {
+      id: generateId(),
+      value: '',
       label: type === 'emails' ? 'Personal' : type === 'phones' ? 'Mobile' : 'Home',
-      isPrimary: localData[type].length === 0 // Auto set primary if it's the first item
+      isPrimary: (localData[type]?.length ?? 0) === 0 // Auto set primary if it's the first item
     });
+
+    if (!editorState.isOpen) return null;
 
     const isEmail = type === 'emails';
     const isPhone = type === 'phones';

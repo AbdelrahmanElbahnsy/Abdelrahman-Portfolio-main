@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { UserPlus, Shield, CheckCircle2, Edit2, ShieldAlert, Key, AlertTriangle, X, Calendar, Clock, Lock, Mail, Trash2, LockOpen, RefreshCw, Globe, Fingerprint, Copy } from 'lucide-react';
+import { UserPlus, Shield, CheckCircle2, Edit2, ShieldAlert, Key, AlertTriangle, X, Calendar, Clock, Lock, Mail, Trash2, LockOpen, RefreshCw, Globe, Fingerprint } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { CopyButton, UserAvatar } from './shared';
 import { ROLE_LABELS, ROLE_DESCRIPTIONS, ROLE_COLORS, getProviderLabel, fmtDate, fmtDateTime, PERMISSIONS_BY_ROLE } from './constants';

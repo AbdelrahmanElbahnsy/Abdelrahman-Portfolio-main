@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Plus, RefreshCw, Download, FileText, Code, Award, Terminal, Link as LinkIcon, Image as ImageIcon, Database } from 'lucide-react';
+import { Plus, RefreshCw, Download, FileText, Code, Award, Terminal, Link as LinkIcon, Database } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
@@ -86,7 +86,7 @@ const QuickActions = () => {
     try {
       await refreshDashboard();
       toast.success('Dashboard synced successfully', { id: toastId });
-    } catch (err) {
+    } catch {
       toast.error('Failed to sync dashboard', { id: toastId });
     }
   };

@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
 import { useGSAP } from '@gsap/react';
 import { about as fallbackAbout, personalInfo } from '../../data/portfolioData';
 import { useFirestoreSingleDoc } from '../../cms/hooks/useFirestoreSingleDoc';
@@ -25,9 +25,9 @@ const About = () => {
         let badges = fallbackAbout.badges;
         let terminalItems = fallbackAbout.terminalItems;
         
-        try { if (firestoreData.paragraphsJson) paragraphs = JSON.parse(firestoreData.paragraphsJson); } catch(e) {}
-        try { if (firestoreData.badgesJson) badges = JSON.parse(firestoreData.badgesJson); } catch(e) {}
-        try { if (firestoreData.terminalItemsJson) terminalItems = JSON.parse(firestoreData.terminalItemsJson); } catch(e) {}
+        try { if (firestoreData.paragraphsJson) paragraphs = JSON.parse(firestoreData.paragraphsJson); } catch { /* ignore: keep fallback */ }
+        try { if (firestoreData.badgesJson) badges = JSON.parse(firestoreData.badgesJson); } catch { /* ignore: keep fallback */ }
+        try { if (firestoreData.terminalItemsJson) terminalItems = JSON.parse(firestoreData.terminalItemsJson); } catch { /* ignore: keep fallback */ }
 
         return {
             ...fallbackAbout,
@@ -45,7 +45,6 @@ const About = () => {
         paragraphs: rawParagraphs, 
         badges: rawBadges, 
         terminalItems: rawTerminalItems,
-        subtitleAr, titleAr, leadAr
     } = about;
 
     const subtitle = language === 'ar' ? (about.subtitleAr || rawSubtitle) : rawSubtitle;

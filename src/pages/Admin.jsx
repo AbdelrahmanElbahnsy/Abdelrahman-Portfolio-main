@@ -1,7 +1,6 @@
 import React, { lazy, Suspense, memo } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import AdminLayout from '../components/Dashboard/Layout/AdminLayout';
-import { skillsSchema, heroSchema, journeySchema, aboutSchema } from '../cms/schemas';
 
 // Lazy loaded dashboard sections for bundle optimization
 const OverviewDashboard = lazy(() => import('../components/Dashboard/OverviewDashboard'));
@@ -9,7 +8,6 @@ const AnalyticsDashboard = lazy(() => import('../components/Dashboard/AnalyticsD
 const ProjectsManager = lazy(() => import('../components/Dashboard/ProjectsManager'));
 const SkillsManager = lazy(() => import('../components/Dashboard/SkillsManager'));
 const AccountCenter = lazy(() => import('../components/Dashboard/AccountCenter'));
-const GenericListManager = lazy(() => import('../components/Dashboard/GenericListManager'));
 const ContactManager = lazy(() => import('../components/Dashboard/ContactManager'));
 const FeatureUnavailable = lazy(() => import('../components/Dashboard/FeatureUnavailable'));
 const HeroManager = lazy(() => import('../components/Dashboard/HeroManager'));

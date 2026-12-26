@@ -10,6 +10,15 @@ import { useVisitorPreferences } from '../../context/VisitorPreferencesContext';
 import { safeUrl } from '../../utils/safeUrl';
 import { getLenis } from '../../utils/smoothScroll';
 
+const DEFAULT_NAV_LINKS = [
+    { name: 'Home', href: '#home', id: 'hero', icon: 'fas fa-home' },
+    { name: 'About', href: '#about', id: 'about', icon: 'fas fa-user' },
+    { name: 'Skills', href: '#skills', id: 'skills', icon: 'fas fa-tools' },
+    { name: 'Projects', href: '#projects', id: 'projects', icon: 'fas fa-project-diagram' },
+    { name: 'Certifications', href: '#certifications', id: 'certifications', icon: 'fas fa-certificate' },
+    { name: 'Journey', href: '#journey', id: 'journey', icon: 'fas fa-route' },
+];
+
 const Navbar = ({ splashDone = true }) => {
     const { data: profileData, subscribe: subscribeProfile } = useFirestoreSingleDoc('profile', 'main');
     const { data: navbarItemsData, subscribe: subscribeNavbar } = useFirestoreCrud('navbarItems', { orderByField: 'order', orderDirection: 'asc' });
@@ -63,23 +72,15 @@ const Navbar = ({ splashDone = true }) => {
     const menuItemsRef = useRef(null);
     const isScrollingRef = useRef(false);
 
-    const defaultNavLinks = [
-        { name: 'Home', href: '#home', id: 'hero', icon: 'fas fa-home' },
-        { name: 'About', href: '#about', id: 'about', icon: 'fas fa-user' },
-        { name: 'Skills', href: '#skills', id: 'skills', icon: 'fas fa-tools' },
-        { name: 'Projects', href: '#projects', id: 'projects', icon: 'fas fa-project-diagram' },
-        { name: 'Certifications', href: '#certifications', id: 'certifications', icon: 'fas fa-certificate' },
-        { name: 'Journey', href: '#journey', id: 'journey', icon: 'fas fa-route' },
-    ];
 
     const navLinks = React.useMemo(() => {
-        const sourceData = (!navbarItemsData || navbarItemsData.length === 0) ? defaultNavLinks : navbarItemsData;
+        const sourceData = (!navbarItemsData || navbarItemsData.length === 0) ? DEFAULT_NAV_LINKS : navbarItemsData;
         const desiredOrder = ['#home', '#hero', '#about', '#skills', '#projects', '#certifications', '#journey'];
         
         return sourceData
             .filter(item => item.href !== '#contact')
             .map(item => {
-                const fallbackLink = defaultNavLinks.find(link => link.href === item.href) || {};
+                const fallbackLink = DEFAULT_NAV_LINKS.find(link => link.href === item.href) || {};
                 const href = item.href || fallbackLink.href || '#';
                 const cleanHash = href.replace('#', '').toLowerCase();
                 const id = cleanHash === 'home' ? 'hero' : cleanHash || fallbackLink.id || '';
@@ -233,8 +234,6 @@ const Navbar = ({ splashDone = true }) => {
         },
         { scope: headerRef, dependencies: [splashDone] },
     );
-
-    const hasUserScrolledRef = useRef(false);
 
     useEffect(() => {
         let ticking = false;

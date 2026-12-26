@@ -1,16 +1,11 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Activity, Eye, FileText, AlertCircle, Settings } from 'lucide-react';
+import { X, Activity, Eye, FileText, Settings } from 'lucide-react';
 
 const AnalyticsIntegrationModal = ({ isOpen, onClose }) => {
   const [selectedProvider, setSelectedProvider] = useState('google');
-  const [showError, setShowError] = useState(false);
 
   if (!isOpen) return null;
-
-  const handleConfigure = () => {
-    setShowError(true);
-  };
 
   const providers = {
     google: {
@@ -82,7 +77,6 @@ const AnalyticsIntegrationModal = ({ isOpen, onClose }) => {
                   key={provider.id}
                   onClick={() => {
                     setSelectedProvider(provider.id);
-                    setShowError(false);
                   }}
                   className={`w-full flex items-center gap-3 p-3 rounded-xl border transition-all text-left ${
                     selectedProvider === provider.id 

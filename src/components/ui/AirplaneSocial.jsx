@@ -6,7 +6,7 @@ import { safeUrl } from '../../utils/safeUrl';
 import { IconRenderer } from './IconRenderer';
 
 const AirplaneSocial = () => {
-    const { data: firestoreData, loading, error, subscribe } = useFirestoreCrud('socials', { orderByField: 'order', orderDirection: 'asc' });
+    const { data: firestoreData, subscribe } = useFirestoreCrud('socials', { orderByField: 'order', orderDirection: 'asc' });
     const [isActive, setIsActive] = useState(false);
     const menuRef = useRef(null);
     const triggerRef = useRef(null);

@@ -1,4 +1,4 @@
-import { Shield, Palette, AlertTriangle, Activity, Users } from 'lucide-react';
+import { Shield, Palette, AlertTriangle, Activity } from 'lucide-react';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // CONSTANTS

@@ -79,7 +79,7 @@ const DeleteDialog = ({ social, isDeleting, onCancel, onConfirm }) => {
 const SocialEditor = ({ isOpen, onClose, social, onSave, isSaving, nextOrderNumber }) => {
   const defaultEmpty = { platform: '', url: '', icon: '', order: '' };
   const [formData, setFormData] = useState(social ? { ...social } : defaultEmpty);
-  const [initialData, setInitialData] = useState(social ? { ...social } : defaultEmpty);
+  const [initialData] = useState(social ? { ...social } : defaultEmpty);
 
   // Handle escape key to close
   useEffect(() => {
@@ -407,7 +407,7 @@ const SocialsManager = () => {
       await remove(deletingSocial.id);
       toast.success('Social link deleted');
       setDeletingSocial(null);
-    } catch (err) {
+    } catch {
       toast.error('Failed to delete social link');
     } finally {
       setIsDeleting(false);
@@ -475,7 +475,7 @@ const SocialsManager = () => {
         update(prevItem.id, { order: currentOrder })
       ]);
       toast.success('Order updated');
-    } catch (err) {
+    } catch {
       toast.error('Failed to update order');
     }
   }, [items, update]);
@@ -493,7 +493,7 @@ const SocialsManager = () => {
         update(nextItem.id, { order: currentOrder })
       ]);
       toast.success('Order updated');
-    } catch (err) {
+    } catch {
       toast.error('Failed to update order');
     }
   }, [items, update]);

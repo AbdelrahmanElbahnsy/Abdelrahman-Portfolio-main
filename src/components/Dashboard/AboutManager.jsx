@@ -1,9 +1,7 @@
 import React, { useState, useEffect, useCallback, memo } from 'react';
 import { useFirestoreSingleDoc } from '../../cms/hooks/useFirestoreSingleDoc';
 import { personalInfo } from '../../data/portfolioData';
-import { 
-  Loader2, Save, Undo2, ChevronDown, ChevronUp, Plus, X
-} from 'lucide-react';
+import { Loader2, ChevronDown, ChevronUp, Plus, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const AboutManager = () => {
@@ -37,9 +35,9 @@ const AboutManager = () => {
     let parsedBadges = [];
     let parsedTerminalItems = [];
 
-    try { if (docData.paragraphsJson) parsedParagraphs = JSON.parse(docData.paragraphsJson); } catch (e) {}
-    try { if (docData.badgesJson) parsedBadges = JSON.parse(docData.badgesJson); } catch (e) {}
-    try { if (docData.terminalItemsJson) parsedTerminalItems = JSON.parse(docData.terminalItemsJson); } catch (e) {}
+    try { if (docData.paragraphsJson) parsedParagraphs = JSON.parse(docData.paragraphsJson); } catch { /* ignore: keep fallback */ }
+    try { if (docData.badgesJson) parsedBadges = JSON.parse(docData.badgesJson); } catch { /* ignore: keep fallback */ }
+    try { if (docData.terminalItemsJson) parsedTerminalItems = JSON.parse(docData.terminalItemsJson); } catch { /* ignore: keep fallback */ }
 
     setFormData({
       subtitle: docData.subtitle || '',

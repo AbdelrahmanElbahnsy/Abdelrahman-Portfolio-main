@@ -9,7 +9,7 @@ import { hasValidLink, getGithubLink, getLiveLink, getProjectTags } from './proj
 // ─────────────────────────────────────────────────────────────────────────────
 // EDITOR DRAWER  — IDE-style panel
 // ─────────────────────────────────────────────────────────────────────────────
-const EditorDrawer = ({ isOpen, item, projectIndex, projectCount, onClose, onSave }) => {
+const EditorDrawer = ({ item, projectIndex, projectCount, onClose, onSave }) => {
   const isEditing   = !!item;
   const initialData = item || {};
   const initialGithub = getGithubLink(initialData);

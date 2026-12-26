@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Palette, Undo, Check, Type, Globe, RefreshCcw } from 'lucide-react';
+import { Palette, Undo, Check, Globe, RefreshCcw } from 'lucide-react';
 import { crudService } from '../../cms/services/crudService';
 import toast from 'react-hot-toast';
 import { useAppearance } from '../../context/AppearanceContext';

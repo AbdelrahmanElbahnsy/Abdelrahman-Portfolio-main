@@ -53,7 +53,7 @@ const CertificationsManager = () => {
       await remove(deletingCert.id);
       toast.success('Certification deleted');
       setDeletingCert(null);
-    } catch (err) {
+    } catch {
       toast.error('Failed to delete certification');
     } finally {
       setIsDeleting(false);
@@ -126,7 +126,7 @@ const CertificationsManager = () => {
         update(prevItem.id, { order: currentOrder })
       ]);
       toast.success('Order updated');
-    } catch (err) {
+    } catch {
       toast.error('Failed to update order');
     }
   }, [items, update]);
@@ -144,7 +144,7 @@ const CertificationsManager = () => {
         update(nextItem.id, { order: currentOrder })
       ]);
       toast.success('Order updated');
-    } catch (err) {
+    } catch {
       toast.error('Failed to update order');
     }
   }, [items, update]);

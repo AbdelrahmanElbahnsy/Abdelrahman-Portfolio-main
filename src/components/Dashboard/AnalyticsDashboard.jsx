@@ -2,9 +2,9 @@ import React, { useState, useEffect, memo } from 'react';
 import { motion } from 'framer-motion';
 import { BarChart as RechartsBarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 import { getVisitsStats, subscribeToVisitsStats } from '../../services/analytics';
-import { BarChart3, Users, Calendar, Activity, Loader2, AlertTriangle, TrendingUp, Clock } from 'lucide-react';
+import { BarChart3, Users, Calendar, Activity, AlertTriangle, TrendingUp, Clock } from 'lucide-react';
 
-const CustomTooltip = ({ active, payload, label }) => {
+const CustomTooltip = ({ active, payload }) => {
   if (active && payload && payload.length) {
     const data = payload[0].payload;
     const dateStr = new Date(`${data.dateString}T00:00:00`).toLocaleDateString('en-US', {

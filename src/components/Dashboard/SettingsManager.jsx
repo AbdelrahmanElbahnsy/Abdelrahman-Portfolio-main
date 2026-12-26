@@ -102,7 +102,7 @@ export default function SettingsManager() {
     try {
       const status = await checkSystemHealth();
       setHealthStatus(status);
-    } catch (err) {
+    } catch {
       toast.error('Failed to fetch system diagnostics');
     } finally {
       setIsCheckingHealth(false);
@@ -122,7 +122,7 @@ export default function SettingsManager() {
     try {
       await setDocData(formData);
       toast.success('Settings saved successfully');
-    } catch (err) {
+    } catch {
       toast.error('Failed to save settings');
     } finally {
       setIsSaving(false);
@@ -140,7 +140,7 @@ export default function SettingsManager() {
       setTimeout(() => {
         window.location.reload();
       }, 1500);
-    } catch (error) {
+    } catch {
       toast.error('Failed to clear cache');
     }
   };

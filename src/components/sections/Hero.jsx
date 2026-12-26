@@ -8,6 +8,7 @@ import { heroTechSlider, personalInfo } from '../../data/portfolioData';
 import { IconRenderer } from '../ui/IconRenderer';
 import { useMagneticEffect } from '../../hooks/useMagneticEffect';
 import SplitText from '../ui/SplitText';
+import Lightbox from '../ui/Lightbox';
 import { useFirestoreSingleDoc } from '../../cms/hooks/useFirestoreSingleDoc';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { safeUrl } from '../../utils/safeUrl';
@@ -15,6 +16,7 @@ import { safeUrl } from '../../utils/safeUrl';
 const Hero = ({ splashDone = true }) => {
     const { t, language } = useLanguage();
     const [typedText, setTypedText] = useState('');
+    const [isLightboxOpen, setIsLightboxOpen] = useState(false);
     const { data: firestoreData, subscribe, loading, error } = useFirestoreSingleDoc('hero', 'main');
 
     useEffect(() => {
@@ -201,15 +203,22 @@ const Hero = ({ splashDone = true }) => {
                 <div className="grid items-center grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)] gap-8 md:gap-12 lg:gap-[clamp(2rem,5vw,5rem)] hero-grid w-full max-w-full min-w-0" dir="ltr">
                     <div className="hero-left flex flex-col justify-center min-w-0 w-full" dir={language === 'ar' ? 'rtl' : 'ltr'}>
                         <div ref={avatarRef} className="mb-6 flex justify-center">
-                            <img
-                                src={portrait}
-                                alt={fullName}
-                                className="w-40 h-40 sm:w-44 sm:h-44 lg:w-48 lg:h-48 rounded-full object-cover object-top border-2 border-[var(--theme-border-strong)] shadow-[var(--theme-shadow-strong)]"
-                                loading="eager"
-                                fetchPriority="high"
-                                width="256"
-                                height="256"
-                            />
+                            <button
+                                type="button"
+                                onClick={() => setIsLightboxOpen(true)}
+                                aria-label={language === 'ar' ? 'تكبير الصورة الشخصية' : 'View profile photo'}
+                                className="rounded-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+                            >
+                                <img
+                                    src={portrait}
+                                    alt={fullName}
+                                    className="w-48 h-48 sm:w-52 sm:h-52 lg:w-56 lg:h-56 rounded-full object-cover object-top border-2 border-[var(--theme-border-strong)] shadow-[var(--theme-shadow-strong)]"
+                                    loading="eager"
+                                    fetchPriority="high"
+                                    width="256"
+                                    height="256"
+                                />
+                            </button>
                         </div>
                         <div ref={badgeRef} className="hero-badge-wrapper mb-4 text-left rtl:text-right" dir="auto">
                             <div className="hero-badge" dir="auto">
@@ -368,6 +377,9 @@ const Hero = ({ splashDone = true }) => {
                     font-size: 0.8rem;
                 }
             ` }} />
+            {isLightboxOpen && (
+                <Lightbox src={portrait} alt={fullName} onClose={() => setIsLightboxOpen(false)} />
+            )}
         </section>
     );
 };

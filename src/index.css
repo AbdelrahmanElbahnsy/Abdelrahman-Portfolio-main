@@ -13,10 +13,10 @@ html {}
   --clr-bg-alt: transparent;
   --clr-card-bg: rgba(13, 28, 25, 0.72);
   /* Deep emerald-slate for cards */
-  --clr-card-border: rgba(255, 255, 255, 0.05);
-  --clr-text: #e2e8f0;
+  --clr-card-border: rgba(94, 234, 212, 0.10);
+  --clr-text: #f4efe4;
   /* Crisp white-gray for high contrast */
-  --clr-text-dim: #94a3b8;
+  --clr-text-dim: #a9bcb1;
   /* Muted slate for dim text */
   --clr-accent: #c8a26e;
   /* Preserving the brown/gold accent */
@@ -66,13 +66,13 @@ html {}
   --theme-surface-elevated: rgba(255, 255, 255, 0.03);
   --theme-surface-soft: rgba(18, 34, 30, 0.6);
   
-  --theme-text: #ffffff;
-  --theme-text-secondary: rgba(255, 255, 255, 0.7);
-  --theme-text-muted: rgba(255, 255, 255, 0.5);
+  --theme-text: #f6f1e6;
+  --theme-text-secondary: rgba(240, 236, 222, 0.74);
+  --theme-text-muted: rgba(214, 226, 216, 0.55);
   --theme-btn-text: #fffefe;
   
-  --theme-border: rgba(255, 255, 255, 0.05);
-  --theme-border-strong: rgba(255, 255, 255, 0.15);
+  --theme-border: rgba(94, 234, 212, 0.10);
+  --theme-border-strong: rgba(94, 234, 212, 0.22);
   --theme-border-gold: rgba(200, 162, 110, 0.35);
   
   --theme-accent: var(--clr-accent);
@@ -85,8 +85,8 @@ html {}
   --theme-nav-bg: rgba(7, 13, 12, 0.98);
   --theme-nav-border: rgba(200, 162, 110, 0.35);
   --theme-nav-shadow: 0 15px 50px rgba(0, 0, 0, 0.7);
-  --theme-nav-text: #ffffff;
-  --theme-nav-text-dim: #94a3b8;
+  --theme-nav-text: #f6f1e6;
+  --theme-nav-text-dim: #a9bcb1;
   --theme-nav-hover-bg: rgba(255, 255, 255, 0.08);
   --theme-nav-active-bg: var(--theme-accent);
   --theme-nav-active-text: #000000;
@@ -116,36 +116,36 @@ html {}
   --theme-surface-elevated: #FFFFFF;
   --theme-surface-soft: rgba(255, 255, 255, 0.58);
   
-  --theme-text: #172231;
-  --theme-text-secondary: #596779;
-  --theme-text-muted: #7A8695;
-  --theme-btn-text: #172231;
+  --theme-text: #12312b;
+  --theme-text-secondary: #41635a;
+  --theme-text-muted: #6d857c;
+  --theme-btn-text: #12312b;
   
-  --theme-border: rgba(23, 34, 49, 0.11);
-  --theme-border-strong: rgba(23, 34, 49, 0.20);
+  --theme-border: rgba(18, 77, 66, 0.14);
+  --theme-border-strong: rgba(18, 77, 66, 0.26);
   --theme-border-gold: var(--portfolio-primary, rgba(201, 161, 90, 0.35));
   
-  --theme-accent: var(--portfolio-primary, #C9A15A);
-  --theme-accent-hover: var(--portfolio-secondary, #B78B48);
+  --theme-accent: var(--portfolio-primary, #a97a34);
+  --theme-accent-hover: var(--portfolio-secondary, #8a5f22);
   --theme-accent-soft: rgba(201, 161, 90, 0.12);
   
   --theme-shadow: 0 12px 35px rgba(23, 34, 49, 0.08);
   --theme-shadow-strong: 0 20px 50px rgba(23, 34, 49, 0.13);
   
   --theme-nav-bg: rgba(250, 248, 243, 0.88);
-  --theme-nav-border: rgba(23, 34, 49, 0.12);
+  --theme-nav-border: rgba(18, 77, 66, 0.16);
   --theme-nav-shadow: 0 8px 25px rgba(23, 34, 49, 0.06);
-  --theme-nav-text: #172231;
-  --theme-nav-text-dim: #596779;
+  --theme-nav-text: #12312b;
+  --theme-nav-text-dim: #41635a;
   --theme-nav-hover-bg: rgba(23, 34, 49, 0.05);
   --theme-nav-active-bg: var(--portfolio-primary, #C9A15A);
-  --theme-nav-active-text: #172231;
+  --theme-nav-active-text: #12312b;
   --theme-nav-active-shadow: 0 4px 15px rgba(201, 161, 90, 0.2);
   --theme-nav-btn-bg: #E9E5DA;
   --theme-nav-btn-hover: #D9D5CA;
-  --theme-nav-contact-active-bg: #172231;
+  --theme-nav-contact-active-bg: #0d3b32;
   --theme-nav-contact-active-text: #ffffff;
-  --theme-nav-contact-active-ring: #172231;
+  --theme-nav-contact-active-ring: #0d3b32;
   
   /* Subtle atmospheric background */
   background-image: 
@@ -817,4 +817,52 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .aurora-blob, .orbit-ring, .aurora-particle { animation: none !important; }
   .aurora-particle { opacity: 0.5; }
+}
+
+/* ============================================================
+   COLOR COORDINATION — gradient titles, selection, light scene
+   ============================================================ */
+.portfolio-theme-root .section-title {
+  background: linear-gradient(92deg, #f6f1e6 20%, #eacda3 55%, #5eead4 105%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.portfolio-theme-root[data-portfolio-theme="light"] .section-title {
+  background: linear-gradient(92deg, #0d3b32 15%, #a97a34 60%, #0f766e 105%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.portfolio-theme-root ::selection {
+  background: rgba(200, 162, 110, 0.45);
+  color: #fff8ea;
+}
+.portfolio-theme-root[data-portfolio-theme="light"] ::selection {
+  background: rgba(45, 212, 191, 0.4);
+  color: #0d3b32;
+}
+
+/* Light scene: same motion, colors tuned to stay visible on ivory */
+.portfolio-theme-root[data-portfolio-theme="light"] .aurora-emerald {
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.30) 0%, rgba(16, 185, 129, 0.10) 45%, transparent 68%);
+}
+.portfolio-theme-root[data-portfolio-theme="light"] .aurora-teal {
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.28) 0%, rgba(20, 184, 166, 0.09) 45%, transparent 68%);
+}
+.portfolio-theme-root[data-portfolio-theme="light"] .aurora-gold {
+  background: radial-gradient(circle, rgba(217, 164, 65, 0.32) 0%, rgba(217, 164, 65, 0.10) 45%, transparent 68%);
+}
+.portfolio-theme-root[data-portfolio-theme="light"] .aurora-grid {
+  background-image:
+    linear-gradient(rgba(13, 92, 80, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 92, 80, 0.07) 1px, transparent 1px);
+}
+.portfolio-theme-root[data-portfolio-theme="light"] .orbit-ring { border-color: rgba(169, 122, 52, 0.45); }
+.portfolio-theme-root[data-portfolio-theme="light"] .orbit-ring-b { border-color: rgba(15, 118, 110, 0.45); }
+.portfolio-theme-root[data-portfolio-theme="light"] .aurora-particle-gold {
+  background: #b07f3c; box-shadow: 0 0 8px 2px rgba(176, 127, 60, 0.45);
+}
+.portfolio-theme-root[data-portfolio-theme="light"] .aurora-particle-teal {
+  background: #0f766e; box-shadow: 0 0 8px 2px rgba(15, 118, 110, 0.4);
 }

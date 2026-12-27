@@ -273,7 +273,7 @@ const SplashScreen = ({ onComplete, contentReady = false }) => {
         style={{
           fontFamily: "'Fira Code', monospace",
           fontSize: '0.75rem',
-          color: '#94a3b8',
+          color: '#a9bcb1',
           letterSpacing: '0.2em',
           textTransform: 'uppercase',
           marginTop: '16px',

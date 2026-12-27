@@ -106,28 +106,40 @@ const Journey = () => {
                                 {/* Vertical Line (Desktop only) */}
                                 <div className="hidden md:block absolute left-[7px] rtl:left-auto rtl:right-[7px] top-3 bottom-3 w-[2px] bg-[rgba(255,255,255,0.05)]"></div>
                                 
-                                <div className="flex flex-wrap md:flex-nowrap md:flex-col gap-2.5 md:gap-6 relative z-10 pb-2 md:pb-0 w-full">
+                                <div className="grid grid-cols-2 auto-rows-fr md:flex md:flex-col gap-2 md:gap-6 relative z-10 pb-2 md:pb-0 w-full">
                                     {phases.map((phase, idx) => {
                                         const isActive = activePhase === idx;
                                         return (
                                             <div 
                                                 key={idx} 
                                                 onClick={() => handleStepperClick(idx)}
-                                                className="stepper-item flex items-center gap-3 md:gap-5 group cursor-pointer max-w-full md:shrink-0"
+                                                className="stepper-item flex items-stretch md:items-center gap-3 md:gap-5 group cursor-pointer max-w-full md:shrink-0 h-full md:h-auto"
                                             >
                                                 {/* Dot (Desktop only) */}
                                                 <div className={`hidden md:block step-dot w-2 h-2 rounded-full origin-center transition-all duration-300 ${isActive ? 'bg-[var(--theme-accent)] scale-150 shadow-[0_0_15px_var(--theme-accent-soft)]' : 'bg-[var(--theme-border-strong)] group-hover:bg-[var(--theme-border-gold)]'}`}></div>
                                                 
                                                 {/* Text / Mobile Pill */}
-                                                <div className={`step-text px-5 py-2.5 md:p-0 rounded-full md:rounded-none md:bg-transparent text-sm font-bold origin-left rtl:origin-right flex items-center transition-all duration-300 border md:border-transparent ${isActive ? 'bg-[var(--theme-accent)] border-[var(--theme-accent)] md:bg-transparent text-[var(--theme-bg)] md:text-[var(--theme-text)] scale-[1.02] md:scale-105 md:translate-x-2 rtl:md:-translate-x-2 shadow-[0_0_15px_var(--theme-accent-soft)] md:shadow-none' : 'bg-[var(--theme-surface-elevated)] border-[var(--theme-border)] md:border-transparent md:bg-transparent text-[var(--theme-text-secondary)] group-hover:text-[var(--theme-text)] group-hover:bg-[var(--theme-surface)] md:group-hover:bg-transparent'}`}>
-                                                    <span className={`text-[10px] tracking-widest font-mono mr-2 rtl:mr-0 rtl:ml-2 md:mr-3 rtl:md:mr-0 rtl:md:ml-3 transition-opacity ${isActive ? 'opacity-80 md:opacity-100' : 'opacity-40'}`}>
+                                                <div className={`step-text w-full h-full md:w-auto md:h-auto px-3 py-2.5 md:p-0 rounded-2xl md:rounded-none md:bg-transparent text-[13px] md:text-sm font-bold origin-left rtl:origin-right flex items-center gap-2 md:gap-0 transition-all duration-300 border md:border-transparent ${isActive ? 'bg-[var(--theme-accent)] border-[var(--theme-accent)] md:bg-transparent text-[var(--theme-bg)] md:text-[var(--theme-text)] md:scale-105 md:translate-x-2 rtl:md:-translate-x-2 shadow-[0_8px_20px_var(--theme-accent-soft)] md:shadow-none' : 'bg-[var(--theme-surface-elevated)] border-[var(--theme-border)] md:border-transparent md:bg-transparent text-[var(--theme-text-secondary)] group-hover:text-[var(--theme-text)] group-hover:border-[var(--theme-border-gold)] group-hover:bg-[var(--theme-surface)] md:group-hover:bg-transparent'}`}>
+                                                    <span className={`shrink-0 inline-flex items-center justify-center w-7 h-7 md:w-auto md:h-auto rounded-lg md:rounded-none border md:border-0 text-[10px] tracking-widest font-mono md:mr-3 rtl:md:mr-0 rtl:md:ml-3 transition-all ${isActive ? 'border-[var(--theme-bg)]/30 bg-[var(--theme-bg)]/10 md:bg-transparent md:border-transparent opacity-90 md:opacity-100' : 'border-[var(--theme-border-gold)] text-[var(--theme-accent)] md:text-inherit opacity-70 md:opacity-40'}`}>
                                                         0{phase.phase}
                                                     </span>
-                                                    <span dir={language === 'ar' ? 'rtl' : 'ltr'}>{language === 'ar' ? (phase.titleAr || phase.title) : phase.title}</span>
+                                                    <span className="leading-tight line-clamp-2 md:line-clamp-none" dir={language === 'ar' ? 'rtl' : 'ltr'}>{language === 'ar' ? (phase.titleAr || phase.title) : phase.title}</span>
                                                 </div>
                                             </div>
                                         );
                                     })}
+                                </div>
+                                {/* Mobile progress tied to active card */}
+                                <div className="md:hidden mt-3 flex items-center gap-3" aria-hidden="true">
+                                    <span className="text-[10px] font-mono tracking-widest text-[var(--theme-accent)]">
+                                        {String(activePhase + 1).padStart(2, '0')} / {String(phases.length).padStart(2, '0')}
+                                    </span>
+                                    <div className="flex-1 h-[3px] rounded-full bg-[var(--theme-border)] overflow-hidden">
+                                        <div
+                                            className="h-full rounded-full bg-[var(--theme-accent)] transition-all duration-500"
+                                            style={{ width: `${phases.length > 1 ? ((activePhase + 1) / phases.length) * 100 : 100}%` }}
+                                        ></div>
+                                    </div>
                                 </div>
                             </div>
                         )}

@@ -166,8 +166,8 @@ const Journey = () => {
                                     onSwiper={setSwiperInstance}
                                     onSlideChange={(swiper) => setActivePhase(swiper.activeIndex)}
                                     centeredSlides={true}
-                                    slidesPerView={1.2}
-                                    spaceBetween={20}
+                                    slidesPerView={1.04}
+                                    spaceBetween={14}
                                     breakpoints={{
                                         768: {
                                             slidesPerView: 1.8,
@@ -191,7 +191,7 @@ const Journey = () => {
                                     {phases.map((phase, idx) => (
                                         <SwiperSlide key={idx} className="h-auto">
                                             {({ isActive }) => (
-                                                <div className={`journey-card card h-fit md:h-full p-6 sm:p-10 border bg-[var(--theme-surface-elevated)] transition-all duration-700 rounded-3xl group relative overflow-hidden backdrop-blur-md 
+                                                <div className={`journey-card card w-full h-fit md:h-full px-5 py-6 sm:p-10 border bg-[var(--theme-surface-elevated)] transition-all duration-700 rounded-3xl group relative overflow-hidden backdrop-blur-md 
                                                     ${isActive 
                                                         ? 'border-[var(--theme-accent)] shadow-[0_20px_50px_var(--theme-accent-soft)] scale-100 opacity-100' 
                                                         : 'border-[var(--theme-border)] scale-[0.9] opacity-60 cursor-pointer hover:opacity-100 hover:scale-95'}`}
@@ -213,13 +213,13 @@ const Journey = () => {
                                                         {language === 'ar' ? (phase.titleAr || phase.title) : phase.title}
                                                     </h3>
                                                     
-                                                    <p className="text-base sm:text-lg text-[var(--theme-text-muted)] leading-relaxed mb-5 md:mb-8 line-clamp-4 md:line-clamp-none text-left rtl:text-right" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+                                                    <p className="text-base sm:text-lg text-[var(--theme-text-muted)] leading-relaxed mb-5 md:mb-8 text-left rtl:text-right" dir={language === 'ar' ? 'rtl' : 'ltr'}>
                                                         {language === 'ar' ? (phase.descriptionAr || phase.description) : phase.description}
                                                     </p>
 
-                                                    <div className="grid grid-cols-2 md:flex md:flex-wrap gap-2 md:gap-3" dir="ltr">
+                                                    <div className="flex flex-wrap gap-2 md:gap-3" dir="ltr">
                                                         {phase.tags.map((tag, tidx) => (
-                                                            <span key={tidx} className={`flex items-center justify-center text-center w-full md:w-auto px-2 py-1.5 md:px-4 md:py-2 rounded-xl text-[10px] font-black tracking-wider transition-all duration-300 ${isActive ? 'bg-[var(--theme-surface)] border-[var(--theme-border-strong)] text-[var(--theme-text-secondary)] hover:border-[var(--theme-border-gold)] hover:text-[var(--theme-text)] hover:bg-[var(--theme-accent-soft)]' : 'bg-transparent border-[var(--theme-border)] text-[var(--theme-text-muted)] border'}`}>
+                                                            <span key={tidx} className={`flex items-center justify-center text-center w-auto px-3 py-1.5 md:px-4 md:py-2 rounded-xl text-[11px] md:text-[10px] font-black tracking-wider transition-all duration-300 ${isActive ? 'bg-[var(--theme-surface)] border-[var(--theme-border-strong)] text-[var(--theme-text-secondary)] hover:border-[var(--theme-border-gold)] hover:text-[var(--theme-text)] hover:bg-[var(--theme-accent-soft)]' : 'bg-transparent border-[var(--theme-border)] text-[var(--theme-text-muted)] border'}`}>
                                                                 {tag}
                                                             </span>
                                                         ))}

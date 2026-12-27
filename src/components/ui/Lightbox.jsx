@@ -45,7 +45,7 @@ const Lightbox = ({ src, alt = '', onClose }) => {
             aria-modal="true"
             aria-label={alt}
             onClick={handleClose}
-            className={`fixed inset-0 z-[2000] flex items-center justify-center overflow-hidden p-4 sm:p-8 cursor-zoom-out transition-opacity duration-200 ${isMorning ? 'bg-[radial-gradient(700px_520px_at_88%_8%,rgba(255,220,150,0.55),transparent_60%),linear-gradient(165deg,#93c2e4_0%,#bcdcf0_52%,#e4f1f8_100%)]' : 'bg-[radial-gradient(700px_520px_at_88%_8%,rgba(246,238,214,0.16),transparent_60%),linear-gradient(165deg,#04091a_0%,#081831_55%,#0d2447_100%)]'} ${isVisible ? 'opacity-100' : 'opacity-0'}`}
+            className={`fixed inset-0 z-[2000] flex items-center justify-center overflow-hidden p-4 sm:p-8 cursor-zoom-out transition-opacity duration-200 ${isMorning ? 'bg-[radial-gradient(560px_440px_at_88%_8%,rgba(255,224,160,0.30),transparent_60%),linear-gradient(180deg,#4f9fd8_0%,#79bde6_38%,#a9d8f2_72%,#dcf1fb_100%)]' : 'bg-[radial-gradient(700px_520px_at_88%_8%,rgba(246,238,214,0.16),transparent_60%),linear-gradient(165deg,#04091a_0%,#081831_55%,#0d2447_100%)]'} ${isVisible ? 'opacity-100' : 'opacity-0'}`}
         >
             {/* Night-sky stars + crescent, or morning sun + cloud */}
             {!isMorning && [[6,10],[14,22],[22,8],[30,16],[38,6],[46,14],[55,9],[63,18],[71,7],[79,15],[90,26],[12,38],[94,52],[8,62],[18,78],[28,88],[40,82],[52,92],[64,84],[76,90],[86,74],[93,86],[5,88],[34,94],[58,96],[88,40],[16,52]].map(([x,y],i)=>(

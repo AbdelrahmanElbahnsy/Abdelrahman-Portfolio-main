@@ -114,7 +114,7 @@ html {}
 .portfolio-theme-root[data-portfolio-theme="light"] {
   /* Morning mode: calm sky-blue daylight, dark ink text, deeper gold.
      Elegant and easy on the eyes — never neon, teal, or glaring. */
-  --theme-bg: #cfe6f4;
+  --theme-bg: #a9d8f2;
   --theme-bg-secondary: rgba(255, 255, 255, 0.55);
   --theme-surface: rgba(255, 255, 255, 0.68);
   --theme-surface-elevated: rgba(255, 255, 255, 0.58);
@@ -985,10 +985,10 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
   content:"";position:absolute;inset:0;opacity:0;pointer-events:none;
   transition:opacity .9s ease;
   background:
-    radial-gradient(680px 520px at calc(100% - 100px) 170px, rgba(255,214,140,.5), rgba(255,226,170,.18) 46%, transparent 72%),
-    radial-gradient(980px 760px at -12% 20%, rgba(255,255,255,.34), transparent 62%),
-    radial-gradient(860px 680px at 58% 112%, rgba(255,236,200,.3), transparent 62%),
-    linear-gradient(165deg, #93c2e4 0%, #bcdcf0 46%, #e4f1f8 100%);
+    radial-gradient(520px 400px at calc(100% - 100px) 170px, rgba(255,220,150,.30), rgba(255,232,180,.10) 46%, transparent 72%),
+    radial-gradient(980px 760px at -12% 20%, rgba(255,255,255,.28), transparent 62%),
+    radial-gradient(860px 680px at 58% 112%, rgba(220,242,252,.35), transparent 62%),
+    linear-gradient(180deg, #4f9fd8 0%, #79bde6 34%, #a9d8f2 68%, #dcf1fb 100%);
 }
 .portfolio-theme-root[data-portfolio-theme="light"] .animated-bg::before{opacity:1}
 
@@ -1035,12 +1035,12 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
 /* Morning atmosphere: white-blue glows, warm sunlight wash and ray */
 .portfolio-theme-root[data-portfolio-theme="light"] .aurora-azure{background:radial-gradient(circle, rgba(255,255,255,.4) 0%, rgba(255,255,255,.14) 45%, transparent 68%)}
 .portfolio-theme-root[data-portfolio-theme="light"] .aurora-sky{background:radial-gradient(circle, rgba(140,190,230,.34) 0%, rgba(140,190,230,.12) 45%, transparent 68%)}
-.portfolio-theme-root[data-portfolio-theme="light"] .aurora-gold{background:radial-gradient(circle, rgba(255,220,160,.34) 0%, rgba(255,220,160,.12) 45%, transparent 68%)}
+.portfolio-theme-root[data-portfolio-theme="light"] .aurora-gold{background:radial-gradient(circle, rgba(190,226,248,.30) 0%, rgba(190,226,248,.10) 45%, transparent 68%)}
 .portfolio-theme-root[data-portfolio-theme="light"] .aurora-indigo{background:radial-gradient(circle, rgba(255,255,255,.3) 0%, rgba(255,255,255,.1) 45%, transparent 68%)}
 .portfolio-theme-root[data-portfolio-theme="light"] .aurora-grid{background-image:linear-gradient(rgba(31,90,140,.05) 1px, transparent 1px),linear-gradient(90deg, rgba(31,90,140,.05) 1px, transparent 1px)}
 .portfolio-theme-root[data-portfolio-theme="light"] .aurora-vignette{background:radial-gradient(ellipse at center, transparent 64%, rgba(70,130,180,.2) 100%)}
-.portfolio-theme-root[data-portfolio-theme="light"] .moonlight{background:radial-gradient(640px 500px at calc(100% - 100px) 192px,rgba(255,226,170,.42),rgba(255,240,210,.18) 46%,transparent 74%),radial-gradient(1100px 800px at 92% 4%,rgba(255,214,140,.2),transparent 64%);opacity:1}
-.portfolio-theme-root[data-portfolio-theme="light"] .light-ray{background:linear-gradient(180deg, rgba(255,232,190,.4), rgba(255,232,190,.14) 45%, transparent 75%);animation:ray-sway-morning 30s ease-in-out infinite alternate}
+.portfolio-theme-root[data-portfolio-theme="light"] .moonlight{background:radial-gradient(520px 420px at calc(100% - 100px) 192px,rgba(255,228,170,.24),rgba(255,242,214,.08) 46%,transparent 74%),radial-gradient(1100px 800px at 92% 4%,rgba(255,255,255,.14),transparent 64%);opacity:1}
+.portfolio-theme-root[data-portfolio-theme="light"] .light-ray{background:linear-gradient(180deg, rgba(255,240,205,.20), rgba(255,240,205,.07) 45%, transparent 75%);animation:ray-sway-morning 30s ease-in-out infinite alternate}
 @keyframes ray-sway-morning{from{transform:rotate(21deg);opacity:.45}to{transform:rotate(27deg);opacity:.65}}
 .portfolio-theme-root[data-portfolio-theme="light"] .aurora-particle-sky{background:#ffffff;box-shadow:0 0 5px 1px rgba(255,255,255,.55)}
 .portfolio-theme-root[data-portfolio-theme="light"] .aurora-particle-gold{background:#f2cd8a;box-shadow:0 0 5px 1px rgba(242,205,138,.5)}

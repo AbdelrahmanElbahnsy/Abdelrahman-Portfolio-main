@@ -193,7 +193,7 @@ const SplashScreen = ({ onComplete, contentReady = false }) => {
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'linear-gradient(160deg, #0b1e3a, #10294d, #17365e)',
+        background: 'linear-gradient(160deg, #050a14, #0a1428, #101f3a)',
       }}
     >
       {/* Subtle grid background */}

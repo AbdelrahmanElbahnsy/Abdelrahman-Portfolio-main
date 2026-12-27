@@ -36,6 +36,7 @@ const STARS = [
 const AnimatedBackground = () => (
   <div className="animated-bg" aria-hidden="true">
     {/* Drifting nebula glows */}
+    <div className="light-ray" />
     <div className="aurora-blob aurora-azure" />
     <div className="aurora-blob aurora-sky" />
     <div className="aurora-blob aurora-gold" />
@@ -56,7 +57,7 @@ const AnimatedBackground = () => (
         <radialGradient id="planetGrad" cx="32%" cy="30%" r="85%">
           <stop offset="0%" stopColor="#cfe9fb" /><stop offset="55%" stopColor="#5f9fd0" /><stop offset="100%" stopColor="#1d4e79" />
         </radialGradient>
-        <mask id="crescentMask"><rect width="1440" height="900" fill="white" /><circle cx="1286" cy="118" r="52" fill="black" /></mask>
+        <mask id="crescentMask"><rect width="1440" height="900" fill="white" /><circle cx="1292" cy="112" r="68" fill="black" /></mask>
       </defs>
       <g className="constellation">
         <polyline points="90,150 170,105 255,140 330,82 420,120" fill="none" />
@@ -67,9 +68,9 @@ const AnimatedBackground = () => (
         {[[1010,720],[1100,665],[1185,705],[1270,640]].map(([x,y],i)=>(<circle key={i} cx={x} cy={y} r="3" />))}
       </g>
       <g className="moon-wrap">
-        <circle className="moon-glow" cx="1252" cy="132" r="86" />
+        <circle className="moon-glow" cx="1246" cy="138" r="118" />
         <g mask="url(#crescentMask)">
-          <circle cx="1252" cy="132" r="58" fill="url(#moonGrad)" />
+          <circle cx="1246" cy="138" r="76" fill="url(#moonGrad)" />
           <circle cx="1228" cy="112" r="9" fill="rgba(150,115,64,.35)" />
           <circle cx="1244" cy="152" r="6" fill="rgba(150,115,64,.30)" />
           <circle cx="1218" cy="140" r="5" fill="rgba(150,115,64,.28)" />

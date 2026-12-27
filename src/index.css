@@ -8,11 +8,11 @@ html {}
 
 :root {
   /* Theme Variables - Dark Mode (Default) */
-  --clr-bg: #0A1121;
-  /* Extremely dark midnight blue, almost black, very premium */
+  --clr-bg: #070d0c;
+  /* Deep charcoal-emerald, almost black; pairs with the gold accent */
   --clr-bg-alt: transparent;
-  --clr-card-bg: rgba(16, 26, 46, 0.7);
-  /* Deep blue-slate for cards */
+  --clr-card-bg: rgba(13, 28, 25, 0.72);
+  /* Deep emerald-slate for cards */
   --clr-card-border: rgba(255, 255, 255, 0.05);
   --clr-text: #e2e8f0;
   /* Crisp white-gray for high contrast */
@@ -20,12 +20,12 @@ html {}
   /* Muted slate for dim text */
   --clr-accent: #c8a26e;
   /* Preserving the brown/gold accent */
-  --clr-accent-2: #1e293b;
+  --clr-accent-2: #134e45;
   --clr-accent-3: #eacda3;
   --accent-rgb: 200, 162, 110;
-  --clr-nav-bg: rgba(10, 17, 33, 0.95);
-  --clr-terminal-bg: #050810;
-  --clr-terminal-header: #0A1121;
+  --clr-nav-bg: rgba(7, 13, 12, 0.95);
+  --clr-terminal-bg: #04100e;
+  --clr-terminal-header: #0a1714;
   --clr-f-ln: #0077b5;
   --clr-f-gh: #333;
   --clr-f-wa: #25d366;
@@ -61,10 +61,10 @@ html {}
 :root {
   /* Dark Mode Baseline (Matches existing exact values) */
   --theme-bg: var(--clr-bg);
-  --theme-bg-secondary: rgba(10, 15, 25, 0.8);
-  --theme-surface: rgba(15, 20, 30, 0.5);
+  --theme-bg-secondary: rgba(9, 18, 16, 0.8);
+  --theme-surface: rgba(14, 27, 24, 0.55);
   --theme-surface-elevated: rgba(255, 255, 255, 0.03);
-  --theme-surface-soft: rgba(25, 30, 45, 0.6);
+  --theme-surface-soft: rgba(18, 34, 30, 0.6);
   
   --theme-text: #ffffff;
   --theme-text-secondary: rgba(255, 255, 255, 0.7);
@@ -82,7 +82,7 @@ html {}
   --theme-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
   --theme-shadow-strong: 0 20px 50px rgba(0, 0, 0, 0.6);
   
-  --theme-nav-bg: rgba(10, 14, 23, 0.98);
+  --theme-nav-bg: rgba(7, 13, 12, 0.98);
   --theme-nav-border: rgba(200, 162, 110, 0.35);
   --theme-nav-shadow: 0 15px 50px rgba(0, 0, 0, 0.7);
   --theme-nav-text: #ffffff;
@@ -102,7 +102,7 @@ html {}
 .portfolio-theme-root {
   /* Override standard theme variables with Firestore values (falling back to standard theme) */
   --theme-bg: var(--portfolio-background, var(--clr-bg));
-  --theme-surface: var(--portfolio-surface, rgba(15, 20, 30, 0.5));
+  --theme-surface: var(--portfolio-surface, rgba(14, 27, 24, 0.55));
   --theme-text: var(--portfolio-text, #ffffff);
   --theme-accent: var(--portfolio-primary, var(--clr-accent));
   --theme-nav-active-bg: var(--portfolio-primary, var(--clr-accent));
@@ -387,7 +387,7 @@ html {}
   select:-webkit-autofill,
   select:-webkit-autofill:hover,
   select:-webkit-autofill:focus {
-      -webkit-box-shadow: 0 0 0 1000px #0b1220 inset !important;
+      -webkit-box-shadow: 0 0 0 1000px #0a1714 inset !important;
       -webkit-text-fill-color: white !important;
       transition: background-color 5000s ease-in-out 0s;
   }
@@ -633,7 +633,7 @@ header nav > div:last-child {
 /* ── PROJECT EDITOR DRAWER SCROLLBAR ── */
 .project-editor-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: #1e293b transparent;
+  scrollbar-color: #134e45 transparent;
 }
 .project-editor-scrollbar::-webkit-scrollbar {
   width: 4px;
@@ -642,11 +642,11 @@ header nav > div:last-child {
   background: transparent;
 }
 .project-editor-scrollbar::-webkit-scrollbar-thumb {
-  background-color: #1e293b;
+  background-color: #134e45;
   border-radius: 4px;
 }
 .project-editor-scrollbar::-webkit-scrollbar-thumb:hover {
-  background-color: #263550;
+  background-color: #1a6357;
 }
 
 
@@ -654,7 +654,7 @@ header nav > div:last-child {
 /* === PORTFOLIO ISOLATION === */
 .portfolio-theme-root {
   --theme-bg: var(--portfolio-background, var(--clr-bg));
-  --theme-surface: var(--portfolio-surface, rgba(15, 20, 30, 0.5));
+  --theme-surface: var(--portfolio-surface, rgba(14, 27, 24, 0.55));
   --theme-text: var(--portfolio-text, #ffffff);
   --theme-text-muted: var(--portfolio-muted, rgba(255, 255, 255, 0.5));
   --theme-border: var(--portfolio-border, rgba(255, 255, 255, 0.05));
@@ -667,3 +667,154 @@ header nav > div:last-child {
   color: var(--theme-text);
 }
 html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
+
+/* ============================================================
+   ANIMATED BACKGROUND — CSS-only aurora scene.
+   Rich gradient-mesh base (deep teal/emerald, gold warmth, a
+   hint of violet), drifting glows, rotating orbit rings,
+   floating dust. Transform/opacity keyframes only, so the
+   compositor handles everything and scrolling stays smooth.
+   ============================================================ */
+.animated-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(1100px 700px at 85% -10%, rgba(124, 58, 237, 0.20), transparent 60%),
+    radial-gradient(1000px 800px at -10% 30%, rgba(16, 185, 129, 0.20), transparent 60%),
+    radial-gradient(900px 700px at 60% 110%, rgba(200, 162, 110, 0.14), transparent 60%),
+    linear-gradient(160deg, #06231f 0%, #071512 38%, #0a1024 78%, #120b26 100%);
+}
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform, opacity;
+}
+.aurora-emerald {
+  width: 62vmax; height: 62vmax;
+  top: -22vmax; left: -18vmax;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.34) 0%, rgba(16, 185, 129, 0.10) 45%, transparent 68%);
+  animation: aurora-drift-a 34s ease-in-out infinite alternate;
+}
+.aurora-teal {
+  width: 55vmax; height: 55vmax;
+  bottom: -20vmax; right: -14vmax;
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.30) 0%, rgba(45, 212, 191, 0.09) 45%, transparent 68%);
+  animation: aurora-drift-b 40s ease-in-out infinite alternate;
+}
+.aurora-gold {
+  width: 44vmax; height: 44vmax;
+  top: 32%; left: 52%;
+  background: radial-gradient(circle, rgba(200, 162, 110, 0.26) 0%, rgba(200, 162, 110, 0.08) 45%, transparent 68%);
+  animation: aurora-drift-c 28s ease-in-out infinite alternate;
+}
+@keyframes aurora-drift-a {
+  from { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
+  to   { transform: translate3d(9vmax, 6vmax, 0) scale(1.14); opacity: 1; }
+}
+@keyframes aurora-drift-b {
+  from { transform: translate3d(0, 0, 0) scale(1.1); opacity: 1; }
+  to   { transform: translate3d(-8vmax, -7vmax, 0) scale(0.96); opacity: 0.8; }
+}
+@keyframes aurora-drift-c {
+  from { transform: translate3d(0, 0, 0) scale(0.94); opacity: 0.75; }
+  to   { transform: translate3d(-10vmax, 5vmax, 0) scale(1.12); opacity: 1; }
+}
+
+.aurora-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(45, 212, 191, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 212, 191, 0.055) 1px, transparent 1px);
+  background-size: 54px 54px;
+  -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 82%);
+  mask-image: radial-gradient(ellipse at center, black 25%, transparent 82%);
+}
+
+/* Rotating orbit rings */
+.orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed rgba(200, 162, 110, 0.28);
+  will-change: transform;
+}
+.orbit-ring-a {
+  width: 560px; height: 560px;
+  top: -180px; right: -140px;
+  animation: orbit-spin 70s linear infinite;
+}
+.orbit-ring-b {
+  width: 420px; height: 420px;
+  bottom: -160px; left: -120px;
+  border-color: rgba(45, 212, 191, 0.30);
+  animation: orbit-spin-rev 95s linear infinite;
+}
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+@keyframes orbit-spin-rev { to { transform: rotate(-360deg); } }
+.orbit-dot {
+  position: absolute;
+  top: -5px; left: 50%;
+  width: 10px; height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+}
+.orbit-dot-opposite { top: auto; bottom: -4px; width: 8px; height: 8px; margin-left: -4px; }
+.orbit-dot-gold { background: #eacda3; box-shadow: 0 0 14px 4px rgba(200, 162, 110, 0.65); }
+.orbit-dot-teal { background: #5eead4; box-shadow: 0 0 14px 4px rgba(45, 212, 191, 0.6); }
+
+/* Floating dust */
+.aurora-particle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  animation-name: aurora-float;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.aurora-particle-gold { background: #eacda3; box-shadow: 0 0 8px 2px rgba(200, 162, 110, 0.55); }
+.aurora-particle-teal { background: #5eead4; box-shadow: 0 0 8px 2px rgba(45, 212, 191, 0.5); }
+@keyframes aurora-float {
+  0%   { transform: translate3d(0, 24px, 0); opacity: 0; }
+  18%  { opacity: 0.85; }
+  55%  { transform: translate3d(14px, -46px, 0); opacity: 0.55; }
+  82%  { opacity: 0.8; }
+  100% { transform: translate3d(-8px, -110px, 0); opacity: 0; }
+}
+
+.aurora-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 52%, rgba(3, 10, 9, 0.5) 100%);
+}
+
+/* Light theme: keep the scene, turn the volume down */
+.portfolio-theme-root[data-portfolio-theme="light"] .animated-bg {
+  background:
+    radial-gradient(1100px 700px at 85% -10%, rgba(124, 58, 237, 0.10), transparent 60%),
+    radial-gradient(1000px 800px at -10% 30%, rgba(16, 185, 129, 0.13), transparent 60%),
+    radial-gradient(900px 700px at 60% 110%, rgba(200, 162, 110, 0.16), transparent 60%),
+    linear-gradient(160deg, #eef3ec 0%, #f3f0e8 45%, #ece9f4 100%);
+}
+.portfolio-theme-root[data-portfolio-theme="light"] .aurora-blob { opacity: 0.45; }
+.portfolio-theme-root[data-portfolio-theme="light"] .aurora-vignette {
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(120, 110, 80, 0.14) 100%);
+}
+
+/* Mobile: fewer particles, smaller rings, gentler glows */
+@media (max-width: 768px) {
+  .aurora-particle-mobile-hide { display: none; }
+  .orbit-ring-a { width: 340px; height: 340px; top: -110px; right: -90px; }
+  .orbit-ring-b { width: 260px; height: 260px; bottom: -100px; left: -80px; }
+  .aurora-emerald { width: 85vmax; height: 85vmax; }
+  .aurora-teal { width: 78vmax; height: 78vmax; }
+  .aurora-gold { width: 60vmax; height: 60vmax; left: 34%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob, .orbit-ring, .aurora-particle { animation: none !important; }
+  .aurora-particle { opacity: 0.5; }
+}

@@ -18,7 +18,7 @@ const DEFAULT_SETTINGS = {
   theme: 'dark',
   language: 'en',
   primaryColor: '#c8a26e',
-  backgroundColor: '#0A1121',
+  backgroundColor: '#071512',
   surfaceColor: 'rgba(16, 26, 46, 0.7)',
   textColor: '#ffffff',
 };
@@ -62,7 +62,7 @@ const AppearanceManager = ({ currentUserRole }) => {
       const sanitizedPayload = {
         language: draftSettings.language || 'en',
         primaryColor: draftSettings.primaryColor || '#c8a26e',
-        backgroundColor: draftSettings.backgroundColor || '#0A1121',
+        backgroundColor: draftSettings.backgroundColor || '#071512',
         surfaceColor: draftSettings.surfaceColor || 'rgba(16, 26, 46, 0.7)',
         textColor: draftSettings.textColor || '#ffffff',
       };

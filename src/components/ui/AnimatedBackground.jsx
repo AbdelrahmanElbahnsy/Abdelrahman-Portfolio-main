@@ -1,154 +1,64 @@
-import React, { useRef, useMemo } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
-import Particles from '@tsparticles/react';
-import { loadFull } from 'tsparticles';
-import CloudArchitectureSVG from './CloudArchitectureSVG';
+import React from 'react';
 
 /**
- * AnimatedBackground — Technical Cloud Theme
+ * AnimatedBackground — CSS-only aurora layer.
+ * Deep charcoal-emerald base, drifting aurora glows, rotating orbit
+ * rings, a faint technical grid and floating dust particles.
+ * All motion is transform/opacity keyframes (GPU-composited):
+ * no canvas, no JS animation loop, no extra libraries.
+ * Styles live in index.css under "ANIMATED BACKGROUND".
  */
-const AnimatedBackground = () => {
-    const containerRef = useRef(null);
 
-    const particlesInit = async (engine) => {
-        await loadFull(engine);
-    };
+// Static particle field: [left%, top%, sizePx, durationS, delayS, tone]
+const PARTICLES = [
+  [6, 18, 3, 26, 0, 'gold'], [14, 72, 2, 32, -8, 'teal'],
+  [22, 38, 2, 24, -14, 'gold'], [31, 86, 3, 36, -4, 'teal'],
+  [38, 12, 2, 28, -18, 'gold'], [46, 58, 2, 30, -10, 'teal'],
+  [54, 28, 3, 34, -22, 'gold'], [61, 80, 2, 25, -6, 'teal'],
+  [68, 44, 2, 31, -16, 'gold'], [74, 10, 3, 27, -2, 'teal'],
+  [81, 64, 2, 35, -12, 'gold'], [88, 32, 2, 29, -20, 'teal'],
+  [93, 84, 3, 33, -9, 'gold'], [11, 48, 2, 38, -26, 'teal'],
+  [49, 92, 2, 26, -15, 'gold'], [96, 52, 2, 30, -5, 'teal'],
+];
 
-    const prefersReducedMotion =
-        typeof window !== 'undefined' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const AnimatedBackground = () => (
+  <div className="animated-bg" aria-hidden="true">
+    {/* Drifting aurora glows */}
+    <div className="aurora-blob aurora-emerald" />
+    <div className="aurora-blob aurora-teal" />
+    <div className="aurora-blob aurora-gold" />
 
-    // ─── Very Slow Parallax ──────────────────────────────────────────
-    useGSAP(
-        () => {
-            if (prefersReducedMotion) return;
-            
-            // Ensure ScrollTrigger is registered
-            gsap.registerPlugin(ScrollTrigger);
+    {/* Faint technical grid */}
+    <div className="aurora-grid" />
 
-            // Move the inner wrapper slightly downwards as the user scrolls
-            // This creates depth without causing layout thrashing since it's a dedicated layer
-            gsap.to(containerRef.current, {
-                y: '10%',
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: document.body,
-                    start: 'top top',
-                    end: 'bottom bottom',
-                    scrub: 1.5 // Smooth scrubbing
-                }
-            });
-        },
-        { scope: containerRef, dependencies: [] }
-    );
+    {/* Rotating orbit rings with satellite dots */}
+    <div className="orbit-ring orbit-ring-a">
+      <span className="orbit-dot orbit-dot-gold" />
+      <span className="orbit-dot orbit-dot-teal orbit-dot-opposite" />
+    </div>
+    <div className="orbit-ring orbit-ring-b">
+      <span className="orbit-dot orbit-dot-teal" />
+    </div>
 
-    // ─── Particles & Network Lines Configuration ─────────────────────
-    const particlesOptions = useMemo(() => ({
-        fullScreen: { enable: false, zIndex: -1 },
-        fpsLimit: 60,
-        particles: {
-            number: { value: 50, density: { enable: true, value_area: 800 } },
-            color: { value: ["#c8a26e", "#38bdf8", "#818cf8"] }, // Brown/Gold, Cyan, Indigo
-            links: {
-                enable: true,
-                color: "#c8a26e", // Accent network lines
-                distance: 150,
-                opacity: 0.25,
-                width: 1
-            },
-            move: {
-                enable: true,
-                speed: 0.6,
-                direction: "none",
-                random: true,
-                straight: false,
-                outModes: { default: "bounce" }
-            },
-            size: { value: { min: 1, max: 3 } },
-            opacity: {
-                value: { min: 0.1, max: 0.5 },
-                animation: { enable: true, speed: 1, minimumValue: 0.1 }
-            }
-        },
-        interactivity: {
-            events: {
-                onHover: { enable: true, mode: "grab" }, // Network grabs onto mouse
-                resize: true
-            },
-            modes: { grab: { distance: 200, links: { opacity: 0.6, color: "#38bdf8" } } }
-        },
-        detectRetina: true
-    }), []);
+    {/* Floating dust */}
+    {PARTICLES.map(([left, top, size, duration, delay, tone], i) => (
+      <span
+        key={i}
+        className={`aurora-particle aurora-particle-${tone}${i % 2 ? ' aurora-particle-mobile-hide' : ''}`}
+        style={{
+          left: `${left}%`,
+          top: `${top}%`,
+          width: size,
+          height: size,
+          animationDuration: `${duration}s`,
+          animationDelay: `${delay}s`,
+        }}
+      />
+    ))}
 
-    return (
-        <div
-            className="animated-bg"
-            style={{
-                position: 'fixed',
-                top: '-5%',
-                left: '-5%',
-                width: '110vw',
-                height: '115vh', // Extended to allow parallax movement without showing edges
-                zIndex: -1,
-                overflow: 'hidden',
-                pointerEvents: 'none',
-                background: 'var(--theme-bg)' // Inherit the dynamic background
-            }}
-        >
-            <div ref={containerRef} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', willChange: 'transform' }}>
-                
-                {/* ─── Orange Glow ──────── */}
-                <div
-                    style={{
-                        position: 'absolute',
-                        top: '-10%', left: '-10%',
-                        width: '50vw', height: '50vw',
-                        minWidth: '500px', minHeight: '500px',
-                        borderRadius: '50%',
-                        background: 'radial-gradient(circle, rgba(249, 115, 22, 0.12) 0%, transparent 60%)',
-                        mixBlendMode: 'screen'
-                    }}
-                />
-
-                {/* ─── Blue Glow ──────── */}
-                <div
-                    style={{
-                        position: 'absolute',
-                        bottom: '-10%', right: '-10%',
-                        width: '60vw', height: '60vw',
-                        minWidth: '600px', minHeight: '600px',
-                        borderRadius: '50%',
-                        background: 'radial-gradient(circle, rgba(14, 165, 233, 0.12) 0%, transparent 60%)',
-                        mixBlendMode: 'screen'
-                    }}
-                />
-
-                {/* ─── Technical Grid ──────── */}
-                <div
-                    style={{
-                        position: 'absolute', inset: 0,
-                        backgroundImage:
-                            'linear-gradient(rgba(200, 162, 110, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(200, 162, 110, 0.05) 1px, transparent 1px)',
-                        backgroundSize: '50px 50px',
-                        maskImage: 'radial-gradient(ellipse at center, black 30%, transparent 80%)',
-                    }}
-                />
-
-                {/* ─── Cloud Architecture Blueprint Overlay ─── */}
-                <CloudArchitectureSVG />
-
-                {/* ─── Floating Particles & Moving Network Lines ─── */}
-                <Particles
-                    id="tsparticles"
-                    init={particlesInit}
-                    options={particlesOptions}
-                    style={{ position: 'absolute', inset: 0 }}
-                />
-            </div>
-        </div>
-    );
-};
+    {/* Vignette keeps edges deep so text stays readable */}
+    <div className="aurora-vignette" />
+  </div>
+);
 
 export default AnimatedBackground;

@@ -7,7 +7,8 @@ import { safeUrl } from '../../utils/safeUrl';
 
 
 const ProjectModal = ({ project, onClose }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const isAr = language === 'ar';
   const modalRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
   const [imageSrc, setImageSrc] = useState('');
@@ -48,6 +49,14 @@ const ProjectModal = ({ project, onClose }) => {
 
   const technologies = useMemo(() => normalizeProjectTechnologies(project), [project]);
 
+  const title = isAr
+    ? (project?.titleAr || t(project?.title) || t('Untitled Project'))
+    : (project?.title || 'Untitled Project');
+  const description = isAr
+    ? (project?.descriptionAr || project?.descAr || project?.description || project?.desc || t('No description available.'))
+    : (project?.description || project?.desc || 'No description available.');
+  const descriptionIsArabic = isAr && Boolean(project?.descriptionAr || project?.descAr);
+
   const repoLink = useMemo(() => {
     if (typeof project?.repo === 'string' && project.repo.trim().length > 0) {
       return project.repo.trim();
@@ -76,7 +85,7 @@ const ProjectModal = ({ project, onClose }) => {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--theme-overlay)] p-4 backdrop-blur-lg sm:p-6"
+      className="project-modal-overlay fixed inset-0 z-[100] flex items-center justify-center p-3 backdrop-blur-lg sm:p-6"
       onClick={handleOutsideClick}
       aria-modal="true"
       role="dialog"
@@ -84,15 +93,15 @@ const ProjectModal = ({ project, onClose }) => {
     >
       <div
         ref={modalRef}
-        className={`relative flex w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[rgba(200,162,110,0.2)] bg-[var(--theme-modal-bg)] shadow-[0_30px_100px_-40px_rgba(200,162,110,0.2)] transition-all duration-300 ${isVisible ? 'scale-[0.85] opacity-100' : 'scale-[0.80] opacity-0'}`}
+        className={`project-modal-card relative flex w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-[var(--theme-border-gold)] shadow-[var(--theme-shadow-strong)] transition-all duration-300 ${isVisible ? 'scale-100 opacity-100' : 'scale-[0.97] opacity-0'}`}
         style={{ maxHeight: 'min(90dvh, 90vh)' }}
       >
         {/* Sticky header: image + close button — never scrolls away */}
-        <div className="relative h-40 shrink-0 overflow-hidden bg-slate-950 sm:h-[250px]">
+        <div className="relative h-44 shrink-0 overflow-hidden bg-[var(--theme-bg)] sm:h-[250px]">
           {imageSrc ? (
             <img
               src={imageSrc}
-              alt={project.title}
+              alt={title}
               loading="eager"
               decoding="async"
               referrerPolicy="no-referrer"
@@ -102,18 +111,18 @@ const ProjectModal = ({ project, onClose }) => {
               className="h-full w-full object-cover"
             />
           ) : (
-            <ProjectPlaceholder title={project.title} technologies={technologies} />
+            <ProjectPlaceholder title={title} technologies={technologies} />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0a0e17]/95 via-[#0a0e17]/60 to-transparent" />
-          <div className="absolute left-4 top-4 z-10 flex items-center gap-2">
+          <div className="project-modal-hero-fade absolute inset-0" />
+          <div className="absolute start-4 top-4 z-10 flex items-center gap-2">
             <span className="h-3 w-3 rounded-full bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.45)]" />
             <span className="h-3 w-3 rounded-full bg-yellow-400 shadow-[0_0_8px_rgba(245,158,11,0.35)]" />
             <span className="h-3 w-3 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(34,197,94,0.35)]" />
           </div>
           <button
             onClick={onClose}
-            aria-label="Close modal"
-            className="absolute right-4 top-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-black/40 text-white/80 transition hover:bg-white/10"
+            aria-label={t('Close')}
+            className="absolute end-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--theme-border-gold)] bg-[var(--theme-surface)] text-[var(--theme-text)] shadow-[var(--theme-shadow)] backdrop-blur transition hover:border-[var(--theme-accent)]"
           >
             <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
               <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
@@ -122,23 +131,32 @@ const ProjectModal = ({ project, onClose }) => {
         </div>
 
         {/* Scrollable content body */}
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-6 pt-5 sm:px-8 sm:pb-8">
-          <h2 id="project-modal-title" className="text-3xl font-black tracking-tight text-[var(--theme-text)] sm:text-4xl text-left rtl:text-right" dir="auto">
-            {t(project.title)}
+        <div className="project-modal-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-6 pt-5 sm:px-8 sm:pb-8">
+          <h2 id="project-modal-title" className="text-3xl font-black tracking-tight text-[var(--theme-text)] sm:text-4xl" dir={isAr ? 'rtl' : 'ltr'}>
+            {title}
           </h2>
 
-          <TechTags technologies={technologies} className="mt-4" />
+          <h3 className="mt-5 text-xs font-bold uppercase tracking-[0.25em] text-[var(--theme-accent)]" dir={isAr ? 'rtl' : 'ltr'}>
+            {t('Technologies')}
+          </h3>
+          <TechTags technologies={technologies} className="mt-2.5" />
 
-          <div className="mt-8 rounded-[28px] border-l-2 rtl:border-l-0 rtl:border-r-2 border-[rgba(200,162,110,0.7)] bg-[var(--theme-surface-elevated)] p-6 shadow-inner shadow-[rgba(200,162,110,0.1)]">
-            <div className="mb-4 font-mono text-xs uppercase tracking-[0.35em] text-[var(--theme-accent)] opacity-90 text-left" dir="ltr">
-              $ cat description.txt
-            </div>
-            <p className="whitespace-pre-line text-sm leading-7 text-[var(--theme-text-secondary)] text-left rtl:text-right" dir="auto">
-              {t(project.description) || t(project.desc) || 'No description available.'}
+          <div className="mt-6 rounded-[24px] border-s-2 border-[var(--theme-accent)] bg-[var(--theme-surface-elevated)] p-5 shadow-inner sm:p-6">
+            {isAr ? (
+              <div className="mb-3 text-xs font-bold tracking-[0.2em] text-[var(--theme-accent)]" dir="rtl">
+                {t('Description')}
+              </div>
+            ) : (
+              <div className="mb-3 font-mono text-xs uppercase tracking-[0.35em] text-[var(--theme-accent)] opacity-90" dir="ltr">
+                $ cat description.txt
+              </div>
+            )}
+            <p className="whitespace-pre-line text-[15px] leading-8 text-[var(--theme-text-secondary)]" dir={descriptionIsArabic ? 'rtl' : 'ltr'}>
+              {description}
             </p>
           </div>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-end">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-end">
             {repoLink ? (
               <a
                 href={safeUrl(repoLink) || undefined}
@@ -155,7 +173,7 @@ const ProjectModal = ({ project, onClose }) => {
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex items-center justify-center rounded-xl border border-slate-600 bg-transparent px-5 py-3 text-sm font-semibold text-[var(--theme-text-secondary)] transition hover:border-[var(--theme-accent)] hover:text-[var(--theme-text)]"
+              className="inline-flex items-center justify-center rounded-xl border border-[var(--theme-border-strong)] bg-[var(--theme-surface-elevated)] px-5 py-3 text-sm font-semibold text-[var(--theme-text-secondary)] transition hover:border-[var(--theme-accent)] hover:text-[var(--theme-text)]"
             >
               {t('Close')}
             </button>

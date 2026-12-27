@@ -9,7 +9,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import ProjectModal from '../ui/ProjectModal';
 import ProjectCard from '../ui/ProjectCard';
-import { projects as localProjects } from '../../data/portfolioData';
+import { projects as localProjects, projectArabicByRepo } from '../../data/portfolioData';
 import { normalizeProjectTechnologies } from '../../utils/projectTechnologies';
 import { useFirestoreCrud } from '../../cms/hooks/useFirestoreCrud';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -43,8 +43,18 @@ const sortProjects = (list) => [...list].sort((a, b) => {
   return getCreatedAtMillis(a) - getCreatedAtMillis(b);
 });
 
+// Firestore project documents carry no Arabic fields yet, so fill
+// titleAr/descAr from local data (original four) and the Arabic map
+// (newer six), matched by repository URL.
+const arabicByRepo = {
+  ...Object.fromEntries(localProjects.map((p) => [p.repo, { titleAr: p.titleAr, descAr: p.descAr }])),
+  ...projectArabicByRepo,
+};
+
 const normalizeProject = (project, index, t) => ({
   ...project,
+  titleAr: project.titleAr || arabicByRepo[getProjectRepo(project)]?.titleAr,
+  descAr: project.descAr || project.descriptionAr || arabicByRepo[getProjectRepo(project)]?.descAr,
   id: getProjectKey(project, index),
   title: project.title || (t ? t('Untitled Project') : 'Untitled Project'),
   description: project.description || project.desc || (t ? t('No description available.') : 'No description available.'),

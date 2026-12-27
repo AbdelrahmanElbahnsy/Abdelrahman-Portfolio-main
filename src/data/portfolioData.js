@@ -245,6 +245,36 @@ export const projects = [
   },
 ];
 
+// Arabic title/description for Firestore projects that have no Ar fields
+// in the database yet, keyed by repository URL. The four original
+// projects above already carry titleAr/descAr inline.
+export const projectArabicByRepo = {
+  'https://github.com/AbdelrahmanElbahnsy/CodeAlpha-aws-docker-cicd-pipeline': {
+    titleAr: 'مسار CI/CD على AWS باستخدام Docker',
+    descAr: 'مسار CI/CD متكامل باستخدام Docker وGitHub Actions للنشر على AWS ECR/EC2 مع مصادقة OIDC، موثّق بلقطات شاشة للمسار والبنية التحتية.',
+  },
+  'https://github.com/AbdelrahmanElbahnsy/CodeAlpha-jenkins-distributed-builds': {
+    titleAr: 'بناء موزّع باستخدام Jenkins',
+    descAr: 'إعداد بناء موزّع بنظام Jenkins Master/Agent يعمل باستخدام Docker، مع خطوات إعداد موثّقة ولقطات شاشة.',
+  },
+  'https://github.com/AbdelrahmanElbahnsy/codealpha-java-gradle': {
+    titleAr: 'مسار CI لتطبيق Java باستخدام Gradle',
+    descAr: 'تطبيق Java مبني باستخدام Gradle مع تكامل مستمر عبر GitHub Actions، موثّق بلقطات شاشة لعملية البناء.',
+  },
+  'https://github.com/AbdelrahmanElbahnsy/codealpha-docker-devops': {
+    titleAr: 'لوحة تحكم Docker وNginx',
+    descAr: 'لوحة تحكم داخل حاوية تُقدَّم باستخدام Docker وNginx، تمرين DevOps متكامل ومدمج.',
+  },
+  'https://github.com/AbdelrahmanElbahnsy/CodeAlpha-flask-groq-ai-chatbot': {
+    titleAr: 'روبوت محادثة ذكاء اصطناعي بـ Flask وGroq',
+    descAr: 'تطبيق ويب لروبوت محادثة بالذكاء الاصطناعي مبني باستخدام Flask وواجهة Groq API.',
+  },
+  'https://github.com/AbdelrahmanElbahnsy/Code-Alpha-cloud-bus-pass-system': {
+    titleAr: 'نظام تصاريح حافلات سحابي',
+    descAr: 'تطبيق ويب سحابي لنظام تصاريح ركوب الحافلات.',
+  },
+};
+
 export const journey = {
   subtitle: 'Roadmap',
   subtitleAr: 'خريطة الطريق',

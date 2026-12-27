@@ -197,7 +197,7 @@ const Hero = ({ splashDone = true }) => {
             ref={sectionRef}
             className="relative flex items-start lg:items-center min-h-[60vh] lg:min-h-[65vh] pt-[60px] md:pt-[70px] pb-8 lg:pb-6 overflow-hidden bg-transparent"
         >
-            <div className="container px-6 sm:px-8 mx-auto h-full flex flex-col justify-start lg:justify-center">
+            <div className="container px-2 sm:px-8 mx-auto h-full flex flex-col justify-start lg:justify-center">
                 <div className="grid items-center grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)] gap-8 md:gap-12 lg:gap-[clamp(2rem,5vw,5rem)] hero-grid w-full max-w-full min-w-0" dir="ltr">
                     <div className="hero-left flex flex-col justify-center min-w-0 w-full" dir={language === 'ar' ? 'rtl' : 'ltr'}>
                         <div ref={avatarRef} className="mb-6 flex justify-center">
@@ -251,7 +251,7 @@ const Hero = ({ splashDone = true }) => {
                         </h2>
                         <p
                             ref={descRef}
-                            className="hero-description text-[var(--theme-text-secondary)] text-[clamp(1rem,2vw,1.15rem)] leading-[1.9] max-w-[700px] w-full min-w-0 mb-8 md:mb-12 text-left rtl:text-right break-words [overflow-wrap:anywhere] rounded-2xl border border-[var(--theme-border-gold)] bg-[var(--theme-surface)] shadow-[var(--theme-shadow-strong)] p-5 sm:p-6"
+                            className="hero-description text-[var(--theme-text-secondary)] text-[15px] sm:text-[clamp(1rem,2vw,1.15rem)] leading-[1.65] sm:leading-[1.9] max-w-[700px] w-full min-w-0 mb-6 md:mb-12 text-left rtl:text-right break-words [overflow-wrap:anywhere] rounded-2xl border border-[var(--theme-border-gold)] bg-[var(--theme-surface)] shadow-[var(--theme-shadow-strong)] px-3 py-4 sm:p-6"
                             dir={language === 'ar' ? 'rtl' : 'ltr'}
                         >
                             {description}

@@ -151,7 +151,7 @@ const Hero = ({ splashDone = true }) => {
 
     if (loading) {
         return (
-            <section id="hero" className="relative flex items-center justify-center min-h-[60vh] lg:min-h-[65vh] pt-[60px] md:pt-[70px] pb-8 lg:pb-6 overflow-hidden bg-transparent">
+            <section id="hero" className="relative flex items-center justify-center min-h-[60vh] lg:min-h-[65vh] pt-4 md:pt-6 pb-8 lg:pb-6 overflow-hidden bg-transparent">
                 <div className="flex flex-col items-center justify-center text-[var(--theme-accent)]">
                     <i className="fas fa-spinner fa-spin text-4xl mb-4"></i>
                     <p>{t('Loading...')}</p>
@@ -162,7 +162,7 @@ const Hero = ({ splashDone = true }) => {
 
     if (error) {
         return (
-            <section id="hero" className="relative flex items-center justify-center min-h-[60vh] lg:min-h-[65vh] pt-[60px] md:pt-[70px] pb-8 lg:pb-6 overflow-hidden bg-transparent">
+            <section id="hero" className="relative flex items-center justify-center min-h-[60vh] lg:min-h-[65vh] pt-4 md:pt-6 pb-8 lg:pb-6 overflow-hidden bg-transparent">
                 <div className="flex flex-col items-center justify-center text-red-500 bg-red-500/10 p-6 rounded-2xl border border-red-500/20">
                     <i className="fas fa-exclamation-triangle text-3xl mb-3"></i>
                     <p>{t('Failed to load hero section')}</p>
@@ -174,7 +174,7 @@ const Hero = ({ splashDone = true }) => {
 
     if (!dataSource) {
         return (
-            <section id="hero" className="relative flex items-center justify-center min-h-[60vh] lg:min-h-[65vh] pt-[60px] md:pt-[70px] pb-8 lg:pb-6 overflow-hidden bg-transparent">
+            <section id="hero" className="relative flex items-center justify-center min-h-[60vh] lg:min-h-[65vh] pt-4 md:pt-6 pb-8 lg:pb-6 overflow-hidden bg-transparent">
                 <div className="flex flex-col items-center justify-center text-[var(--theme-text-muted)] bg-[var(--theme-surface)] p-8 rounded-3xl border border-[var(--theme-border)] shadow-inner">
                     <i className="fas fa-folder-open text-4xl mb-4 opacity-50"></i>
                     <p>{t('No hero information found.')}</p>
@@ -187,7 +187,7 @@ const Hero = ({ splashDone = true }) => {
         <section
             id="hero"
             ref={sectionRef}
-            className="relative flex items-start lg:items-center min-h-[60vh] lg:min-h-[65vh] pt-[60px] md:pt-[70px] pb-8 lg:pb-6 overflow-hidden bg-transparent"
+            className="relative flex items-start lg:items-center min-h-[60vh] lg:min-h-[65vh] pt-4 md:pt-6 pb-8 lg:pb-6 overflow-hidden bg-transparent"
         >
             <div className="container px-2 sm:px-8 mx-auto h-full flex flex-col justify-start lg:justify-center">
                 <div className="hero-grid w-full max-w-[860px] mx-auto min-w-0" dir="ltr">
@@ -197,12 +197,12 @@ const Hero = ({ splashDone = true }) => {
                                 type="button"
                                 onClick={() => setIsLightboxOpen(true)}
                                 aria-label={language === 'ar' ? 'تكبير الصورة الشخصية' : 'View profile photo'}
-                                className="rounded-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+                                className="rounded-full cursor-pointer p-[5px] bg-gradient-to-br from-[#c8a26e] via-[#7dd3fc] to-[#c8a26e] shadow-[0_0_35px_rgba(125,211,252,0.45),0_0_70px_rgba(200,162,110,0.35)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
                             >
                                 <img
                                     src={portrait}
                                     alt={fullName}
-                                    className="w-48 h-48 sm:w-52 sm:h-52 lg:w-72 lg:h-72 rounded-full object-cover object-top border-2 border-[var(--theme-border-strong)] shadow-[var(--theme-shadow-strong)]"
+                                    className="w-48 h-48 sm:w-52 sm:h-52 lg:w-72 lg:h-72 rounded-full object-cover object-top block"
                                     loading="eager"
                                     fetchPriority="high"
                                     width="256"

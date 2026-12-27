@@ -209,13 +209,33 @@ const SplashScreen = ({ onComplete, contentReady = false }) => {
         }}
       />
 
+
+      {/* Night-sky stars */}
+      {[[8,12,2],[18,28,1.5],[30,8,1],[42,18,2],[55,10,1.5],[66,24,1],[78,14,2],[88,30,1.5],[12,62,1.5],[24,78,1],[38,88,2],[52,74,1],[64,86,1.5],[76,68,1],[90,80,2],[94,52,1.5],[6,42,1],[48,34,1]].map(([x,y,r],i)=>(
+        <span key={i} className="splash-star" style={{position:'absolute',left:x+'%',top:y+'%',width:r+'px',height:r+'px',borderRadius:'50%',background:'#eaf4ff',boxShadow:'0 0 6px rgba(186,225,255,0.9)',opacity:0.7,animation:`splash-twinkle ${2.4+(i%5)*0.7}s ease-in-out ${i*0.23}s infinite alternate`,pointerEvents:'none'}} />
+      ))}
+      <style>{`@keyframes splash-twinkle{from{opacity:.25;transform:scale(.8)}to{opacity:.95;transform:scale(1.25)}} @keyframes splash-moon-float{from{transform:translateY(0)}to{transform:translateY(-8px)}} @media (prefers-reduced-motion: reduce){.splash-star,.splash-moon{animation:none!important}}`}</style>
+      {/* Crescent moon */}
+      <svg className="splash-moon" viewBox="0 0 100 100" style={{position:'absolute',top:'9%',right:'10%',width:'clamp(54px,12vw,84px)',height:'auto',filter:'drop-shadow(0 0 18px rgba(246,241,230,0.45))',animation:'splash-moon-float 5s ease-in-out infinite alternate',pointerEvents:'none'}} aria-hidden="true">
+        <defs>
+          <radialGradient id="splashMoon" cx="35%" cy="35%" r="80%">
+            <stop offset="0%" stopColor="#fdfaf2"/><stop offset="55%" stopColor="#e8e2d2"/><stop offset="100%" stopColor="#b9b2a0"/>
+          </radialGradient>
+          <mask id="splashCrescent"><rect width="100" height="100" fill="white"/><circle cx="68" cy="38" r="34" fill="black"/></mask>
+        </defs>
+        <circle cx="50" cy="50" r="38" fill="url(#splashMoon)" mask="url(#splashCrescent)"/>
+        <circle cx="34" cy="62" r="5" fill="rgba(150,145,130,0.35)" mask="url(#splashCrescent)"/>
+        <circle cx="26" cy="44" r="3.5" fill="rgba(150,145,130,0.3)" mask="url(#splashCrescent)"/>
+        <circle cx="40" cy="78" r="2.5" fill="rgba(150,145,130,0.3)" mask="url(#splashCrescent)"/>
+      </svg>
+
       {/* Glow */}
       <div
         style={{
           position: 'absolute',
           width: '400px',
           height: '400px',
-          background: 'radial-gradient(circle, rgba(200,162,110,0.08) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(125,211,252,0.14) 0%, rgba(200,162,110,0.07) 45%, transparent 70%)',
           filter: 'blur(60px)',
           pointerEvents: 'none',
         }}
@@ -273,7 +293,7 @@ const SplashScreen = ({ onComplete, contentReady = false }) => {
         style={{
           fontFamily: "'Fira Code', monospace",
           fontSize: '0.75rem',
-          color: '#a9bcb1',
+          color: '#9fc3e8',
           letterSpacing: '0.2em',
           textTransform: 'uppercase',
           marginTop: '16px',
@@ -286,11 +306,11 @@ const SplashScreen = ({ onComplete, contentReady = false }) => {
         ref={progressRef}
         style={{
           marginTop: '24px',
-          width: '120px',
-          height: '2px',
+          width: '180px',
+          height: '3px',
           background: 'rgba(255,255,255,0.06)',
           borderRadius: '2px',
-          overflow: 'hidden',
+          overflow: 'visible',
         }}
       >
         <div
@@ -298,7 +318,7 @@ const SplashScreen = ({ onComplete, contentReady = false }) => {
           style={{
             width: '100%',
             height: '100%',
-            background: 'linear-gradient(90deg, #c8a26e, #dbb88a)',
+            background: 'linear-gradient(90deg, #7dd3fc, #c8a26e, #eacda3)', boxShadow: '0 0 12px rgba(200,162,110,0.8)',
             borderRadius: '2px',
             transformOrigin: 'left center',
             transform: 'scaleX(0)',

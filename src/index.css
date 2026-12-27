@@ -82,9 +82,9 @@ html {}
   --theme-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
   --theme-shadow-strong: 0 20px 50px rgba(0, 0, 0, 0.6);
   
-  --theme-nav-bg: rgba(5, 10, 20, 0.94);
+  --theme-nav-bg: rgba(10, 25, 52, 0.52);
   --theme-nav-border: rgba(200, 162, 110, 0.35);
-  --theme-nav-shadow: 0 15px 50px rgba(0, 0, 0, 0.7);
+  --theme-nav-shadow: 0 12px 40px rgba(3, 10, 25, 0.45), inset 0 1px 0 rgba(125, 211, 252, 0.18);
   --theme-nav-text: #f6f1e6;
   --theme-nav-text-dim: #c7d9ea;
   --theme-nav-hover-bg: rgba(255, 255, 255, 0.08);
@@ -127,9 +127,9 @@ html {}
   --theme-accent-soft: rgba(200, 162, 110, 0.05);
   --theme-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
   --theme-shadow-strong: 0 20px 50px rgba(0, 0, 0, 0.6);
-  --theme-nav-bg: rgba(11, 30, 58, 0.94);
+  --theme-nav-bg: rgba(16, 41, 77, 0.52);
   --theme-nav-border: rgba(200, 162, 110, 0.35);
-  --theme-nav-shadow: 0 15px 50px rgba(0, 0, 0, 0.7);
+  --theme-nav-shadow: 0 12px 40px rgba(3, 10, 25, 0.45), inset 0 1px 0 rgba(125, 211, 252, 0.18);
   --theme-nav-text: #f6f1e6;
   --theme-nav-text-dim: #c7d9ea;
   --theme-nav-hover-bg: rgba(255, 255, 255, 0.08);

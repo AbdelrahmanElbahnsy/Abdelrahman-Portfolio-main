@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 /**
  * Fullscreen image lightbox.
@@ -31,13 +32,17 @@ const Lightbox = ({ src, alt = '', onClose }) => {
 
     if (!src) return null;
 
-    return (
+    // Rendered in a portal on <body> with z-index above the navbar (1000):
+    // inside <main class="relative z-[1]"> the lightbox was trapped in that
+    // stacking context, so the navbar and floating buttons sat on top of it,
+    // hiding the close button and swallowing taps on the empty overlay.
+    return createPortal(
         <div
             role="dialog"
             aria-modal="true"
             aria-label={alt}
             onClick={handleClose}
-            className={`fixed inset-0 z-[100] flex items-center justify-center bg-[radial-gradient(700px_520px_at_88%_8%,rgba(246,238,214,0.16),transparent_60%),linear-gradient(165deg,#04091a_0%,#081831_55%,#0d2447_100%)] overflow-hidden p-4 sm:p-8 cursor-zoom-out transition-opacity duration-200 ${isVisible ? 'opacity-100' : 'opacity-0'}`}
+            className={`fixed inset-0 z-[2000] flex items-center justify-center bg-[radial-gradient(700px_520px_at_88%_8%,rgba(246,238,214,0.16),transparent_60%),linear-gradient(165deg,#04091a_0%,#081831_55%,#0d2447_100%)] overflow-hidden p-4 sm:p-8 cursor-zoom-out transition-opacity duration-200 ${isVisible ? 'opacity-100' : 'opacity-0'}`}
         >
             {/* Night-sky stars + crescent */}
             {[[6,10],[14,22],[22,8],[30,16],[38,6],[46,14],[55,9],[63,18],[71,7],[79,15],[90,26],[12,38],[94,52],[8,62],[18,78],[28,88],[40,82],[52,92],[64,84],[76,90],[86,74],[93,86],[5,88],[34,94],[58,96],[88,40],[16,52]].map(([x,y],i)=>(
@@ -51,7 +56,7 @@ const Lightbox = ({ src, alt = '', onClose }) => {
                 type="button"
                 onClick={handleClose}
                 aria-label="Close"
-                className="absolute top-4 right-4 sm:top-6 sm:right-6 flex h-11 w-11 items-center justify-center rounded-full bg-[rgba(16,41,77,0.65)] text-[#f6f1e6] text-2xl leading-none border border-[rgba(200,162,110,0.55)] shadow-[0_0_18px_rgba(125,211,252,0.35)] hover:bg-[rgba(23,54,94,0.85)] z-10 transition-colors cursor-pointer"
+                className="absolute top-[max(1rem,env(safe-area-inset-top))] right-4 sm:top-6 sm:right-6 flex h-12 w-12 items-center justify-center rounded-full bg-[rgba(16,41,77,0.65)] text-[#f6f1e6] text-2xl leading-none border border-[rgba(200,162,110,0.55)] shadow-[0_0_18px_rgba(125,211,252,0.35)] hover:bg-[rgba(23,54,94,0.85)] z-20 transition-colors cursor-pointer"
             >
                 &times;
             </button>
@@ -61,7 +66,8 @@ const Lightbox = ({ src, alt = '', onClose }) => {
                 onClick={(event) => event.stopPropagation()}
                 className={`max-h-[90vh] max-w-[92vw] sm:max-w-[80vw] w-auto h-auto object-contain rounded-2xl border-2 border-[rgba(200,162,110,0.65)] shadow-[0_0_28px_rgba(168,205,234,0.30),0_18px_60px_rgba(0,0,0,0.55)] relative cursor-default transition-all duration-200 ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}
             />
-        </div>
+        </div>,
+        document.body
     );
 };
 

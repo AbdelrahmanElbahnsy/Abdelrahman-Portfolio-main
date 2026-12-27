@@ -154,6 +154,18 @@ const AnimatedBackground = () => (
       <circle cx="110" cy="110" r="64" fill="none" stroke="rgba(240,242,238,.28)" strokeWidth="1" />
     </svg>
 
+    {/* Crescent companion opposite the moon (same crescent as the lightbox),
+        pinned top-left below the navbar, fixed with the background layer */}
+    <svg className="real-crescent" viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <mask id="bgCrescent">
+          <rect width="100" height="100" fill="white" />
+          <circle cx="68" cy="38" r="34" fill="black" />
+        </mask>
+      </defs>
+      <circle cx="50" cy="50" r="38" fill="#f2ecdc" mask="url(#bgCrescent)" />
+    </svg>
+
     {/* Rotating orbit rings with moon/planet dots */}
     <div className="orbit-ring orbit-ring-a">
       <span className="orbit-dot orbit-dot-gold" />

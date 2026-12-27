@@ -281,7 +281,7 @@ const Hero = ({ splashDone = true }) => {
                                 href={safeUrl(cvUrl) || undefined}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="btn-cv flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--theme-accent)] text-black font-bold hover:scale-105 transition-transform shadow-[var(--theme-shadow-strong)]"
+                                className="btn-cv flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--theme-accent)] text-[#10294d] font-bold hover:scale-105 transition-transform shadow-[var(--theme-shadow-strong)]"
                             >
                                 <i className="fas fa-file-download"></i>
                                 <span>{dataSource?.cta1 || t('Download CV')}</span>

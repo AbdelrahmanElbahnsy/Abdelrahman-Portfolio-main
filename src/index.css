@@ -8,10 +8,10 @@ html {}
 
 :root {
   /* Theme Variables - Dark Mode (Default) */
-  --clr-bg: #0a2a4d;
+  --clr-bg: #10294d;
   /* Rich sea-blue base; pairs with the gold accent */
   --clr-bg-alt: transparent;
-  --clr-card-bg: rgba(5, 22, 42, 0.84);
+  --clr-card-bg: rgba(16, 41, 77, 0.82);
   /* Deep navy-blue translucent cards */
   --clr-card-border: rgba(125, 211, 252, 0.16);
   --clr-text: #f4efe4;
@@ -23,9 +23,9 @@ html {}
   --clr-accent-2: #2a5d8f;
   --clr-accent-3: #eacda3;
   --accent-rgb: 200, 162, 110;
-  --clr-nav-bg: rgba(4, 20, 38, 0.95);
-  --clr-terminal-bg: #041426;
-  --clr-terminal-header: #08223f;
+  --clr-nav-bg: rgba(11, 30, 58, 0.94);
+  --clr-terminal-bg: #0d2445;
+  --clr-terminal-header: #17365e;
   --clr-f-ln: #0077b5;
   --clr-f-gh: #333;
   --clr-f-wa: #25d366;
@@ -61,10 +61,10 @@ html {}
 :root {
   /* Dark Mode Baseline (Matches existing exact values) */
   --theme-bg: var(--clr-bg);
-  --theme-bg-secondary: rgba(5, 22, 42, 0.78);
-  --theme-surface: rgba(5, 22, 42, 0.84);
+  --theme-bg-secondary: rgba(16, 41, 77, 0.78);
+  --theme-surface: rgba(16, 41, 77, 0.82);
   --theme-surface-elevated: rgba(255, 255, 255, 0.03);
-  --theme-surface-soft: rgba(8, 34, 62, 0.72);
+  --theme-surface-soft: rgba(23, 54, 94, 0.72);
   
   --theme-text: #f6f1e6;
   --theme-text-secondary: rgba(230, 240, 250, 0.78);
@@ -82,27 +82,27 @@ html {}
   --theme-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
   --theme-shadow-strong: 0 20px 50px rgba(0, 0, 0, 0.6);
   
-  --theme-nav-bg: rgba(4, 20, 38, 0.96);
+  --theme-nav-bg: rgba(11, 30, 58, 0.94);
   --theme-nav-border: rgba(200, 162, 110, 0.35);
   --theme-nav-shadow: 0 15px 50px rgba(0, 0, 0, 0.7);
   --theme-nav-text: #f6f1e6;
   --theme-nav-text-dim: #c7d9ea;
   --theme-nav-hover-bg: rgba(255, 255, 255, 0.08);
   --theme-nav-active-bg: var(--theme-accent);
-  --theme-nav-active-text: #000000;
+  --theme-nav-active-text: #10294d;
   --theme-nav-active-shadow: 0 0 20px rgba(200, 162, 110, 0.5);
   --theme-nav-btn-bg: rgba(255, 255, 255, 0.05);
   --theme-nav-btn-hover: rgba(255, 255, 255, 0.12);
   --theme-nav-contact-active-bg: #ffffff;
-  --theme-nav-contact-active-text: #000000;
+  --theme-nav-contact-active-text: #10294d;
   --theme-nav-contact-active-ring: #ffffff;
 }
 
 /* Portfolio Appearance Configuration Mapping */
 .portfolio-theme-root {
   /* Override standard theme variables with Firestore values (falling back to standard theme) */
-  --theme-bg: #0a2a4d;
-  --theme-surface: rgba(5, 22, 42, 0.84);
+  --theme-bg: #10294d;
+  --theme-surface: rgba(16, 41, 77, 0.82);
   --theme-text: #f6f1e6;
   --theme-accent: var(--portfolio-primary, var(--clr-accent));
   --theme-nav-active-bg: var(--portfolio-primary, var(--clr-accent));
@@ -110,11 +110,11 @@ html {}
 
 .portfolio-theme-root[data-portfolio-theme="light"] {
   /* Premium Light Theme variables restored from GOOD */
-  --theme-bg: #eaf4fc;
-  --theme-bg-secondary: #dcecf8;
-  --theme-surface: #f7fbff;
-  --theme-surface-elevated: #FFFFFF;
-  --theme-surface-soft: rgba(255, 255, 255, 0.58);
+  --theme-bg: #bfe3f7;
+  --theme-bg-secondary: #8fc7ec;
+  --theme-surface: rgba(255, 255, 255, 0.82);
+  --theme-surface-elevated: rgba(255, 255, 255, 0.94);
+  --theme-surface-soft: rgba(232, 245, 253, 0.72);
   
   --theme-text: #0b2f52;
   --theme-text-secondary: #315b7d;
@@ -132,7 +132,7 @@ html {}
   --theme-shadow: 0 12px 35px rgba(23, 34, 49, 0.08);
   --theme-shadow-strong: 0 20px 50px rgba(23, 34, 49, 0.13);
   
-  --theme-nav-bg: rgba(247, 251, 255, 0.90);
+  --theme-nav-bg: rgba(232, 245, 253, 0.90);
   --theme-nav-border: rgba(30, 111, 184, 0.18);
   --theme-nav-shadow: 0 8px 25px rgba(23, 34, 49, 0.06);
   --theme-nav-text: #0b2f52;
@@ -141,11 +141,11 @@ html {}
   --theme-nav-active-bg: var(--portfolio-primary, #C9A15A);
   --theme-nav-active-text: #0b2f52;
   --theme-nav-active-shadow: 0 4px 15px rgba(201, 161, 90, 0.2);
-  --theme-nav-btn-bg: #dcecf8;
-  --theme-nav-btn-hover: #c9dff2;
-  --theme-nav-contact-active-bg: #0a2a4d;
+  --theme-nav-btn-bg: rgba(255, 255, 255, 0.72);
+  --theme-nav-btn-hover: rgba(255, 255, 255, 0.94);
+  --theme-nav-contact-active-bg: #0b2f52;
   --theme-nav-contact-active-text: #ffffff;
-  --theme-nav-contact-active-ring: #0a2a4d;
+  --theme-nav-contact-active-ring: #0b2f52;
   
   /* Subtle atmospheric background */
   background-image: 
@@ -387,7 +387,7 @@ html {}
   select:-webkit-autofill,
   select:-webkit-autofill:hover,
   select:-webkit-autofill:focus {
-      -webkit-box-shadow: 0 0 0 1000px #0a1714 inset !important;
+      -webkit-box-shadow: 0 0 0 1000px #10294d inset !important;
       -webkit-text-fill-color: white !important;
       transition: background-color 5000s ease-in-out 0s;
   }
@@ -653,8 +653,8 @@ header nav > div:last-child {
 
 /* === PORTFOLIO ISOLATION === */
 .portfolio-theme-root {
-  --theme-bg: #0a2a4d;
-  --theme-surface: rgba(5, 22, 42, 0.84);
+  --theme-bg: #10294d;
+  --theme-surface: rgba(16, 41, 77, 0.82);
   --theme-text: #f6f1e6;
   --theme-text-muted: rgba(199, 217, 234, 0.62);
   --theme-border: rgba(125, 211, 252, 0.16);
@@ -686,7 +686,7 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
     radial-gradient(980px 760px at -12% 24%, rgba(70, 140, 200, 0.11), transparent 62%),
     radial-gradient(860px 680px at 58% 112%, rgba(200, 162, 110, 0.08), transparent 62%),
     radial-gradient(760px 560px at 72% 42%, rgba(42, 93, 143, 0.16), transparent 64%),
-    linear-gradient(160deg, #06182e 0%, #0a2a4d 52%, #103a63 100%);
+    linear-gradient(160deg, #0b1e3a 0%, #10294d 52%, #17365e 100%);
 }
 
 .aurora-blob {
@@ -840,7 +840,7 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
 .aurora-vignette {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at center, transparent 58%, rgba(2, 10, 22, 0.52) 100%);
+  background: radial-gradient(ellipse at center, transparent 62%, rgba(11, 30, 58, 0.34) 100%);
 }
 
 /* Light theme: keep the scene, turn the volume down */
@@ -850,7 +850,7 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
     radial-gradient(980px 760px at -12% 24%, rgba(56, 189, 248, 0.26), transparent 62%),
     radial-gradient(860px 680px at 58% 112%, rgba(200, 162, 110, 0.20), transparent 62%),
     radial-gradient(760px 560px at 72% 42%, rgba(30, 111, 184, 0.20), transparent 64%),
-    linear-gradient(160deg, #eaf4fc 0%, #d7ebfa 48%, #f7fbff 100%);
+    linear-gradient(160deg, #bfe3f7 0%, #8fc7ec 52%, #e8f5fd 100%);
 }
 .portfolio-theme-root[data-portfolio-theme="light"] .aurora-blob { opacity: 0.72; }
 .portfolio-theme-root[data-portfolio-theme="light"] .aurora-vignette {
@@ -922,3 +922,28 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
 .portfolio-theme-root[data-portfolio-theme="light"] .aurora-particle-sky {
   background: #1e6fb8; box-shadow: 0 0 8px 2px rgba(30, 111, 184, 0.4);
 }
+
+/* Solar-system scene (inline SVG, transform/opacity only) */
+.space-scene{position:absolute;inset:0;width:100%;height:100%;opacity:.92}
+.moon-glow{fill:rgba(236,217,168,.14);animation:moon-pulse 6s ease-in-out infinite alternate;transform-origin:1252px 132px}
+.moon-wrap{animation:scene-float 11s ease-in-out infinite alternate}
+.saturn-wrap{animation:scene-float 13s ease-in-out infinite alternate-reverse;transform-origin:190px 610px}
+.saturn-ring-back{fill:none;stroke:rgba(232,207,159,.38);stroke-width:7;transform:rotate(-14deg);transform-origin:190px 610px}
+.saturn-ring-front{stroke:rgba(243,223,186,.72);stroke-width:7;stroke-linecap:round;transform:rotate(-14deg);transform-origin:190px 610px}
+.small-planet-wrap{animation:planet-drift 15s ease-in-out infinite alternate}
+.small-planet-ring{fill:none;stroke:rgba(168,205,234,.55);stroke-width:2.5;transform:rotate(-16deg);transform-origin:1160px 430px}
+.constellation polyline{stroke:rgba(168,205,234,.34);stroke-width:1.2;stroke-dasharray:3 5;animation:constellation-flow 9s linear infinite}
+.constellation circle{fill:#eaf5fd;filter:drop-shadow(0 0 5px rgba(168,205,234,.9));animation:star-twinkle 3s ease-in-out infinite}
+.constellation-b{opacity:.75}
+.sparkle-star{fill:#fff3d6;filter:drop-shadow(0 0 6px rgba(236,217,168,.85));animation:sparkle 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes scene-float{from{transform:translateY(-7px)}to{transform:translateY(9px)}}
+@keyframes planet-drift{from{transform:translate(0,-6px)}to{transform:translate(-16px,10px)}}
+@keyframes moon-pulse{from{transform:scale(.94);opacity:.65}to{transform:scale(1.08);opacity:1}}
+@keyframes constellation-flow{to{stroke-dashoffset:-64}}
+@keyframes sparkle{0%,100%{opacity:.35;scale:.72}50%{opacity:1;scale:1.12}}
+.portfolio-theme-root[data-portfolio-theme="light"] .space-scene{opacity:.82}
+.portfolio-theme-root[data-portfolio-theme="light"] .constellation polyline{stroke:rgba(11,47,82,.38)}
+.portfolio-theme-root[data-portfolio-theme="light"] .constellation circle{fill:#0b4f86}
+.portfolio-theme-root[data-portfolio-theme="light"] .sparkle-star{fill:#a97a34}
+@media(max-width:768px){.space-scene{opacity:.9}}
+@media(prefers-reduced-motion:reduce){.space-scene *{animation:none!important}}

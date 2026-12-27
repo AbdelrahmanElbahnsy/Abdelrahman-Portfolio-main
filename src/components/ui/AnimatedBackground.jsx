@@ -44,6 +44,54 @@ const AnimatedBackground = () => (
     {/* Faint technical grid */}
     <div className="aurora-grid" />
 
+    {/* Solar-system scene: crescent moon, ringed planet, constellation */}
+    <svg className="space-scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="moonGrad" cx="35%" cy="32%" r="80%">
+          <stop offset="0%" stopColor="#fff7dd" /><stop offset="55%" stopColor="#ecd9a8" /><stop offset="100%" stopColor="#b8945a" />
+        </radialGradient>
+        <radialGradient id="saturnGrad" cx="32%" cy="30%" r="85%">
+          <stop offset="0%" stopColor="#f3dfba" /><stop offset="55%" stopColor="#c8a26e" /><stop offset="100%" stopColor="#7d5a33" />
+        </radialGradient>
+        <radialGradient id="planetGrad" cx="32%" cy="30%" r="85%">
+          <stop offset="0%" stopColor="#cfe9fb" /><stop offset="55%" stopColor="#5f9fd0" /><stop offset="100%" stopColor="#1d4e79" />
+        </radialGradient>
+        <mask id="crescentMask"><rect width="1440" height="900" fill="white" /><circle cx="1286" cy="118" r="52" fill="black" /></mask>
+      </defs>
+      <g className="constellation">
+        <polyline points="90,150 170,105 255,140 330,82 420,120" fill="none" />
+        {[[90,150],[170,105],[255,140],[330,82],[420,120]].map(([x,y],i)=>(<circle key={i} cx={x} cy={y} r={i%2?3:4} />))}
+      </g>
+      <g className="constellation constellation-b">
+        <polyline points="1010,720 1100,665 1185,705 1270,640" fill="none" />
+        {[[1010,720],[1100,665],[1185,705],[1270,640]].map(([x,y],i)=>(<circle key={i} cx={x} cy={y} r="3" />))}
+      </g>
+      <g className="moon-wrap">
+        <circle className="moon-glow" cx="1252" cy="132" r="86" />
+        <g mask="url(#crescentMask)">
+          <circle cx="1252" cy="132" r="58" fill="url(#moonGrad)" />
+          <circle cx="1228" cy="112" r="9" fill="rgba(150,115,64,.35)" />
+          <circle cx="1244" cy="152" r="6" fill="rgba(150,115,64,.30)" />
+          <circle cx="1218" cy="140" r="5" fill="rgba(150,115,64,.28)" />
+          <circle cx="1258" cy="96" r="4" fill="rgba(150,115,64,.25)" />
+        </g>
+      </g>
+      <g className="saturn-wrap">
+        <ellipse className="saturn-ring-back" cx="190" cy="610" rx="86" ry="22" />
+        <circle cx="190" cy="610" r="38" fill="url(#saturnGrad)" />
+        <path d="M154 598 Q190 586 226 598" stroke="rgba(125,90,51,.45)" strokeWidth="5" fill="none" />
+        <path d="M156 620 Q190 632 224 620" stroke="rgba(255,240,210,.35)" strokeWidth="4" fill="none" />
+        <path className="saturn-ring-front" d="M104 610 A86 22 0 0 0 276 610" fill="none" />
+      </g>
+      <g className="small-planet-wrap">
+        <circle cx="1160" cy="430" r="17" fill="url(#planetGrad)" />
+        <ellipse cx="1160" cy="430" rx="34" ry="9" className="small-planet-ring" />
+      </g>
+      {[[520,150],[700,90],[860,190],[300,330],[980,300],[620,760]].map(([x,y],i)=>(
+        <path key={i} className="sparkle-star" style={{animationDelay:`${i*0.7}s`}} transform={`translate(${x} ${y})`} d="M0 -11 L2.6 -2.6 L11 0 L2.6 2.6 L0 11 L-2.6 2.6 L-11 0 L-2.6 -2.6 Z" />
+      ))}
+    </svg>
+
     {/* Rotating orbit rings with moon/planet dots */}
     <div className="orbit-ring orbit-ring-a">
       <span className="orbit-dot orbit-dot-gold" />

@@ -943,8 +943,12 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
    crossfade never jumps position. Noticeable within seconds,
    still calm and never dazzling. */
 @keyframes real-moon-float{0%{transform:translate3d(14px,-12px,0)}50%{transform:translate3d(-8px,4px,0)}100%{transform:translate3d(-26px,16px,0)}}
+/* Mobile-safe arc: the drift stays up/right in the corner so the
+   whole moon/sun body never slides behind the hero photo circle.
+   Mostly vertical travel (30px) keeps it clearly noticeable. */
+@keyframes celestial-safe-float{0%{transform:translate3d(4px,6px,0)}50%{transform:translate3d(10px,-10px,0)}100%{transform:translate3d(-8px,-24px,0)}}
 .portfolio-theme-root[data-portfolio-theme="light"] .real-moon{opacity:.88}
-@media(max-width:768px){.real-moon{top:118px;right:20px;width:84px;height:84px}}
+@media(max-width:768px){.real-moon{top:108px;right:14px;width:72px;height:72px;animation:celestial-safe-float 10s ease-in-out infinite alternate}}
 @media(prefers-reduced-motion:reduce){.real-moon{animation:none!important}}
 
 /* Crescent companion opposite the moon: same crescent as the photo
@@ -954,8 +958,10 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
 /* Counter-drift, slower and smaller than the moon, phase-shifted so the
    scene feels alive rather than mechanical (24s full cycle) */
 @keyframes real-crescent-float{0%{transform:translate3d(-12px,10px,0)}50%{transform:translate3d(4px,-2px,0)}100%{transform:translate3d(18px,-12px,0)}}
+/* Mobile-safe counter-arc: up/left in its corner, clear of the photo */
+@keyframes crescent-safe-float{0%{transform:translate3d(0,12px,0)}50%{transform:translate3d(-6px,-4px,0)}100%{transform:translate3d(8px,-18px,0)}}
 .portfolio-theme-root[data-portfolio-theme="light"] .real-crescent{opacity:.85}
-@media(max-width:768px){.real-crescent{top:132px;left:16px;width:54px;height:54px}}
+@media(max-width:768px){.real-crescent{top:116px;left:12px;width:50px;height:50px;animation:crescent-safe-float 12s ease-in-out -6s infinite alternate}}
 @media(prefers-reduced-motion:reduce){.real-crescent{animation:none!important}}
 
 /* Moonlight: the fixed moon is the scene's light source — a calm wash
@@ -1000,19 +1006,21 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
 @keyframes sun-rays-spin{to{transform:rotate(360deg)}}
 .sun-corona{animation:sun-pulse 9s ease-in-out infinite alternate;transform-origin:110px 110px}
 @keyframes sun-pulse{from{transform:scale(.97);opacity:.85}to{transform:scale(1.04);opacity:1}}
-@media(max-width:768px){.real-sun{top:118px;right:20px;width:84px;height:84px}}
+@media(max-width:768px){.real-sun{top:108px;right:14px;width:72px;height:72px;animation:celestial-safe-float 10s ease-in-out infinite alternate}}
 
 /* Main cloud: same corner as the crescent, soft and realistic */
 .day-cloud-main{position:absolute;top:138px;left:20px;width:172px;height:auto;filter:drop-shadow(0 10px 22px rgba(70,120,170,.28));animation:day-cloud-main-drift 12s ease-in-out -6s infinite alternate;will-change:transform}
 /* Same counter-drift rhythm as the crescent it replaces by day */
 @keyframes day-cloud-main-drift{0%{transform:translate3d(-12px,9px,0)}50%{transform:translate3d(5px,-2px,0)}100%{transform:translate3d(20px,-11px,0)}}
+/* Mobile-safe cloud arc: stays up/left, clear of the photo circle */
+@keyframes cloud-safe-drift{0%{transform:translate3d(0,10px,0)}50%{transform:translate3d(-4px,-6px,0)}100%{transform:translate3d(10px,-18px,0)}}
 @keyframes day-cloud-drift{from{transform:translate3d(-10px,0,0)}to{transform:translate3d(22px,8px,0)}}
 .day-cloud-far{position:absolute;width:190px;height:auto;filter:drop-shadow(0 8px 18px rgba(70,120,170,.2));animation:day-cloud-drift 36s ease-in-out infinite alternate-reverse}
 .day-cloud-far-b{top:36%;right:-46px}
 .day-cloud-far-c{bottom:10%;left:-52px;width:210px}
 .portfolio-theme-root[data-portfolio-theme="light"] .day-cloud-far{opacity:.5}
 @media(max-width:768px){
-  .day-cloud-main{top:128px;left:6px;width:106px}
+  .day-cloud-main{top:112px;left:2px;width:96px;animation:cloud-safe-drift 12s ease-in-out -6s infinite alternate}
   .day-cloud-far{width:128px}
   .day-cloud-far-c{width:140px}
 }

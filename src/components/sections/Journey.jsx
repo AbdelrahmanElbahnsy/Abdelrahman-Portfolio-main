@@ -83,7 +83,7 @@ const Journey = () => {
 
     return (
         <section id="journey" className="section bg-transparent relative overflow-hidden" ref={sectionRef}>
-            <div className="container mx-auto px-4 md:px-8 max-w-[1400px]">
+            <div className="container mx-auto px-2 md:px-8 max-w-[1400px]">
                 <div className="flex flex-col md:flex-row gap-8 md:gap-16 items-center md:items-start">
                     
                     {/* Left Column: Header & Interactive Tabs */}
@@ -102,11 +102,11 @@ const Journey = () => {
                         
                         {/* Interactive Tabs / Stepper */}
                         {!loading && !error && phases.length > 0 && (
-                            <div className="relative pl-1 rtl:pl-0 rtl:pr-1 w-full max-w-full">
+                            <div className="relative md:pl-1 rtl:md:pl-0 rtl:md:pr-1 w-full max-w-full">
                                 {/* Vertical Line (Desktop only) */}
                                 <div className="hidden md:block absolute left-[7px] rtl:left-auto rtl:right-[7px] top-3 bottom-3 w-[2px] bg-[rgba(255,255,255,0.05)]"></div>
                                 
-                                <div className="grid grid-cols-2 auto-rows-fr md:flex md:flex-col gap-2 md:gap-6 relative z-10 pb-2 md:pb-0 w-full">
+                                <div className="grid grid-cols-2 auto-rows-fr md:flex md:flex-col gap-2.5 md:gap-6 relative z-10 pb-2 md:pb-0 w-full">
                                     {phases.map((phase, idx) => {
                                         const isActive = activePhase === idx;
                                         return (
@@ -119,11 +119,11 @@ const Journey = () => {
                                                 <div className={`hidden md:block step-dot w-2 h-2 rounded-full origin-center transition-all duration-300 ${isActive ? 'bg-[var(--theme-accent)] scale-150 shadow-[0_0_15px_var(--theme-accent-soft)]' : 'bg-[var(--theme-border-strong)] group-hover:bg-[var(--theme-border-gold)]'}`}></div>
                                                 
                                                 {/* Text / Mobile Pill */}
-                                                <div className={`step-text w-full h-full md:w-auto md:h-auto px-3 py-2.5 md:p-0 rounded-2xl md:rounded-none md:bg-transparent text-[13px] md:text-sm font-bold origin-left rtl:origin-right flex items-center gap-2 md:gap-0 transition-all duration-300 border md:border-transparent ${isActive ? 'bg-[var(--theme-accent)] border-[var(--theme-accent)] md:bg-transparent text-[var(--theme-bg)] md:text-[var(--theme-text)] md:scale-105 md:translate-x-2 rtl:md:-translate-x-2 shadow-[0_8px_20px_var(--theme-accent-soft)] md:shadow-none' : 'bg-[var(--theme-surface-elevated)] border-[var(--theme-border)] md:border-transparent md:bg-transparent text-[var(--theme-text-secondary)] group-hover:text-[var(--theme-text)] group-hover:border-[var(--theme-border-gold)] group-hover:bg-[var(--theme-surface)] md:group-hover:bg-transparent'}`}>
-                                                    <span className={`shrink-0 inline-flex items-center justify-center w-7 h-7 md:w-auto md:h-auto rounded-lg md:rounded-none border md:border-0 text-[10px] tracking-widest font-mono md:mr-3 rtl:md:mr-0 rtl:md:ml-3 transition-all ${isActive ? 'border-[var(--theme-bg)]/30 bg-[var(--theme-bg)]/10 md:bg-transparent md:border-transparent opacity-90 md:opacity-100' : 'border-[var(--theme-border-gold)] text-[var(--theme-accent)] md:text-inherit opacity-70 md:opacity-40'}`}>
+                                                <div className={`step-text w-full h-full md:w-auto md:h-auto px-3 py-3 md:p-0 min-h-[78px] md:min-h-0 rounded-2xl md:rounded-none md:bg-transparent text-[13px] md:text-sm font-bold origin-left rtl:origin-right flex flex-col items-start justify-center gap-1.5 md:flex-row md:items-center md:gap-0 transition-all duration-300 border md:border-transparent ${isActive ? 'bg-[var(--theme-accent)] border-[var(--theme-accent)] md:bg-transparent text-[var(--theme-bg)] md:text-[var(--theme-text)] md:scale-105 md:translate-x-2 rtl:md:-translate-x-2 shadow-[0_8px_20px_var(--theme-accent-soft)] md:shadow-none' : 'bg-[var(--theme-surface-elevated)] border-[var(--theme-border)] md:border-transparent md:bg-transparent text-[var(--theme-text-secondary)] group-hover:text-[var(--theme-text)] group-hover:border-[var(--theme-border-gold)] group-hover:bg-[var(--theme-surface)] md:group-hover:bg-transparent'}`}>
+                                                    <span className={`shrink-0 inline-flex items-center justify-center h-5 px-1.5 md:px-0 md:h-auto rounded-md md:rounded-none md:rounded-none border md:border-0 text-[10px] tracking-widest font-mono md:mr-3 rtl:md:mr-0 rtl:md:ml-3 transition-all ${isActive ? 'border-[var(--theme-bg)]/30 bg-[var(--theme-bg)]/10 md:bg-transparent md:border-transparent opacity-90 md:opacity-100' : 'border-[var(--theme-border-gold)] text-[var(--theme-accent)] md:text-inherit opacity-70 md:opacity-40'}`}>
                                                         0{phase.phase}
                                                     </span>
-                                                    <span className="leading-tight line-clamp-2 md:line-clamp-none" dir={language === 'ar' ? 'rtl' : 'ltr'}>{language === 'ar' ? (phase.titleAr || phase.title) : phase.title}</span>
+                                                    <span className="w-full text-[13px] md:text-sm leading-snug break-words hyphens-auto" dir={language === 'ar' ? 'rtl' : 'ltr'}>{language === 'ar' ? (phase.titleAr || phase.title) : phase.title}</span>
                                                 </div>
                                             </div>
                                         );

@@ -89,7 +89,6 @@ function Home({ splashDone = true }) {
   useEffect(() => {
     if (!hasTrackedVisitRef.current) {
       hasTrackedVisitRef.current = true;
-      console.log('[analytics] Home useEffect triggered. Attempting single visit track.');
       import('../services/analytics').then(({ trackVisit }) => {
         trackVisit(window.location.pathname || '/');
       }).catch(err => console.error('Failed to load analytics', err));

@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect } from "react";
-import emailjs from "@emailjs/browser";
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { contact } from "../../data/portfolioData";
@@ -166,7 +165,9 @@ const Contact = () => {
             }, currentDelay);
         });
 
-        emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, formRef.current, { publicKey: PUBLIC_KEY })
+        // EmailJS loads on first submit, not with the section chunk.
+        import("@emailjs/browser")
+            .then(({ default: emailjs }) => emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, formRef.current, { publicKey: PUBLIC_KEY }))
             .then(() => {
                 localStorage.setItem('contact_last_sent', Date.now().toString());
                 setTimeout(() => {

@@ -108,7 +108,6 @@ const normalizeVisitsStats = (snapshot) => {
 
 export const trackVisit = async (page = '/') => {
   if (shouldSkipVisitTracking()) {
-    console.log('[analytics] Visit skipped: localStorage cooldown still active.');
     return { tracked: false, reason: 'cooldown' };
   }
 
@@ -117,10 +116,6 @@ export const trackVisit = async (page = '/') => {
     const docRef = await addDoc(getVisitsCollectionRef(), visitPayload);
 
     markVisitTracked();
-    console.log('[analytics] Visit tracked once.', {
-      id: docRef.id,
-      page,
-    });
 
     return { tracked: true, id: docRef.id };
   } catch (error) {
@@ -135,7 +130,6 @@ export const getVisitsStats = async () => {
     const snapshot = await getDocs(visitsQuery);
     const stats = normalizeVisitsStats(snapshot);
 
-    console.log('[analytics] Visit stats fetched.', stats);
     return stats;
   } catch (error) {
     console.error('[analytics] Failed to fetch visit stats.', error);
@@ -157,7 +151,6 @@ export const subscribeToVisitsStats = (callback, onError) => {
     visitsQuery,
     (snapshot) => {
       const stats = normalizeVisitsStats(snapshot);
-      console.log('[analytics] Visit stats updated in real time.', stats);
       callback(stats);
     },
     (error) => {

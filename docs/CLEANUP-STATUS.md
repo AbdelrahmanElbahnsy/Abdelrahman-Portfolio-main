@@ -56,11 +56,15 @@ unused imports behind a `^[A-Z_]` ignore pattern).
 
 ## Dependencies
 
-Audited 2026-12-26 — **nothing removed**, with grep evidence per package:
-`date-fns` (OverviewDashboard), `react-hot-toast` (27 files),
+Re-audited 2026-12-27: removed the unused `tsparticles` trio
+(`tsparticles`, `@tsparticles/react`, `@tsparticles/engine` — zero imports;
+the background is CSS/SVG) and the unused `@types/react` /
+`@types/react-dom` dev types (plain-JS project, no TypeScript config).
+Kept with grep evidence: `date-fns` (OverviewDashboard), `react-hot-toast`,
 `@emailjs/browser` (Contact section), `firebase-admin` (`api/` only),
-`@tsparticles/engine` (peer dependency of `@tsparticles/react`, not imported
-directly). One dev dependency added: `eslint-plugin-react` (above).
+`@firebase/rules-unit-testing` (`scripts/verification/test_rules.mjs`),
+and both `playwright` and `@playwright/test` (both imported by
+`scripts/` audit/verification specs).
 
 ## Public assets kept on purpose
 
@@ -104,3 +108,38 @@ they are collected here instead of drip-fed:
   verified live 2026-12-26. Remaining optional: export data, migrate
   `journey.order` strings to numbers, review `admins`/Auth users —
   checklist in `FIRESTORE-DEPLOY.md`.
+
+## 2026-12-27 full re-audit (local, pending publish approval)
+
+- Dependencies: removed `tsparticles` trio and `@types/react(-dom)`
+  (55 packages); kept `@firebase/rules-unit-testing` and both Playwright
+  packages (imported by `scripts/`).
+- CSS: `src/index.css` 1124 → 989 lines (dead cascade losers, unused
+  component classes/keyframes confirmed by JSX search on HEAD; dynamic
+  `aurora-particle-*` tones kept).
+- Dead files: `CloudArchitectureSVG.jsx` and `SplitText.jsx` deleted
+  (zero references; import-graph unreachable). `scripts/` (43 manual
+  audit/maintenance/verification files) kept as documented tooling.
+- Speed: Firebase Auth SDK, EmailJS, and Lenis/GSAP ticker init moved
+  out of the visitor preload path (auth routes / first submit / idle).
+  Visitor preload JS ~956 kB → ~807 kB measured locally; lint
+  0 errors / 17 warnings, build passes.
+- Dashboard/Firestore audit: public collections verified read-only
+  (hero/about 1, skills 35, journey 6, projects 10, certifications 7,
+  socials 5, contact 1, navbarItems 7, profile 1, settings 2; unique
+  order values everywhere; no hero.png/kkk.jpeg references in public
+  data). Found two save-blocking rules mismatches and fixed them in
+  the repo `firestore.rules` (442 lines): one stored skill's legacy
+  `icon` field, and stored `contact/main` fields (`title`, `subtitle`,
+  `channels`, `opportunities`, `formSubjects`) read by the public
+  Contact section. **Rules still need Firebase Console deployment**
+  with pre-publish verification (line count/start/end/public-read
+  sections) before Contact/Skills saves work again.
+- Organization: `EnterpriseEmptyState` moved out of the dead
+  `UI/Enterprise/State/` nest to `UI/EnterpriseEmptyState.jsx`;
+  production `console.log` calls removed.
+- Left for a collected decision: DeleteDialog unification across
+  managers (visual check per manager), dashboard folder casing
+  (`Layout/Modals/UI`), deleting `public/assets/hero.png`/`kkk.jpeg`
+  (needs private `media` collection check), and the 17 documented
+  lint warnings (per-manager visual testing).

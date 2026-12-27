@@ -1,5 +1,4 @@
 import { initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
@@ -19,6 +18,5 @@ if (missingVars.length > 0) {
   throw new Error(`[FIREBASE INIT ERROR] Missing required environment variables: ${missingVars.join(', ')}. Please check your .env file.`);
 }
 
-const app = initializeApp(firebaseConfig);
-export const auth = getAuth(app);
+export const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app);

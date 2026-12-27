@@ -3,14 +3,17 @@ import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { AuthProvider } from './hooks/useAuth'
 
-/* ─── GSAP Global Registration ───────────────────────────────────────────── */
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-gsap.registerPlugin(ScrollTrigger)
-
-/* ─── Lenis Smooth Scroll (independent from GSAP) ────────────────────────── */
-import { initLenis } from './utils/smoothScroll'
-initLenis()
+/* ─── Lenis Smooth Scroll ────────────────────────────────────────────────── */
+// Deferred to idle time so Lenis/GSAP stay out of the first paint path;
+// sections register ScrollTrigger themselves when they mount.
+const startSmoothScroll = () => {
+  import('./utils/smoothScroll').then(({ initLenis }) => initLenis());
+};
+if ('requestIdleCallback' in window) {
+  requestIdleCallback(startSmoothScroll, { timeout: 1500 });
+} else {
+  setTimeout(startSmoothScroll, 300);
+}
 
 /* ─── Styles ─────────────────────────────────────────────────────────────── */
 import './index.css'

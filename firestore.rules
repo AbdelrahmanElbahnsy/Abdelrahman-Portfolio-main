@@ -144,7 +144,11 @@ service cloud.firestore {
       allow create, update: if isEditor()
         && request.resource.data.keys().hasOnly([
           'name', 'category', 'categoryIcon', 'circularSub', 'percent',
-          'order', 'isCircular', 'createdAt', 'updatedAt'
+          'order', 'isCircular',
+          // legacy: one stored skill still carries an 'icon' field;
+          // without this that document cannot be updated at all
+          'icon',
+          'createdAt', 'updatedAt'
         ])
         && validTimestamps(request.resource.data)
         && isValidString(request.resource.data, 'name')
@@ -153,7 +157,8 @@ service cloud.firestore {
         && isValidString(request.resource.data, 'circularSub')
         && isValidNumber(request.resource.data, 'percent')
         && isValidNumber(request.resource.data, 'order')
-        && isValidBool(request.resource.data, 'isCircular');
+        && isValidBool(request.resource.data, 'isCircular')
+        && isValidString(request.resource.data, 'icon');
       allow delete: if isEditor();
     }
 
@@ -291,6 +296,10 @@ service cloud.firestore {
       allow create, update: if isEditor()
         && request.resource.data.keys().hasOnly([
           'email', 'phone', 'location', 'emails', 'phones', 'locations',
+          // stored contact/main content read by the public Contact
+          // section; ContactManager merge-writes only the fields above,
+          // so these must stay allowed or every save is rejected
+          'title', 'subtitle', 'channels', 'opportunities', 'formSubjects',
           'createdAt', 'updatedAt'
         ])
         && validTimestamps(request.resource.data)
@@ -299,7 +308,12 @@ service cloud.firestore {
         && isValidString(request.resource.data, 'location')
         && isValidList(request.resource.data, 'emails')
         && isValidList(request.resource.data, 'phones')
-        && isValidList(request.resource.data, 'locations');
+        && isValidList(request.resource.data, 'locations')
+        && isValidString(request.resource.data, 'title')
+        && isValidString(request.resource.data, 'subtitle')
+        && isValidList(request.resource.data, 'channels')
+        && isValidList(request.resource.data, 'opportunities')
+        && isValidList(request.resource.data, 'formSubjects');
       allow delete: if isEditor();
     }
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import EnterpriseEmptyState from './UI/Enterprise/State/EnterpriseEmptyState';
+import EnterpriseEmptyState from './UI/EnterpriseEmptyState';
 import { Hammer } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 

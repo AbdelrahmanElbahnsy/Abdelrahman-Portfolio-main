@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { sendPasswordResetEmail } from 'firebase/auth';
-import { auth } from '../services/firebase';
+import { auth } from '../services/firebaseAuth';
 import { Mail, ArrowLeft, Loader2 } from 'lucide-react';
 import toast, { Toaster } from 'react-hot-toast';
 

@@ -4,8 +4,6 @@
 @tailwind components;
 @tailwind utilities;
 
-html {}
-
 :root {
   /* Theme Variables - Dark Mode (Default) */
   --clr-bg: #0a1428;
@@ -101,16 +99,6 @@ html {}
   --theme-nav-contact-active-ring: #ffffff;
 }
 
-/* Portfolio Appearance Configuration Mapping */
-.portfolio-theme-root {
-  /* Override standard theme variables with Firestore values (falling back to standard theme) */
-  --theme-bg: #0a1428;
-  --theme-surface: rgba(10, 20, 40, 0.82);
-  --theme-text: #f6f1e6;
-  --theme-accent: var(--portfolio-primary, var(--clr-accent));
-  --theme-nav-active-bg: var(--portfolio-primary, var(--clr-accent));
-}
-
 .portfolio-theme-root[data-portfolio-theme="light"] {
   /* Morning mode: calm sky-blue daylight, dark ink text, deeper gold.
      Elegant and easy on the eyes — never neon, teal, or glaring. */
@@ -199,48 +187,6 @@ html {}
 }
 
 @layer components {
-  .container-custom {
-    @apply max-w-[var(--container-width)] mx-auto px-8;
-  }
-
-  .card {
-    background-color: var(--clr-card-bg);
-    border: 1px solid var(--clr-card-border);
-    border-radius: var(--radius-md);
-    padding: 2rem;
-    transition: var(--transition-smooth);
-    transform: translateZ(0);
-    /* GPU acceleration */
-  }
-
-  .card:hover {
-    border-color: var(--clr-accent);
-    transform: translateY(-5px) translateZ(0);
-    opacity: 0.95;
-  }
-
-  .btn-premium {
-    padding: 0.9rem 1.8rem;
-    background: var(--clr-accent);
-    color: #fff;
-    font-weight: 700;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.8rem;
-    transition: all 0.3s ease;
-    box-shadow: 0 10px 20px rgba(200, 162, 110, 0.2);
-    border: 1px solid var(--clr-accent);
-    cursor: pointer;
-    text-decoration: none;
-  }
-
-  .btn-premium:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 15px 30px rgba(200, 162, 110, 0.4);
-  }
-
   .btn-cv {
     padding: 1rem 2.5rem;
     font-size: 1.1rem;
@@ -271,10 +217,6 @@ html {}
     scroll-margin-top: 100px;
   }
 
-  .section-alt {
-    @apply bg-transparent;
-  }
-
   .hide-scrollbar {
     scrollbar-width: thin;
     scrollbar-color: transparent transparent;
@@ -294,17 +236,6 @@ html {}
     border: none;
   }
 
-  .animate-up {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .animate-up.animate-in {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
   /* Mobile Adjustments */
   @media (max-width: 768px) {
     h2 {
@@ -319,32 +250,13 @@ html {}
       margin-bottom: 2.5rem !important;
     }
 
-    .floating-social-container,
     .scroll-top-btn {
       bottom: 12px !important;
-    }
-
-    .floating-social-container {
-      left: 12px !important;
-    }
-
-    .scroll-top-btn {
       right: 12px !important;
     }
 
-    body.menu-open .floating-social-container,
     body.menu-open .scroll-top-btn {
       display: none !important;
-    }
-  }
-
-  @keyframes rotate {
-    from {
-      transform: rotate(0deg);
-    }
-
-    to {
-      transform: rotate(360deg);
     }
   }
 
@@ -358,19 +270,6 @@ html {}
     50% {
       opacity: 0;
     }
-  }
-
-  @keyframes line-fade-in {
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .terminal-line {
-    opacity: 0;
-    transform: translateY(10px);
-    animation: line-fade-in 0.4s forwards;
   }
 
   /* WebKit autofill styling fix */
@@ -567,15 +466,6 @@ header nav > div:last-child {
   min-width: 0;
   max-width: 100%;
   box-sizing: border-box;
-}
-
-/* ============================================================
-   PROJECTS — images must not overflow card bounds
-   ============================================================ */
-.project-card img {
-  max-width: 100%;
-  height: auto;
-  object-fit: cover;
 }
 
 /* ============================================================
@@ -854,10 +744,6 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
     radial-gradient(760px 560px at 72% 42%, rgba(42, 93, 143, 0.16), transparent 64%),
     linear-gradient(160deg, #0b1e3a 0%, #10294d 52%, #17365e 100%);
 }
-.portfolio-theme-root[data-portfolio-theme="light"] .aurora-blob { opacity: 1; }
-.portfolio-theme-root[data-portfolio-theme="light"] .aurora-vignette {
-  background: radial-gradient(ellipse at center, transparent 62%, rgba(11, 30, 58, 0.34) 100%);
-}
 
 /* Mobile: fewer particles, smaller rings, gentler glows */
 @media (max-width: 768px) {
@@ -885,16 +771,7 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
   -webkit-text-fill-color: transparent;
   color: transparent;
 }
-.portfolio-theme-root[data-portfolio-theme="light"] .section-title {
-  background: linear-gradient(92deg, #f6f1e6 20%, #eacda3 55%, #9ec9e8 105%);
-  -webkit-background-clip: text;
-  background-clip: text;
-}
 .portfolio-theme-root ::selection {
-  background: rgba(200, 162, 110, 0.45);
-  color: #fff8ea;
-}
-.portfolio-theme-root[data-portfolio-theme="light"] ::selection {
   background: rgba(200, 162, 110, 0.45);
   color: #fff8ea;
 }
@@ -903,8 +780,6 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
 
 /* Solar-system scene (inline SVG, transform/opacity only) */
 .space-scene{position:absolute;inset:0;width:100%;height:100%;opacity:.92}
-.moon-glow{fill:rgba(236,217,168,.13);animation:moon-pulse 13s ease-in-out infinite alternate;transform-origin:1246px 138px}
-.moon-wrap{animation:scene-float 24s ease-in-out infinite alternate}
 .saturn-wrap{opacity:.48;animation:scene-float 28s ease-in-out infinite alternate-reverse;transform-origin:118px 688px}
 .saturn-ring-back{fill:none;stroke:rgba(232,207,159,.38);stroke-width:7;transform:rotate(-14deg);transform-origin:118px 688px}
 .saturn-ring-front{stroke:rgba(243,223,186,.72);stroke-width:7;stroke-linecap:round;transform:rotate(-14deg);transform-origin:118px 688px}
@@ -919,21 +794,15 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
 @keyframes moon-pulse{from{transform:scale(.97);opacity:.8}to{transform:scale(1.04);opacity:1}}
 @keyframes constellation-flow{to{stroke-dashoffset:-64}}
 @keyframes sparkle{0%,100%{opacity:.4;scale:.82}50%{opacity:.95;scale:1.05}}
-.portfolio-theme-root[data-portfolio-theme="light"] .space-scene{opacity:.92}
 @media(max-width:768px){.space-scene{opacity:.9}}
 @media(prefers-reduced-motion:reduce){.space-scene *{animation:none!important}}
 
 /* Real-sky polish: milky way, moon halos, star tones, distant layer */
 .milky-way{position:absolute;inset:-22% -30%;background:radial-gradient(ellipse 62% 15% at 50% 46%,rgba(214,228,248,.10),rgba(190,210,240,.045) 46%,transparent 72%);transform:rotate(-24deg);animation:milky-drift 110s ease-in-out infinite alternate;pointer-events:none}
 @keyframes milky-drift{from{transform:rotate(-24deg) translate3d(-1.5%,0,0);opacity:.8}to{transform:rotate(-22.5deg) translate3d(1.5%,1%,0);opacity:1}}
-.moon-halo-outer{fill:rgba(236,217,168,.05);animation:moon-pulse 17s ease-in-out infinite alternate;transform-origin:1246px 138px}
-.full-moon-wrap{animation:scene-float 30s ease-in-out infinite alternate-reverse}
-.full-moon-glow{fill:rgba(236,224,190,.10);animation:moon-pulse 15s ease-in-out infinite alternate;transform-origin:648px 168px}
 .aurora-star-warm{background:#fff1d6;box-shadow:0 0 4px 1px rgba(236,217,168,.35)}
 .aurora-star-cool{background:#dceeff;box-shadow:0 0 4px 1px rgba(168,205,234,.4)}
 .aurora-star-distant{box-shadow:none}
-.portfolio-theme-root[data-portfolio-theme="light"] .space-scene{opacity:.84}
-.portfolio-theme-root[data-portfolio-theme="light"] .milky-way{opacity:.7}
 @media(prefers-reduced-motion:reduce){.milky-way{animation:none!important}}
 
 /* Realistic moon pinned to the top side corner, clear of the hero photo */
@@ -947,7 +816,6 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
    whole moon/sun body never slides behind the hero photo circle.
    Mostly vertical travel (30px) keeps it clearly noticeable. */
 @keyframes celestial-safe-float{0%{transform:translate3d(4px,6px,0)}50%{transform:translate3d(10px,-10px,0)}100%{transform:translate3d(-8px,-24px,0)}}
-.portfolio-theme-root[data-portfolio-theme="light"] .real-moon{opacity:.88}
 @media(max-width:768px){.real-moon{top:108px;right:14px;width:72px;height:72px;animation:celestial-safe-float 10s ease-in-out infinite alternate}}
 @media(prefers-reduced-motion:reduce){.real-moon{animation:none!important}}
 
@@ -960,7 +828,6 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
 @keyframes real-crescent-float{0%{transform:translate3d(-12px,10px,0)}50%{transform:translate3d(4px,-2px,0)}100%{transform:translate3d(18px,-12px,0)}}
 /* Mobile-safe counter-arc: up/left in its corner, clear of the photo */
 @keyframes crescent-safe-float{0%{transform:translate3d(0,12px,0)}50%{transform:translate3d(-6px,-4px,0)}100%{transform:translate3d(8px,-18px,0)}}
-.portfolio-theme-root[data-portfolio-theme="light"] .real-crescent{opacity:.85}
 @media(max-width:768px){.real-crescent{top:116px;left:12px;width:50px;height:50px;animation:crescent-safe-float 12s ease-in-out -6s infinite alternate}}
 @media(prefers-reduced-motion:reduce){.real-crescent{animation:none!important}}
 
@@ -969,7 +836,6 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
 .moonlight{position:absolute;inset:0;background:radial-gradient(620px 480px at calc(100% - 100px) 192px,rgba(246,238,214,.20),rgba(214,228,248,.10) 42%,transparent 72%),radial-gradient(1100px 800px at 92% 4%,rgba(168,205,234,.10),transparent 64%);animation:moonlight-pulse 10s ease-in-out infinite alternate;pointer-events:none;will-change:transform,opacity}
 /* Light wash drifts and breathes in the same rhythm as the moon/sun */
 @keyframes moonlight-pulse{from{opacity:.82;transform:translate3d(10px,-9px,0)}to{opacity:1;transform:translate3d(-18px,12px,0)}}
-.portfolio-theme-root[data-portfolio-theme="light"] .moonlight{opacity:.75}
 @media(max-width:768px){.moonlight{background:radial-gradient(380px 320px at calc(100% - 52px) 160px,rgba(246,238,214,.22),rgba(214,228,248,.10) 46%,transparent 74%)}}
 @media(prefers-reduced-motion:reduce){.moonlight{animation:none!important}}
 
@@ -1038,7 +904,6 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
 .portfolio-theme-root[data-portfolio-theme="light"] .aurora-gold{background:radial-gradient(circle, rgba(190,226,248,.30) 0%, rgba(190,226,248,.10) 45%, transparent 68%)}
 .portfolio-theme-root[data-portfolio-theme="light"] .aurora-indigo{background:radial-gradient(circle, rgba(255,255,255,.3) 0%, rgba(255,255,255,.1) 45%, transparent 68%)}
 .portfolio-theme-root[data-portfolio-theme="light"] .aurora-grid{background-image:linear-gradient(rgba(31,90,140,.05) 1px, transparent 1px),linear-gradient(90deg, rgba(31,90,140,.05) 1px, transparent 1px)}
-.portfolio-theme-root[data-portfolio-theme="light"] .aurora-vignette{background:radial-gradient(ellipse at center, transparent 64%, rgba(70,130,180,.2) 100%)}
 .portfolio-theme-root[data-portfolio-theme="light"] .moonlight{background:radial-gradient(520px 420px at calc(100% - 100px) 192px,rgba(255,228,170,.24),rgba(255,242,214,.08) 46%,transparent 74%),radial-gradient(1100px 800px at 92% 4%,rgba(255,255,255,.14),transparent 64%);opacity:1}
 .portfolio-theme-root[data-portfolio-theme="light"] .light-ray{background:linear-gradient(180deg, rgba(255,240,205,.20), rgba(255,240,205,.07) 45%, transparent 75%);animation:ray-sway-morning 30s ease-in-out infinite alternate}
 @keyframes ray-sway-morning{from{transform:rotate(21deg);opacity:.45}to{transform:rotate(27deg);opacity:.65}}

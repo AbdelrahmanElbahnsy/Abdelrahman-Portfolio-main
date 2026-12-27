@@ -937,30 +937,32 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
 @media(prefers-reduced-motion:reduce){.milky-way{animation:none!important}}
 
 /* Realistic moon pinned to the top side corner, clear of the hero photo */
-.real-moon{position:absolute;top:122px;right:30px;width:140px;height:140px;opacity:1;filter:drop-shadow(0 0 26px rgba(240,232,205,.45)) drop-shadow(0 0 64px rgba(168,205,234,.28));animation:real-moon-float 22s ease-in-out infinite alternate;pointer-events:none}
-/* Slow celestial drift: a small arc in the top corner, 44s full cycle,
-   shared by moon and sun so the theme crossfade never jumps position */
-@keyframes real-moon-float{0%{transform:translate3d(6px,-7px,0)}50%{transform:translate3d(-4px,3px,0)}100%{transform:translate3d(-12px,11px,0)}}
+.real-moon{position:absolute;top:122px;right:30px;width:140px;height:140px;opacity:1;filter:drop-shadow(0 0 26px rgba(240,232,205,.45)) drop-shadow(0 0 64px rgba(168,205,234,.28));animation:real-moon-float 10s ease-in-out infinite alternate;pointer-events:none;will-change:transform}
+/* Visible celestial drift: a gentle arc in the top corner, 40x28px
+   over a 20s full cycle, shared by moon and sun so the theme
+   crossfade never jumps position. Noticeable within seconds,
+   still calm and never dazzling. */
+@keyframes real-moon-float{0%{transform:translate3d(14px,-12px,0)}50%{transform:translate3d(-8px,4px,0)}100%{transform:translate3d(-26px,16px,0)}}
 .portfolio-theme-root[data-portfolio-theme="light"] .real-moon{opacity:.88}
-@media(max-width:768px){.real-moon{top:118px;right:10px;width:84px;height:84px}}
+@media(max-width:768px){.real-moon{top:118px;right:20px;width:84px;height:84px}}
 @media(prefers-reduced-motion:reduce){.real-moon{animation:none!important}}
 
 /* Crescent companion opposite the moon: same crescent as the photo
    lightbox, top-left below the navbar, a little smaller than the moon,
    calm glow and slow float, fixed with the background while scrolling */
-.real-crescent{position:absolute;top:150px;left:36px;width:84px;height:84px;opacity:.95;filter:drop-shadow(0 0 16px rgba(246,241,230,.5)) drop-shadow(0 0 42px rgba(168,205,234,.25));animation:real-crescent-float 26s ease-in-out -13s infinite alternate;pointer-events:none}
+.real-crescent{position:absolute;top:150px;left:36px;width:84px;height:84px;opacity:.95;filter:drop-shadow(0 0 16px rgba(246,241,230,.5)) drop-shadow(0 0 42px rgba(168,205,234,.25));animation:real-crescent-float 12s ease-in-out -6s infinite alternate;pointer-events:none;will-change:transform}
 /* Counter-drift, slower and smaller than the moon, phase-shifted so the
-   scene feels alive rather than mechanical (52s full cycle) */
-@keyframes real-crescent-float{0%{transform:translate3d(-6px,8px,0)}50%{transform:translate3d(3px,1px,0)}100%{transform:translate3d(10px,-6px,0)}}
+   scene feels alive rather than mechanical (24s full cycle) */
+@keyframes real-crescent-float{0%{transform:translate3d(-12px,10px,0)}50%{transform:translate3d(4px,-2px,0)}100%{transform:translate3d(18px,-12px,0)}}
 .portfolio-theme-root[data-portfolio-theme="light"] .real-crescent{opacity:.85}
 @media(max-width:768px){.real-crescent{top:132px;left:16px;width:54px;height:54px}}
 @media(prefers-reduced-motion:reduce){.real-crescent{animation:none!important}}
 
 /* Moonlight: the fixed moon is the scene's light source — a calm wash
    of light spilling from its corner across the whole page while scrolling */
-.moonlight{position:absolute;inset:0;background:radial-gradient(620px 480px at calc(100% - 100px) 192px,rgba(246,238,214,.20),rgba(214,228,248,.10) 42%,transparent 72%),radial-gradient(1100px 800px at 92% 4%,rgba(168,205,234,.10),transparent 64%);animation:moonlight-pulse 22s ease-in-out infinite alternate;pointer-events:none}
+.moonlight{position:absolute;inset:0;background:radial-gradient(620px 480px at calc(100% - 100px) 192px,rgba(246,238,214,.20),rgba(214,228,248,.10) 42%,transparent 72%),radial-gradient(1100px 800px at 92% 4%,rgba(168,205,234,.10),transparent 64%);animation:moonlight-pulse 10s ease-in-out infinite alternate;pointer-events:none;will-change:transform,opacity}
 /* Light wash drifts and breathes in the same rhythm as the moon/sun */
-@keyframes moonlight-pulse{from{opacity:.82;transform:translate3d(5px,-5px,0)}to{opacity:1;transform:translate3d(-9px,8px,0)}}
+@keyframes moonlight-pulse{from{opacity:.82;transform:translate3d(10px,-9px,0)}to{opacity:1;transform:translate3d(-18px,12px,0)}}
 .portfolio-theme-root[data-portfolio-theme="light"] .moonlight{opacity:.75}
 @media(max-width:768px){.moonlight{background:radial-gradient(380px 320px at calc(100% - 52px) 160px,rgba(246,238,214,.22),rgba(214,228,248,.10) 46%,transparent 74%)}}
 @media(prefers-reduced-motion:reduce){.moonlight{animation:none!important}}
@@ -993,19 +995,19 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
 .portfolio-theme-root[data-portfolio-theme="light"] .day-cloud{opacity:1}
 
 /* Sun: same corner as the moon, morning's light source */
-.real-sun{position:absolute;top:122px;right:30px;width:140px;height:140px;filter:drop-shadow(0 0 26px rgba(255,205,110,.55)) drop-shadow(0 0 70px rgba(255,190,90,.35));animation:real-moon-float 22s ease-in-out infinite alternate}
+.real-sun{position:absolute;top:122px;right:30px;width:140px;height:140px;filter:drop-shadow(0 0 26px rgba(255,205,110,.55)) drop-shadow(0 0 70px rgba(255,190,90,.35));animation:real-moon-float 10s ease-in-out infinite alternate;will-change:transform}
 .sun-rays{transform-origin:110px 110px;animation:sun-rays-spin 150s linear infinite}
 @keyframes sun-rays-spin{to{transform:rotate(360deg)}}
 .sun-corona{animation:sun-pulse 9s ease-in-out infinite alternate;transform-origin:110px 110px}
 @keyframes sun-pulse{from{transform:scale(.97);opacity:.85}to{transform:scale(1.04);opacity:1}}
-@media(max-width:768px){.real-sun{top:118px;right:10px;width:84px;height:84px}}
+@media(max-width:768px){.real-sun{top:118px;right:20px;width:84px;height:84px}}
 
 /* Main cloud: same corner as the crescent, soft and realistic */
-.day-cloud-main{position:absolute;top:138px;left:20px;width:172px;height:auto;filter:drop-shadow(0 10px 22px rgba(70,120,170,.28));animation:day-cloud-main-drift 26s ease-in-out -13s infinite alternate}
+.day-cloud-main{position:absolute;top:138px;left:20px;width:172px;height:auto;filter:drop-shadow(0 10px 22px rgba(70,120,170,.28));animation:day-cloud-main-drift 12s ease-in-out -6s infinite alternate;will-change:transform}
 /* Same counter-drift rhythm as the crescent it replaces by day */
-@keyframes day-cloud-main-drift{0%{transform:translate3d(-8px,7px,0)}50%{transform:translate3d(4px,0,0)}100%{transform:translate3d(14px,-6px,0)}}
-@keyframes day-cloud-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(14px,5px,0)}}
-.day-cloud-far{position:absolute;width:190px;height:auto;filter:drop-shadow(0 8px 18px rgba(70,120,170,.2));animation:day-cloud-drift 90s ease-in-out infinite alternate-reverse}
+@keyframes day-cloud-main-drift{0%{transform:translate3d(-12px,9px,0)}50%{transform:translate3d(5px,-2px,0)}100%{transform:translate3d(20px,-11px,0)}}
+@keyframes day-cloud-drift{from{transform:translate3d(-10px,0,0)}to{transform:translate3d(22px,8px,0)}}
+.day-cloud-far{position:absolute;width:190px;height:auto;filter:drop-shadow(0 8px 18px rgba(70,120,170,.2));animation:day-cloud-drift 36s ease-in-out infinite alternate-reverse}
 .day-cloud-far-b{top:36%;right:-46px}
 .day-cloud-far-c{bottom:10%;left:-52px;width:210px}
 .portfolio-theme-root[data-portfolio-theme="light"] .day-cloud-far{opacity:.5}

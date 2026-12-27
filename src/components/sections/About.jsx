@@ -106,14 +106,14 @@ const About = () => {
     );
 
     return (
-        <section id="about" className="section pb-28 md:pb-16" ref={sectionRef}>
+        <section id="about" className="section pb-16" ref={sectionRef}>
             <div className="container mx-auto px-2 sm:px-8">
-                <div ref={headerRef} className="section-header mb-16 text-left rtl:text-right">
+                <div ref={headerRef} className="section-header mb-8 md:mb-16 text-left rtl:text-right">
                     <span className="section-subtitle text-[var(--theme-accent)] font-mono tracking-widest text-sm mb-2 block">{subtitle}</span>
                     <h2 className="section-title text-4xl md:text-5xl font-black">{title}</h2>
                 </div>
 
-                <div className="about-grid grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-stretch">
+                <div className="about-grid grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-16 items-stretch">
                     {loading ? (
                         <div className="col-span-1 md:col-span-2 flex flex-col items-center justify-center text-[var(--theme-accent)] min-h-[400px]">
                             <i className="fas fa-spinner fa-spin text-4xl mb-4"></i>
@@ -154,7 +154,7 @@ const About = () => {
                                 </div>
                             </div>
 
-                            <div ref={textRef} className="about-text order-1 md:order-2 flex flex-col justify-center gap-6 min-w-0" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+                            <div ref={textRef} className="about-text order-1 md:order-2 flex flex-col justify-center gap-4 md:gap-6 min-w-0" dir={language === 'ar' ? 'rtl' : 'ltr'}>
                                 <div className="about-bio-box w-full min-w-0 rounded-2xl border border-[var(--theme-border-gold)] bg-[var(--theme-surface)] shadow-[var(--theme-shadow-strong)] px-3 py-4 sm:p-7 md:p-8 flex flex-col gap-3.5 sm:gap-5">
                                 <p ref={leadRef} className="lead text-lg sm:text-2xl font-bold leading-snug text-[var(--theme-text)] border-l-4 rtl:border-l-0 rtl:border-r-4 border-[var(--theme-accent)] pl-3 sm:pl-6 rtl:pl-0 rtl:pr-3 sm:rtl:pr-6 py-2 bg-[var(--theme-accent-soft)] rounded-r-xl rtl:rounded-r-none rtl:rounded-l-xl break-words">{lead}</p>
                                 {paragraphs.map((paragraph, idx) => (
@@ -171,10 +171,11 @@ const About = () => {
                                 ))}
                                 </div>
 
-                                <div ref={badgesRef} className="about-badges flex flex-wrap gap-4 mt-6">
+                                <div ref={badgesRef} className="about-badges grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-4">
                                     {badges.map((badge, idx) => (
-                                        <div key={idx} className="badge flex items-center gap-3 px-5 py-3 rounded-xl bg-[var(--theme-surface-elevated)] border border-[var(--theme-border-gold)] text-sm font-bold hover:border-[var(--theme-accent)] hover:bg-[var(--theme-accent-soft)] transition-all duration-300">
-                                            <IconRenderer icon={badge.icon} className="text-[var(--theme-accent)] text-lg" fallbackIcon="fas fa-certificate" /> {language === 'ar' ? (badge.labelAr || t(badge.label)) : badge.label}
+                                        <div key={idx} className={`badge flex items-center justify-center sm:justify-start gap-2 sm:gap-3 px-2.5 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-[var(--theme-surface-elevated)] border border-[var(--theme-border-gold)] text-[13px] sm:text-sm font-bold leading-tight text-center sm:text-left hover:border-[var(--theme-accent)] hover:bg-[var(--theme-accent-soft)] transition-all duration-300 ${idx === badges.length - 1 && badges.length % 2 === 1 ? 'col-span-2 sm:col-span-auto' : ''}`}>
+                                            <IconRenderer icon={badge.icon} className="text-[var(--theme-accent)] text-base sm:text-lg shrink-0" fallbackIcon="fas fa-certificate" />
+                                            <span className="leading-snug break-words">{language === 'ar' ? (badge.labelAr || t(badge.label)) : badge.label}</span>
                                         </div>
                                     ))}
                                 </div>

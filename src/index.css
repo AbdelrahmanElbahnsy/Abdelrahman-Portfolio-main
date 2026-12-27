@@ -70,6 +70,9 @@ html {}
   --theme-text-secondary: rgba(230, 240, 250, 0.78);
   --theme-text-muted: rgba(199, 217, 234, 0.62);
   --theme-btn-text: #fffefe;
+  --theme-on-accent: #10294d;
+  --theme-modal-bg: rgba(10, 14, 23, 0.95);
+  --theme-overlay: rgba(0, 0, 0, 0.8);
   
   --theme-border: rgba(125, 211, 252, 0.16);
   --theme-border-strong: rgba(125, 211, 252, 0.28);
@@ -109,38 +112,42 @@ html {}
 }
 
 .portfolio-theme-root[data-portfolio-theme="light"] {
-  /* Light = former calm night-blue palette (user choice) */
-  --theme-bg: #10294d;
-  --theme-bg-secondary: rgba(16, 41, 77, 0.78);
-  --theme-surface: rgba(16, 41, 77, 0.82);
-  --theme-surface-elevated: rgba(255, 255, 255, 0.03);
-  --theme-surface-soft: rgba(23, 54, 94, 0.72);
-  --theme-text: #f6f1e6;
-  --theme-text-secondary: rgba(230, 240, 250, 0.78);
-  --theme-text-muted: rgba(199, 217, 234, 0.62);
-  --theme-btn-text: #fffefe;
-  --theme-border: rgba(125, 211, 252, 0.16);
-  --theme-border-strong: rgba(125, 211, 252, 0.28);
-  --theme-border-gold: rgba(200, 162, 110, 0.35);
-  --theme-accent: var(--portfolio-primary, #c8a26e);
-  --theme-accent-hover: var(--portfolio-secondary, #eacda3);
-  --theme-accent-soft: rgba(200, 162, 110, 0.05);
-  --theme-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
-  --theme-shadow-strong: 0 20px 50px rgba(0, 0, 0, 0.6);
-  --theme-nav-bg: rgba(16, 41, 77, 0.52);
-  --theme-nav-border: rgba(200, 162, 110, 0.35);
-  --theme-nav-shadow: 0 12px 40px rgba(3, 10, 25, 0.45), inset 0 1px 0 rgba(125, 211, 252, 0.18);
-  --theme-nav-text: #f6f1e6;
-  --theme-nav-text-dim: #c7d9ea;
-  --theme-nav-hover-bg: rgba(255, 255, 255, 0.08);
-  --theme-nav-active-bg: var(--portfolio-primary, #c8a26e);
-  --theme-nav-active-text: #10294d;
-  --theme-nav-active-shadow: 0 0 20px rgba(200, 162, 110, 0.5);
-  --theme-nav-btn-bg: rgba(255, 255, 255, 0.05);
-  --theme-nav-btn-hover: rgba(255, 255, 255, 0.12);
-  --theme-nav-contact-active-bg: #ffffff;
-  --theme-nav-contact-active-text: #10294d;
-  --theme-nav-contact-active-ring: #ffffff;
+  /* Morning mode: calm sky-blue daylight, dark ink text, deeper gold.
+     Elegant and easy on the eyes — never neon, teal, or glaring. */
+  --theme-bg: #cfe6f4;
+  --theme-bg-secondary: rgba(255, 255, 255, 0.55);
+  --theme-surface: rgba(255, 255, 255, 0.68);
+  --theme-surface-elevated: rgba(255, 255, 255, 0.58);
+  --theme-surface-soft: rgba(255, 255, 255, 0.62);
+  --theme-text: #102a43;
+  --theme-text-secondary: rgba(23, 50, 77, 0.84);
+  --theme-text-muted: rgba(38, 68, 98, 0.7);
+  --theme-btn-text: #fff8ea;
+  --theme-on-accent: #fff8ea;
+  --theme-modal-bg: rgba(248, 252, 255, 0.97);
+  --theme-overlay: rgba(31, 78, 120, 0.45);
+  --theme-border: rgba(31, 90, 140, 0.18);
+  --theme-border-strong: rgba(31, 90, 140, 0.34);
+  --theme-border-gold: rgba(150, 106, 42, 0.48);
+  --theme-accent: #85601f;
+  --theme-accent-hover: #6b4a15;
+  --theme-accent-soft: rgba(200, 162, 110, 0.18);
+  --theme-shadow: 0 10px 40px rgba(31, 78, 120, 0.16);
+  --theme-shadow-strong: 0 20px 50px rgba(31, 78, 120, 0.22);
+  --theme-nav-bg: rgba(240, 248, 253, 0.58);
+  --theme-nav-border: rgba(150, 106, 42, 0.42);
+  --theme-nav-shadow: 0 12px 40px rgba(31, 78, 120, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  --theme-nav-text: #102a43;
+  --theme-nav-text-dim: #33566f;
+  --theme-nav-hover-bg: rgba(255, 255, 255, 0.65);
+  --theme-nav-active-bg: #85601f;
+  --theme-nav-active-text: #fff8ea;
+  --theme-nav-active-shadow: 0 0 20px rgba(200, 162, 110, 0.45);
+  --theme-nav-btn-bg: rgba(255, 255, 255, 0.55);
+  --theme-nav-btn-hover: rgba(255, 255, 255, 0.88);
+  --theme-nav-contact-active-bg: #102a43;
+  --theme-nav-contact-active-text: #ffffff;
+  --theme-nav-contact-active-ring: #102a43;
 }
 
 /* Exceptions - things that should remain white even in light mode */
@@ -952,3 +959,85 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
 .portfolio-theme-root[data-portfolio-theme="light"] .moonlight{opacity:.75}
 @media(max-width:768px){.moonlight{background:radial-gradient(380px 320px at calc(100% - 52px) 160px,rgba(246,238,214,.22),rgba(214,228,248,.10) 46%,transparent 74%)}}
 @media(prefers-reduced-motion:reduce){.moonlight{animation:none!important}}
+
+
+/* ============================================================
+   MORNING MODE — true daylight counterpart to the night sky.
+   The night scene stays untouched; in light mode a morning-sky
+   layer crossfades in over it, the moon/crescent fade out, and
+   a realistic sun + soft clouds fade in at the same spots.
+   Stars, planets, orbits and the milky way disappear.
+   ============================================================ */
+.animated-bg::before{
+  content:"";position:absolute;inset:0;opacity:0;pointer-events:none;
+  transition:opacity .9s ease;
+  background:
+    radial-gradient(680px 520px at calc(100% - 100px) 170px, rgba(255,214,140,.5), rgba(255,226,170,.18) 46%, transparent 72%),
+    radial-gradient(980px 760px at -12% 20%, rgba(255,255,255,.34), transparent 62%),
+    radial-gradient(860px 680px at 58% 112%, rgba(255,236,200,.3), transparent 62%),
+    linear-gradient(165deg, #93c2e4 0%, #bcdcf0 46%, #e4f1f8 100%);
+}
+.portfolio-theme-root[data-portfolio-theme="light"] .animated-bg::before{opacity:1}
+
+/* Crossfade the celestial bodies between night and morning */
+.real-moon,.real-crescent{transition:opacity .9s ease}
+.portfolio-theme-root[data-portfolio-theme="light"] .real-moon,
+.portfolio-theme-root[data-portfolio-theme="light"] .real-crescent{opacity:0}
+.real-sun,.day-cloud{opacity:0;transition:opacity .9s ease;pointer-events:none}
+.portfolio-theme-root[data-portfolio-theme="light"] .real-sun,
+.portfolio-theme-root[data-portfolio-theme="light"] .day-cloud{opacity:1}
+
+/* Sun: same corner as the moon, morning's light source */
+.real-sun{position:absolute;top:122px;right:30px;width:140px;height:140px;filter:drop-shadow(0 0 26px rgba(255,205,110,.55)) drop-shadow(0 0 70px rgba(255,190,90,.35));animation:real-moon-float 26s ease-in-out infinite alternate}
+.sun-rays{transform-origin:110px 110px;animation:sun-rays-spin 150s linear infinite}
+@keyframes sun-rays-spin{to{transform:rotate(360deg)}}
+.sun-corona{animation:sun-pulse 9s ease-in-out infinite alternate;transform-origin:110px 110px}
+@keyframes sun-pulse{from{transform:scale(.97);opacity:.85}to{transform:scale(1.04);opacity:1}}
+@media(max-width:768px){.real-sun{top:118px;right:10px;width:84px;height:84px}}
+
+/* Main cloud: same corner as the crescent, soft and realistic */
+.day-cloud-main{position:absolute;top:138px;left:20px;width:172px;height:auto;filter:drop-shadow(0 10px 22px rgba(70,120,170,.28));animation:day-cloud-drift 46s ease-in-out infinite alternate}
+@keyframes day-cloud-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(14px,5px,0)}}
+.day-cloud-far{position:absolute;width:190px;height:auto;filter:drop-shadow(0 8px 18px rgba(70,120,170,.2));animation:day-cloud-drift 90s ease-in-out infinite alternate-reverse}
+.day-cloud-far-b{top:36%;right:-46px}
+.day-cloud-far-c{bottom:10%;left:-52px;width:210px}
+.portfolio-theme-root[data-portfolio-theme="light"] .day-cloud-far{opacity:.5}
+@media(max-width:768px){
+  .day-cloud-main{top:128px;left:6px;width:106px}
+  .day-cloud-far{width:128px}
+  .day-cloud-far-c{width:140px}
+}
+
+/* Night-only elements disappear in the morning */
+.portfolio-theme-root[data-portfolio-theme="light"] .space-scene,
+.portfolio-theme-root[data-portfolio-theme="light"] .milky-way,
+.portfolio-theme-root[data-portfolio-theme="light"] .orbit-ring{opacity:0;transition:opacity .8s ease}
+.portfolio-theme-root[data-portfolio-theme="light"] .aurora-star,
+.portfolio-theme-root[data-portfolio-theme="light"] .shooting-star{animation:none;opacity:0;transition:opacity .8s ease}
+
+/* Morning atmosphere: white-blue glows, warm sunlight wash and ray */
+.portfolio-theme-root[data-portfolio-theme="light"] .aurora-azure{background:radial-gradient(circle, rgba(255,255,255,.4) 0%, rgba(255,255,255,.14) 45%, transparent 68%)}
+.portfolio-theme-root[data-portfolio-theme="light"] .aurora-sky{background:radial-gradient(circle, rgba(140,190,230,.34) 0%, rgba(140,190,230,.12) 45%, transparent 68%)}
+.portfolio-theme-root[data-portfolio-theme="light"] .aurora-gold{background:radial-gradient(circle, rgba(255,220,160,.34) 0%, rgba(255,220,160,.12) 45%, transparent 68%)}
+.portfolio-theme-root[data-portfolio-theme="light"] .aurora-indigo{background:radial-gradient(circle, rgba(255,255,255,.3) 0%, rgba(255,255,255,.1) 45%, transparent 68%)}
+.portfolio-theme-root[data-portfolio-theme="light"] .aurora-grid{background-image:linear-gradient(rgba(31,90,140,.05) 1px, transparent 1px),linear-gradient(90deg, rgba(31,90,140,.05) 1px, transparent 1px)}
+.portfolio-theme-root[data-portfolio-theme="light"] .aurora-vignette{background:radial-gradient(ellipse at center, transparent 64%, rgba(70,130,180,.2) 100%)}
+.portfolio-theme-root[data-portfolio-theme="light"] .moonlight{background:radial-gradient(640px 500px at calc(100% - 100px) 192px,rgba(255,226,170,.42),rgba(255,240,210,.18) 46%,transparent 74%),radial-gradient(1100px 800px at 92% 4%,rgba(255,214,140,.2),transparent 64%);opacity:1}
+.portfolio-theme-root[data-portfolio-theme="light"] .light-ray{background:linear-gradient(180deg, rgba(255,232,190,.4), rgba(255,232,190,.14) 45%, transparent 75%);animation:ray-sway-morning 30s ease-in-out infinite alternate}
+@keyframes ray-sway-morning{from{transform:rotate(21deg);opacity:.45}to{transform:rotate(27deg);opacity:.65}}
+.portfolio-theme-root[data-portfolio-theme="light"] .aurora-particle-sky{background:#ffffff;box-shadow:0 0 5px 1px rgba(255,255,255,.55)}
+.portfolio-theme-root[data-portfolio-theme="light"] .aurora-particle-gold{background:#f2cd8a;box-shadow:0 0 5px 1px rgba(242,205,138,.5)}
+
+/* Morning typography and details */
+.portfolio-theme-root[data-portfolio-theme="light"] .section-title{background:linear-gradient(92deg, #102a43 18%, #85601f 58%, #1f5a8c 105%);-webkit-background-clip:text;background-clip:text}
+.portfolio-theme-root[data-portfolio-theme="light"] ::selection{background:rgba(133,96,31,.32);color:#102a43}
+.portfolio-theme-root[data-portfolio-theme="light"] input:-webkit-autofill,
+.portfolio-theme-root[data-portfolio-theme="light"] input:-webkit-autofill:hover,
+.portfolio-theme-root[data-portfolio-theme="light"] input:-webkit-autofill:focus,
+.portfolio-theme-root[data-portfolio-theme="light"] textarea:-webkit-autofill,
+.portfolio-theme-root[data-portfolio-theme="light"] textarea:-webkit-autofill:hover,
+.portfolio-theme-root[data-portfolio-theme="light"] textarea:-webkit-autofill:focus{
+  -webkit-box-shadow:0 0 0 1000px #f4fafd inset!important;
+  -webkit-text-fill-color:#102a43!important;
+}
+@media(prefers-reduced-motion:reduce){.real-sun,.day-cloud,.sun-rays,.sun-corona{animation:none!important}.animated-bg::before,.real-moon,.real-crescent,.real-sun,.day-cloud{transition:none}}

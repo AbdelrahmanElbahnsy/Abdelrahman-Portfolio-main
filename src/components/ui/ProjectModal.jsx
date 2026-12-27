@@ -76,7 +76,7 @@ const ProjectModal = ({ project, onClose }) => {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-lg sm:p-6"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--theme-overlay)] p-4 backdrop-blur-lg sm:p-6"
       onClick={handleOutsideClick}
       aria-modal="true"
       role="dialog"
@@ -84,7 +84,7 @@ const ProjectModal = ({ project, onClose }) => {
     >
       <div
         ref={modalRef}
-        className={`relative flex w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[rgba(200,162,110,0.2)] bg-[rgba(10,14,23,0.95)] shadow-[0_30px_100px_-40px_rgba(200,162,110,0.2)] transition-all duration-300 ${isVisible ? 'scale-[0.85] opacity-100' : 'scale-[0.80] opacity-0'}`}
+        className={`relative flex w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[rgba(200,162,110,0.2)] bg-[var(--theme-modal-bg)] shadow-[0_30px_100px_-40px_rgba(200,162,110,0.2)] transition-all duration-300 ${isVisible ? 'scale-[0.85] opacity-100' : 'scale-[0.80] opacity-0'}`}
         style={{ maxHeight: 'min(90dvh, 90vh)' }}
       >
         {/* Sticky header: image + close button — never scrolls away */}
@@ -144,7 +144,7 @@ const ProjectModal = ({ project, onClose }) => {
                 href={safeUrl(repoLink) || undefined}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--theme-accent)] to-[var(--theme-accent-hover)] px-5 py-3 text-sm font-semibold text-white shadow-[0_0_30px_-10px_rgba(200,162,110,0.4)] transition hover:shadow-[0_0_30px_0_rgba(200,162,110,0.6)]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[var(--theme-accent)] to-[var(--theme-accent-hover)] px-5 py-3 text-sm font-semibold text-[var(--theme-on-accent)] shadow-[0_0_30px_-10px_rgba(200,162,110,0.4)] transition hover:shadow-[0_0_30px_0_rgba(200,162,110,0.6)]"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />

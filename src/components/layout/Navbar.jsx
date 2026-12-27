@@ -429,7 +429,7 @@ const Navbar = ({ splashDone = true }) => {
                             <a
                                 href="#contact"
                                 onClick={(e) => handleNavClick(e, 'contact')}
-                                className={`hidden md:flex items-center shrink-0 gap-2 2xl:gap-2.5 px-4 2xl:px-6 py-2.5 text-[10px] 2xl:text-[11px] font-black tracking-widest rounded-full transition-all duration-500 ${activeSection === 'contact' ? 'bg-[var(--theme-nav-contact-active-bg)] text-[var(--theme-nav-contact-active-text)] ring-2 ring-[var(--theme-nav-contact-active-ring)]' : 'bg-[var(--theme-accent)] text-[#10294d]'}`}
+                                className={`hidden md:flex items-center shrink-0 gap-2 2xl:gap-2.5 px-4 2xl:px-6 py-2.5 text-[10px] 2xl:text-[11px] font-black tracking-widest rounded-full transition-all duration-500 ${activeSection === 'contact' ? 'bg-[var(--theme-nav-contact-active-bg)] text-[var(--theme-nav-contact-active-text)] ring-2 ring-[var(--theme-nav-contact-active-ring)]' : 'bg-[var(--theme-accent)] text-[var(--theme-on-accent)]'}`}
                             >
                                 <i className="fas fa-paper-plane text-xs rtl:rotate-180"></i>
                                 <span className="hidden md:inline">{t('Contact')}</span>

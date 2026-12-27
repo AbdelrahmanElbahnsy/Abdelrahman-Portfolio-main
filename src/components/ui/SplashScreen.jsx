@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 import gsap from 'gsap';
+import { useVisitorPreferences } from '../../context/VisitorPreferencesContext';
 
 /**
  * SplashScreen that stays visible until BOTH:
@@ -21,6 +22,8 @@ const SplashScreen = ({ onComplete, contentReady = false }) => {
   const charDotRef = useRef(null);
   const charGreaterRef = useRef(null);
   const [isVisible, setIsVisible] = useState(true);
+  const { effectiveTheme } = useVisitorPreferences();
+  const isMorning = effectiveTheme === 'light';
 
   // Track internal state
   const introCompleteRef = useRef(false);
@@ -193,7 +196,7 @@ const SplashScreen = ({ onComplete, contentReady = false }) => {
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'linear-gradient(160deg, #050a14, #0a1428, #101f3a)',
+        background: isMorning ? 'linear-gradient(165deg, #93c2e4, #bcdcf0 52%, #e4f1f8)' : 'linear-gradient(160deg, #050a14, #0a1428, #101f3a)',
       }}
     >
       {/* Subtle grid background */}
@@ -211,11 +214,33 @@ const SplashScreen = ({ onComplete, contentReady = false }) => {
 
 
       {/* Night-sky stars */}
-      {[[8,12,2],[18,28,1.5],[30,8,1],[42,18,2],[55,10,1.5],[66,24,1],[78,14,2],[88,30,1.5],[12,62,1.5],[24,78,1],[38,88,2],[52,74,1],[64,86,1.5],[76,68,1],[90,80,2],[94,52,1.5],[6,42,1],[48,34,1]].map(([x,y,r],i)=>(
+      {!isMorning && [[8,12,2],[18,28,1.5],[30,8,1],[42,18,2],[55,10,1.5],[66,24,1],[78,14,2],[88,30,1.5],[12,62,1.5],[24,78,1],[38,88,2],[52,74,1],[64,86,1.5],[76,68,1],[90,80,2],[94,52,1.5],[6,42,1],[48,34,1]].map(([x,y,r],i)=>(
         <span key={i} className="splash-star" style={{position:'absolute',left:x+'%',top:y+'%',width:r+'px',height:r+'px',borderRadius:'50%',background:'#eaf4ff',boxShadow:'0 0 6px rgba(186,225,255,0.9)',opacity:0.7,animation:`splash-twinkle ${2.4+(i%5)*0.7}s ease-in-out ${i*0.23}s infinite alternate`,pointerEvents:'none'}} />
       ))}
       <style>{`@keyframes splash-twinkle{from{opacity:.25;transform:scale(.8)}to{opacity:.95;transform:scale(1.25)}} @keyframes splash-moon-float{from{transform:translateY(0)}to{transform:translateY(-8px)}} @media (prefers-reduced-motion: reduce){.splash-star,.splash-moon{animation:none!important}}`}</style>
-      {/* Crescent moon */}
+      {/* Morning sun + cloud, or night crescent */}
+      {isMorning && (
+        <>
+          <svg viewBox="0 0 220 220" style={{position:'absolute',top:'7%',right:'8%',width:'clamp(72px,14vw,110px)',height:'auto',filter:'drop-shadow(0 0 22px rgba(255,205,110,0.6))',animation:'splash-moon-float 5s ease-in-out infinite alternate',pointerEvents:'none'}} aria-hidden="true">
+            <defs>
+              <radialGradient id="splashSun" cx="42%" cy="38%" r="75%">
+                <stop offset="0%" stopColor="#fffbe8"/><stop offset="45%" stopColor="#ffe9a8"/><stop offset="75%" stopColor="#ffd166"/><stop offset="100%" stopColor="#f4a940"/>
+              </radialGradient>
+              <radialGradient id="splashSunHalo" cx="50%" cy="50%" r="50%">
+                <stop offset="45%" stopColor="rgba(255,220,150,0.55)"/><stop offset="100%" stopColor="rgba(255,200,110,0)"/>
+              </radialGradient>
+            </defs>
+            <circle cx="110" cy="110" r="108" fill="url(#splashSunHalo)"/>
+            <circle cx="110" cy="110" r="56" fill="url(#splashSun)"/>
+          </svg>
+          <svg viewBox="0 0 240 140" style={{position:'absolute',top:'10%',left:'6%',width:'clamp(96px,20vw,150px)',height:'auto',filter:'drop-shadow(0 10px 22px rgba(70,120,170,0.28))',pointerEvents:'none'}} aria-hidden="true">
+            <g fill="#f7fcff">
+              <ellipse cx="68" cy="94" rx="50" ry="29"/><ellipse cx="112" cy="72" rx="57" ry="40"/><ellipse cx="160" cy="92" rx="52" ry="31"/><rect x="40" y="84" width="152" height="38" rx="19"/>
+            </g>
+          </svg>
+        </>
+      )}
+      {!isMorning && (
       <svg className="splash-moon" viewBox="0 0 100 100" style={{position:'absolute',top:'9%',right:'10%',width:'clamp(54px,12vw,84px)',height:'auto',filter:'drop-shadow(0 0 18px rgba(246,241,230,0.45))',animation:'splash-moon-float 5s ease-in-out infinite alternate',pointerEvents:'none'}} aria-hidden="true">
         <defs>
           <radialGradient id="splashMoon" cx="35%" cy="35%" r="80%">
@@ -228,6 +253,7 @@ const SplashScreen = ({ onComplete, contentReady = false }) => {
         <circle cx="26" cy="44" r="3.5" fill="rgba(150,145,130,0.3)" mask="url(#splashCrescent)"/>
         <circle cx="40" cy="78" r="2.5" fill="rgba(150,145,130,0.3)" mask="url(#splashCrescent)"/>
       </svg>
+      )}
 
       {/* Glow */}
       <div
@@ -260,7 +286,7 @@ const SplashScreen = ({ onComplete, contentReady = false }) => {
               fontSize: 'clamp(1.5rem, 6vw, 3.5rem)',
               fontWeight: 900,
               letterSpacing: '-2px',
-              color: '#fff',
+              color: isMorning ? '#102a43' : '#fff',
               margin: 0,
               lineHeight: 1,
               whiteSpace: 'nowrap',
@@ -293,7 +319,7 @@ const SplashScreen = ({ onComplete, contentReady = false }) => {
         style={{
           fontFamily: "'Fira Code', monospace",
           fontSize: '0.75rem',
-          color: '#9fc3e8',
+          color: isMorning ? '#33566f' : '#9fc3e8',
           letterSpacing: '0.2em',
           textTransform: 'uppercase',
           marginTop: '16px',
@@ -308,7 +334,7 @@ const SplashScreen = ({ onComplete, contentReady = false }) => {
           marginTop: '24px',
           width: '180px',
           height: '3px',
-          background: 'rgba(255,255,255,0.06)',
+          background: isMorning ? 'rgba(16,42,67,0.14)' : 'rgba(255,255,255,0.06)',
           borderRadius: '2px',
           overflow: 'visible',
         }}

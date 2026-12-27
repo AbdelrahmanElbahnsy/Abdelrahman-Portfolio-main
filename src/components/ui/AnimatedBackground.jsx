@@ -166,6 +166,97 @@ const AnimatedBackground = () => (
       <circle cx="50" cy="50" r="38" fill="#f2ecdc" mask="url(#bgCrescent)" />
     </svg>
 
+
+    {/* Morning sun: same corner as the moon, daylight's light source.
+        Warm disc with granulation, soft corona and slow rays; it
+        crossfades with the moon when the theme toggles. */}
+    <svg className="real-sun" viewBox="0 0 220 220" aria-hidden="true">
+      <defs>
+        <radialGradient id="sunBody" cx="42%" cy="38%" r="75%">
+          <stop offset="0%" stopColor="#fffbe8" />
+          <stop offset="38%" stopColor="#ffe9a8" />
+          <stop offset="68%" stopColor="#ffd166" />
+          <stop offset="100%" stopColor="#f4a940" />
+        </radialGradient>
+        <radialGradient id="sunHalo" cx="50%" cy="50%" r="50%">
+          <stop offset="42%" stopColor="rgba(255,220,150,.55)" />
+          <stop offset="68%" stopColor="rgba(255,200,110,.24)" />
+          <stop offset="100%" stopColor="rgba(255,200,110,0)" />
+        </radialGradient>
+        <clipPath id="sunClip"><circle cx="110" cy="110" r="56" /></clipPath>
+        <filter id="sunSoft" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="5" />
+        </filter>
+      </defs>
+      <circle cx="110" cy="110" r="108" fill="url(#sunHalo)" />
+      <g className="sun-rays" filter="url(#sunSoft)" fill="rgba(255,205,110,.4)">
+        {[0,30,60,90,120,150,180,210,240,270,300,330].map((a) => (
+          <path key={a} transform={`rotate(${a} 110 110)`} d="M110 2 L117 44 L103 44 Z" />
+        ))}
+      </g>
+      <circle className="sun-corona" cx="110" cy="110" r="72" fill="rgba(255,224,160,.35)" filter="url(#sunSoft)" />
+      <g clipPath="url(#sunClip)">
+        <circle cx="110" cy="110" r="56" fill="url(#sunBody)" />
+        {/* Granulation: soft warm texture, no hard cartoon edges */}
+        <g filter="url(#sunSoft)" fill="rgba(244,150,50,.32)">
+          <ellipse cx="92" cy="88" rx="24" ry="17" transform="rotate(-20 92 88)" />
+          <ellipse cx="128" cy="112" rx="20" ry="25" transform="rotate(14 128 112)" />
+          <ellipse cx="96" cy="132" rx="16" ry="13" />
+          <ellipse cx="138" cy="82" rx="13" ry="10" />
+        </g>
+        <g filter="url(#sunSoft)" fill="rgba(255,252,235,.5)">
+          <ellipse cx="104" cy="96" rx="15" ry="11" />
+          <ellipse cx="124" cy="134" rx="12" ry="9" />
+          <ellipse cx="84" cy="114" rx="10" ry="13" />
+        </g>
+        <circle cx="110" cy="110" r="56" fill="none" stroke="rgba(217,119,6,.32)" strokeWidth="6" filter="url(#sunSoft)" />
+      </g>
+      <circle cx="110" cy="110" r="56" fill="none" stroke="rgba(255,240,200,.55)" strokeWidth="1" />
+    </svg>
+
+    {/* Morning clouds: main cloud opposite the sun where the crescent
+        sits at night, plus two distant ones drifting very slowly */}
+    <svg className="day-cloud day-cloud-main" viewBox="0 0 240 140" aria-hidden="true">
+      <defs>
+        <linearGradient id="cloudGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#ffffff" />
+          <stop offset="62%" stopColor="#eef6fc" />
+          <stop offset="100%" stopColor="#cfe2f1" />
+        </linearGradient>
+        <filter id="cloudSoft" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="2.2" />
+        </filter>
+      </defs>
+      <ellipse cx="120" cy="114" rx="82" ry="16" fill="rgba(110,155,200,.32)" filter="url(#cloudSoft)" />
+      <g fill="url(#cloudGrad)">
+        <ellipse cx="68" cy="94" rx="50" ry="29" />
+        <ellipse cx="112" cy="72" rx="57" ry="40" />
+        <ellipse cx="160" cy="92" rx="52" ry="31" />
+        <rect x="40" y="84" width="152" height="38" rx="19" />
+      </g>
+      <g fill="rgba(255,255,255,.85)" filter="url(#cloudSoft)">
+        <ellipse cx="104" cy="58" rx="34" ry="18" />
+        <ellipse cx="152" cy="80" rx="28" ry="14" />
+        <ellipse cx="66" cy="84" rx="24" ry="12" />
+      </g>
+    </svg>
+    <svg className="day-cloud day-cloud-far day-cloud-far-b" viewBox="0 0 240 140" aria-hidden="true">
+      <g fill="#f4fafd">
+        <ellipse cx="68" cy="94" rx="50" ry="29" />
+        <ellipse cx="112" cy="72" rx="57" ry="40" />
+        <ellipse cx="160" cy="92" rx="52" ry="31" />
+        <rect x="40" y="84" width="152" height="38" rx="19" />
+      </g>
+    </svg>
+    <svg className="day-cloud day-cloud-far day-cloud-far-c" viewBox="0 0 240 140" aria-hidden="true">
+      <g fill="#f4fafd">
+        <ellipse cx="68" cy="94" rx="50" ry="29" />
+        <ellipse cx="112" cy="72" rx="57" ry="40" />
+        <ellipse cx="160" cy="92" rx="52" ry="31" />
+        <rect x="40" y="84" width="152" height="38" rx="19" />
+      </g>
+    </svg>
+
     {/* Rotating orbit rings with moon/planet dots */}
     <div className="orbit-ring orbit-ring-a">
       <span className="orbit-dot orbit-dot-gold" />

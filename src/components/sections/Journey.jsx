@@ -76,14 +76,41 @@ const Journey = () => {
 
     const handleStepperClick = (idx) => {
         setActivePhase(idx);
-        if (swiperInstance) {
+        if (window.matchMedia('(max-width: 767px)').matches) {
+            document.getElementById(`journey-card-${idx}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else if (swiperInstance) {
             swiperInstance.slideTo(idx);
         }
     };
 
+    const renderCard = (phase, idx, isActive, onClick) => (
+        <div
+            className={`journey-card card h-fit md:h-full w-full p-5 sm:p-10 border bg-[var(--theme-surface-elevated)] transition-all duration-700 rounded-3xl group relative overflow-hidden backdrop-blur-md ${isActive ? 'border-[var(--theme-accent)] shadow-[0_20px_50px_var(--theme-accent-soft)] scale-100 opacity-100' : 'border-[var(--theme-border)] md:scale-[0.9] md:opacity-60 md:cursor-pointer md:hover:opacity-100 md:hover:scale-95'}`}
+            onClick={onClick}
+        >
+            <div className={`absolute top-0 right-0 rtl:right-auto rtl:left-0 w-64 h-64 bg-[var(--theme-accent)] rounded-full -translate-y-1/2 translate-x-1/2 rtl:-translate-x-1/2 blur-3xl pointer-events-none transition-opacity duration-700 ${isActive ? 'opacity-[0.05]' : 'opacity-0'}`}></div>
+            <span className="text-[var(--theme-accent)] font-black text-[11px] tracking-[0.2em] mb-2 md:mb-4 block text-left rtl:text-right" dir="auto">
+                {t('PHASE')} {phase.phase}
+            </span>
+            <h3 className={`text-2xl sm:text-3xl font-black mb-3 md:mb-5 tracking-tight transition-colors duration-500 text-left rtl:text-right ${isActive ? 'text-[var(--theme-text)]' : 'text-[var(--theme-text-secondary)]'}`} dir={language === 'ar' ? 'rtl' : 'ltr'}>
+                {language === 'ar' ? (phase.titleAr || phase.title) : phase.title}
+            </h3>
+            <p className="text-base sm:text-lg text-[var(--theme-text-muted)] leading-relaxed mb-5 md:mb-8 text-left rtl:text-right" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+                {language === 'ar' ? (phase.descriptionAr || phase.description) : phase.description}
+            </p>
+            <div className="flex flex-wrap gap-2 md:gap-3" dir="ltr">
+                {phase.tags.map((tag, tidx) => (
+                    <span key={tidx} className={`flex items-center justify-center text-center px-3 py-1.5 md:px-4 md:py-2 rounded-xl text-[10px] font-black tracking-wider transition-all duration-300 ${isActive ? 'bg-[var(--theme-surface)] border-[var(--theme-border-strong)] text-[var(--theme-text-secondary)] hover:border-[var(--theme-border-gold)] hover:text-[var(--theme-text)] hover:bg-[var(--theme-accent-soft)]' : 'bg-transparent border-[var(--theme-border)] text-[var(--theme-text-muted)] border'}`}>
+                        {tag}
+                    </span>
+                ))}
+            </div>
+        </div>
+    );
+
     return (
         <section id="journey" className="section bg-transparent relative overflow-hidden" ref={sectionRef}>
-            <div className="container mx-auto px-4 md:px-8 max-w-[1400px]">
+            <div className="container mx-auto px-2 sm:px-4 md:px-8 max-w-[1400px]">
                 <div className="flex flex-col md:flex-row gap-8 md:gap-16 items-center md:items-start">
                     
                     {/* Left Column: Header & Interactive Tabs */}
@@ -106,14 +133,14 @@ const Journey = () => {
                                 {/* Vertical Line (Desktop only) */}
                                 <div className="hidden md:block absolute left-[7px] rtl:left-auto rtl:right-[7px] top-3 bottom-3 w-[2px] bg-[rgba(255,255,255,0.05)]"></div>
                                 
-                                <div className="flex overflow-x-auto md:overflow-visible md:flex-col gap-3 md:gap-6 relative z-10 pb-4 md:pb-0 w-full" style={{ scrollbarWidth: 'none' }}>
+                                <div className="flex flex-wrap md:flex-nowrap md:flex-col gap-2.5 md:gap-6 relative z-10 pb-2 md:pb-0 w-full">
                                     {phases.map((phase, idx) => {
                                         const isActive = activePhase === idx;
                                         return (
                                             <div 
                                                 key={idx} 
                                                 onClick={() => handleStepperClick(idx)}
-                                                className="stepper-item flex items-center gap-3 md:gap-5 group cursor-pointer shrink-0"
+                                                className="stepper-item flex items-center gap-3 md:gap-5 group cursor-pointer max-w-full md:shrink-0"
                                             >
                                                 {/* Dot (Desktop only) */}
                                                 <div className={`hidden md:block step-dot w-2 h-2 rounded-full origin-center transition-all duration-300 ${isActive ? 'bg-[var(--theme-accent)] scale-150 shadow-[0_0_15px_var(--theme-accent-soft)]' : 'bg-[var(--theme-border-strong)] group-hover:bg-[var(--theme-border-gold)]'}`}></div>
@@ -148,19 +175,26 @@ const Journey = () => {
                             </div>
                         ) : (
                             <>
+                                {/* Mobile: all phases stacked vertically, no horizontal scroll */}
+                                <div className="flex flex-col gap-5 md:hidden w-full">
+                                    {phases.map((phase, idx) => (
+                                        <div key={idx} id={`journey-card-${idx}`} className="w-full scroll-mt-28">
+                                            {renderCard(phase, idx, true, undefined)}
+                                        </div>
+                                    ))}
+                                </div>
+
+                                {/* Desktop: Swiper carousel */}
+                                <div className="hidden md:block">
                                 <Swiper
                                     dir="ltr"
                                     modules={[Navigation, EffectCreative, Autoplay]}
                                     onSwiper={setSwiperInstance}
                                     onSlideChange={(swiper) => setActivePhase(swiper.activeIndex)}
                                     centeredSlides={true}
-                                    slidesPerView={1.2}
-                                    spaceBetween={20}
+                                    slidesPerView={1.8}
+                                    spaceBetween={25}
                                     breakpoints={{
-                                        768: {
-                                            slidesPerView: 1.8,
-                                            spaceBetween: 25
-                                        },
                                         1024: {
                                             slidesPerView: 2.2,
                                             spaceBetween: 30
@@ -178,42 +212,11 @@ const Journey = () => {
                                 >
                                     {phases.map((phase, idx) => (
                                         <SwiperSlide key={idx} className="h-auto">
-                                            {({ isActive }) => (
-                                                <div className={`journey-card card h-fit md:h-full p-6 sm:p-10 border bg-[var(--theme-surface-elevated)] transition-all duration-700 rounded-3xl group relative overflow-hidden backdrop-blur-md 
-                                                    ${isActive 
-                                                        ? 'border-[var(--theme-accent)] shadow-[0_20px_50px_var(--theme-accent-soft)] scale-100 opacity-100' 
-                                                        : 'border-[var(--theme-border)] scale-[0.9] opacity-60 cursor-pointer hover:opacity-100 hover:scale-95'}`}
-                                                    onClick={() => {
-                                                        if (!isActive && swiperInstance) {
-                                                            swiperInstance.slideTo(idx);
-                                                        }
-                                                    }}
-                                                >
-                                                    
-                                                    {/* Accent Glow Effect */}
-                                                    <div className={`absolute top-0 right-0 rtl:right-auto rtl:left-0 w-64 h-64 bg-[var(--theme-accent)] rounded-full -translate-y-1/2 translate-x-1/2 rtl:-translate-x-1/2 blur-3xl pointer-events-none transition-opacity duration-700 ${isActive ? 'opacity-[0.05]' : 'opacity-0'}`}></div>
-
-                                                    <span className="text-[var(--theme-accent)] font-black text-[11px] tracking-[0.2em] mb-2 md:mb-4 block text-left rtl:text-right" dir="auto">
-                                                        {t('PHASE')} {phase.phase}
-                                                    </span>
-                                                    
-                                                    <h3 className={`text-2xl sm:text-3xl font-black mb-3 md:mb-5 tracking-tight transition-colors duration-500 text-left rtl:text-right ${isActive ? 'text-[var(--theme-text)]' : 'text-[var(--theme-text-secondary)]'}`} dir={language === 'ar' ? 'rtl' : 'ltr'}>
-                                                        {language === 'ar' ? (phase.titleAr || phase.title) : phase.title}
-                                                    </h3>
-                                                    
-                                                    <p className="text-base sm:text-lg text-[var(--theme-text-muted)] leading-relaxed mb-5 md:mb-8 line-clamp-4 md:line-clamp-none text-left rtl:text-right" dir={language === 'ar' ? 'rtl' : 'ltr'}>
-                                                        {language === 'ar' ? (phase.descriptionAr || phase.description) : phase.description}
-                                                    </p>
-
-                                                    <div className="grid grid-cols-2 md:flex md:flex-wrap gap-2 md:gap-3" dir="ltr">
-                                                        {phase.tags.map((tag, tidx) => (
-                                                            <span key={tidx} className={`flex items-center justify-center text-center w-full md:w-auto px-2 py-1.5 md:px-4 md:py-2 rounded-xl text-[10px] font-black tracking-wider transition-all duration-300 ${isActive ? 'bg-[var(--theme-surface)] border-[var(--theme-border-strong)] text-[var(--theme-text-secondary)] hover:border-[var(--theme-border-gold)] hover:text-[var(--theme-text)] hover:bg-[var(--theme-accent-soft)]' : 'bg-transparent border-[var(--theme-border)] text-[var(--theme-text-muted)] border'}`}>
-                                                                {tag}
-                                                            </span>
-                                                        ))}
-                                                    </div>
-                                                </div>
-                                            )}
+                                            {({ isActive }) => renderCard(phase, idx, isActive, () => {
+                                                if (!isActive && swiperInstance) {
+                                                    swiperInstance.slideTo(idx);
+                                                }
+                                            })}
                                         </SwiperSlide>
                                     ))}
                                 </Swiper>
@@ -226,6 +229,7 @@ const Journey = () => {
                                     <button className="journey-next w-12 h-12 rounded-full border border-[var(--theme-border)] bg-[var(--theme-surface-elevated)] flex items-center justify-center text-[var(--theme-text)] hover:bg-[var(--theme-accent)] hover:text-[var(--theme-bg)] hover:border-[var(--theme-accent)] shadow-[var(--theme-shadow)] transition-all duration-300 disabled:opacity-20 disabled:cursor-not-allowed">
                                         <i className="fas fa-chevron-right text-sm rtl:rotate-180"></i>
                                     </button>
+                                </div>
                                 </div>
                             </>
                         )}

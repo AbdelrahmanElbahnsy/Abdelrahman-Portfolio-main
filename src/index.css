@@ -1058,3 +1058,67 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
   -webkit-text-fill-color:#102a43!important;
 }
 @media(prefers-reduced-motion:reduce){.real-sun,.day-cloud,.sun-rays,.sun-corona{animation:none!important}.animated-bg::before,.real-moon,.real-crescent,.real-sun,.day-cloud{transition:none}}
+
+/* ============================================================
+   SCROLL GAP / SHADOW-PATCH FIX
+   Causes found: (1) html/body kept the dark night colour in
+   morning mode (theme attr lives on an inner div), so any
+   momentary gap — mobile URL-bar resize, overscroll — showed
+   as a dark band; (2) the fixed background ended exactly at
+   the viewport edges; (3) aurora glow boxes were still tinted
+   at their box edges, so their clipped borders drifted across
+   the screen as visible patches; (4) the vignette darkened
+   the right/bottom edges strongly; (5) the moving moonlight
+   layer's own edges entered the viewport.
+   ============================================================ */
+/* Page canvas always matches the active sky */
+html, body { background-color: #071224; transition: background-color .9s ease; }
+html:has(.portfolio-theme-root[data-portfolio-theme="light"]),
+html:has(.portfolio-theme-root[data-portfolio-theme="light"]) body { background-color: #79bde6; }
+body { overscroll-behavior-x: none; }
+
+/* Overscan: the fixed sky extends past every edge, so URL-bar
+   resizes and overscroll never reveal anything behind it.
+   Celestial bodies are re-offset by the same amounts below so
+   they stay exactly where they were on screen. */
+.animated-bg {
+  inset: -140px -60px;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+.real-moon, .real-sun { top: 262px; right: 90px; }
+.real-crescent { top: 290px; left: 96px; }
+.day-cloud-main { top: 278px; left: 80px; }
+@media (max-width: 768px) {
+  .real-moon, .real-sun { top: 248px; right: 74px; }
+  .real-crescent { top: 256px; left: 72px; }
+  .day-cloud-main { top: 252px; left: 62px; }
+}
+
+/* Glow blobs fade fully before their box edge: no clipped
+   borders drifting across the screen as shadow patches */
+.aurora-blob {
+  -webkit-mask-image: radial-gradient(circle, black 52%, transparent 71%);
+  mask-image: radial-gradient(circle, black 52%, transparent 71%);
+}
+/* Light ray fades at both ends, not only sideways */
+.light-ray {
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 35%, black 65%, transparent), linear-gradient(180deg, transparent, black 18%, black 72%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, black 35%, black 65%, transparent), linear-gradient(180deg, transparent, black 18%, black 72%, transparent);
+  mask-composite: intersect;
+}
+/* Moonlight layer overscans its own drift; gentler breathing */
+.moonlight { inset: -70px; }
+@keyframes moonlight-pulse { from { opacity: .92; transform: translate3d(10px,-9px,0); } to { opacity: 1; transform: translate3d(-18px,12px,0); } }
+
+/* Vignette: much softer, no dark right/bottom patches */
+.aurora-vignette { background: radial-gradient(ellipse at center, transparent 60%, rgba(2, 6, 14, 0.26) 100%); }
+.portfolio-theme-root[data-portfolio-theme="light"] .aurora-vignette { background: radial-gradient(ellipse at center, transparent 62%, rgba(70, 130, 180, 0.10) 100%); }
+
+/* Orbit arcs on the right edge read as stray lines while
+   scrolling on mobile: fade them well down there */
+@media (max-width: 768px) {
+  .orbit-ring { opacity: .45; }
+  .portfolio-theme-root nav { backdrop-filter: blur(12px) saturate(1.3); -webkit-backdrop-filter: blur(12px) saturate(1.3); }
+}

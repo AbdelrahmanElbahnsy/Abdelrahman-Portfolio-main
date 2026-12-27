@@ -276,7 +276,7 @@ export const journey = {
       title: 'Cloud Engineering',
       titleAr: 'هندسة Cloud',
       description:
-        'Designing and deploying cloud infrastructure on Azure using VM, Storage Account, Microsoft Entra ID, and Microsoft Entra ID.',
+        'Designing and deploying cloud infrastructure on Azure using VM, Storage Account, and Microsoft Entra ID.',
       descriptionAr: 'تصميم ونشر البنية التحتية السحابية على Azure باستخدام الأجهزة الافتراضية (VM)، مساحات التخزين، و Microsoft Entra ID.',
       tags: ['Azure', 'VM' ,'Storage Account','Microsoft Entra ID', 'VNet'],
     },

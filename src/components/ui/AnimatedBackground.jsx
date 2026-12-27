@@ -77,16 +77,18 @@ const AnimatedBackground = () => (
         <polyline points="1010,720 1100,665 1185,705 1270,640" fill="none" />
         {[[1010,720],[1100,665],[1185,705],[1270,640]].map(([x,y],i)=>(<circle key={i} cx={x} cy={y} r="3" />))}
       </g>
+      {/* Planets hug the far edges, smaller and faded (see index.css), so
+          they never sit behind card text or the Journey stage numbers */}
       <g className="saturn-wrap">
-        <ellipse className="saturn-ring-back" cx="190" cy="610" rx="86" ry="22" />
-        <circle cx="190" cy="610" r="38" fill="url(#saturnGrad)" />
-        <path d="M154 598 Q190 586 226 598" stroke="rgba(125,90,51,.45)" strokeWidth="5" fill="none" />
-        <path d="M156 620 Q190 632 224 620" stroke="rgba(255,240,210,.35)" strokeWidth="4" fill="none" />
-        <path className="saturn-ring-front" d="M104 610 A86 22 0 0 0 276 610" fill="none" />
+        <ellipse className="saturn-ring-back" cx="118" cy="688" rx="72" ry="18" />
+        <circle cx="118" cy="688" r="32" fill="url(#saturnGrad)" />
+        <path d="M88 678 Q118 668 148 678" stroke="rgba(125,90,51,.45)" strokeWidth="5" fill="none" />
+        <path d="M90 696 Q118 706 146 696" stroke="rgba(255,240,210,.35)" strokeWidth="4" fill="none" />
+        <path className="saturn-ring-front" d="M46 688 A72 18 0 0 0 190 688" fill="none" />
       </g>
       <g className="small-planet-wrap">
-        <circle cx="1160" cy="430" r="17" fill="url(#planetGrad)" />
-        <ellipse cx="1160" cy="430" rx="34" ry="9" className="small-planet-ring" />
+        <circle cx="1332" cy="356" r="14" fill="url(#planetGrad)" />
+        <ellipse cx="1332" cy="356" rx="28" ry="7.5" className="small-planet-ring" />
       </g>
       {[[520,150],[700,90],[860,190],[300,330],[980,300],[620,760]].map(([x,y],i)=>(
         <path key={i} className="sparkle-star" style={{animationDelay:`${i*1.6}s`}} transform={`translate(${x} ${y})`} d="M0 -11 L2.6 -2.6 L11 0 L2.6 2.6 L0 11 L-2.6 2.6 L-11 0 L-2.6 -2.6 Z" />
@@ -101,8 +103,8 @@ const AnimatedBackground = () => (
         <radialGradient id="realMoonBody" cx="38%" cy="34%" r="78%">
           <stop offset="0%" stopColor="#f7f4ec" />
           <stop offset="42%" stopColor="#e6e1d4" />
-          <stop offset="74%" stopColor="#c9c3b2" />
-          <stop offset="100%" stopColor="#97917f" />
+          <stop offset="74%" stopColor="#d3ccba" />
+          <stop offset="100%" stopColor="#aba48f" />
         </radialGradient>
         <radialGradient id="realMoonHalo" cx="50%" cy="50%" r="50%">
           <stop offset="58%" stopColor="rgba(244,238,220,.34)" />
@@ -118,8 +120,8 @@ const AnimatedBackground = () => (
         </filter>
       </defs>
       <circle cx="110" cy="110" r="108" fill="url(#realMoonHalo)" />
-      {/* Earthshine disc: dark side faintly present, like the real sky */}
-      <circle cx="110" cy="110" r="64" fill="rgba(176,192,216,.10)" />
+      {/* Full moon: the whole disc is lit — it is the scene's light source,
+          so no terminator shadow or dark side */}
       <g clipPath="url(#realMoonClip)">
         <circle cx="110" cy="110" r="64" fill="url(#realMoonBody)" />
         {/* Maria: large soft grey seas, blurred so no hard cartoon edges */}
@@ -146,10 +148,8 @@ const AnimatedBackground = () => (
           <circle cx="96" cy="70" r="1.6" /><circle cx="127" cy="90" r="1.3" />
           <circle cx="85" cy="138" r="1.4" /><circle cx="113" cy="156" r="1.2" />
         </g>
-        {/* Terminator: soft shadow sweeping the left limb (gibbous moon) */}
-        <ellipse cx="34" cy="110" rx="52" ry="78" fill="rgba(10,18,34,.62)" filter="url(#moonSofter)" />
-        {/* Limb darkening */}
-        <circle cx="110" cy="110" r="64" fill="none" stroke="rgba(70,72,70,.35)" strokeWidth="7" filter="url(#moonSoft)" />
+        {/* Gentle limb shading only, so the full disc still reads as a sphere */}
+        <circle cx="110" cy="110" r="64" fill="none" stroke="rgba(70,72,70,.20)" strokeWidth="7" filter="url(#moonSoft)" />
       </g>
       <circle cx="110" cy="110" r="64" fill="none" stroke="rgba(240,242,238,.28)" strokeWidth="1" />
     </svg>

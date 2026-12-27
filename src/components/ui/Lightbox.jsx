@@ -21,7 +21,9 @@ const Lightbox = ({ src, alt = '', onClose }) => {
     // visible again — so the first tap never closed it and a second tap
     // (during a typing pause) was needed.
     const onCloseRef = useRef(onClose);
-    onCloseRef.current = onClose;
+    useEffect(() => {
+        onCloseRef.current = onClose;
+    });
 
     const handleClose = useCallback(() => {
         if (isClosingRef.current) return;

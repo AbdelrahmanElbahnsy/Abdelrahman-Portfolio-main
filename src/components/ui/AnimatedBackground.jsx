@@ -2,7 +2,7 @@ import React from 'react';
 
 /**
  * AnimatedBackground — CSS-only aurora layer.
- * Sky/sea-blue gradient base, subtle nebula glows, rotating orbit
+ * Deep muted sky-navy gradient base, soft nebula glows, rotating orbit
  * rings, a faint technical grid and floating dust particles.
  * All motion is transform/opacity keyframes (GPU-composited):
  * no canvas, no JS animation loop, no extra libraries.
@@ -65,8 +65,8 @@ const AnimatedBackground = () => (
         style={{
           left: `${left}%`,
           top: `${top}%`,
-          width: size,
-          height: size,
+          width: Math.max(2, size - 2),
+          height: Math.max(2, size - 2),
           animationDuration: `${duration}s`,
           animationDelay: `${delay}s`,
         }}
@@ -75,7 +75,7 @@ const AnimatedBackground = () => (
 
     {/* Twinkling stars */}
     {STARS.map(([left, top, size, duration, delay], i) => (
-      <span key={`star-${i}`} className="aurora-star" style={{ left: `${left}%`, top: `${top}%`, width: size, height: size, animationDuration: `${duration}s`, animationDelay: `${delay}s` }} />
+      <span key={`star-${i}`} className="aurora-star" style={{ left: `${left}%`, top: `${top}%`, width: Math.max(1, size - 1), height: Math.max(1, size - 1), animationDuration: `${duration}s`, animationDelay: `${delay}s` }} />
     ))}
 
     {/* Occasional shooting star */}

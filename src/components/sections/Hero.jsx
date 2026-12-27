@@ -65,7 +65,6 @@ const Hero = ({ splashDone = true }) => {
     const descRef = useRef(null);
     const sliderRef = useRef(null);
     const ctaRef = useRef(null);
-    const portraitRef = useRef(null);
     const scrollIndicatorRef = useRef(null);
 
     // Magnetic effect on CTA button
@@ -120,12 +119,10 @@ const Hero = ({ splashDone = true }) => {
                 descRef.current,
                 sliderRef.current,
                 ctaRef.current,
-                portraitRef.current,
                 scrollIndicatorRef.current,
             ].filter(Boolean);
 
             gsap.set(targets, { opacity: 0, y: 30 });
-            gsap.set(portraitRef.current, { opacity: 0, scale: 0.9, y: 0 });
             gsap.set(ctaRef.current, { opacity: 0, y: 25, scale: 0.92 });
             if (nameRef.current) gsap.set(nameRef.current, { opacity: 0, y: 30 });
 
@@ -143,16 +140,11 @@ const Hero = ({ splashDone = true }) => {
             tl.to(nameRef.current, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '-=0.1');
 
             tl.to(subtitleRef.current, { opacity: 1, y: 0, duration: 0.5 }, '-=0.2');
-            tl.to(portraitRef.current, { opacity: 1, scale: 1, duration: 0.9, ease: 'power3.out' }, '-=0.3');
             tl.to(descRef.current, { opacity: 1, y: 0, duration: 0.5 }, '-=0.6');
             tl.to(sliderRef.current, { opacity: 1, y: 0, duration: 0.5 }, '-=0.2');
             tl.to(ctaRef.current, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.7)' }, '-=0.2');
             tl.to(scrollIndicatorRef.current, { opacity: 1, y: 0, duration: 0.4 }, '-=0.1');
 
-            // Continuous float for portrait
-            tl.then(() => {
-                gsap.to(portraitRef.current, { y: -10, duration: 3, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-            });
         },
         { scope: sectionRef, dependencies: [splashDone, dataSource, loading] },
     );
@@ -198,7 +190,7 @@ const Hero = ({ splashDone = true }) => {
             className="relative flex items-start lg:items-center min-h-[60vh] lg:min-h-[65vh] pt-[60px] md:pt-[70px] pb-8 lg:pb-6 overflow-hidden bg-transparent"
         >
             <div className="container px-2 sm:px-8 mx-auto h-full flex flex-col justify-start lg:justify-center">
-                <div className="grid items-center grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)] gap-8 md:gap-12 lg:gap-[clamp(2rem,5vw,5rem)] hero-grid w-full max-w-full min-w-0" dir="ltr">
+                <div className="hero-grid w-full max-w-[860px] mx-auto min-w-0" dir="ltr">
                     <div className="hero-left flex flex-col justify-center min-w-0 w-full" dir={language === 'ar' ? 'rtl' : 'ltr'}>
                         <div ref={avatarRef} className="mb-6 flex justify-center">
                             <button
@@ -210,7 +202,7 @@ const Hero = ({ splashDone = true }) => {
                                 <img
                                     src={portrait}
                                     alt={fullName}
-                                    className="w-48 h-48 sm:w-52 sm:h-52 lg:w-56 lg:h-56 rounded-full object-cover object-top border-2 border-[var(--theme-border-strong)] shadow-[var(--theme-shadow-strong)]"
+                                    className="w-48 h-48 sm:w-52 sm:h-52 lg:w-72 lg:h-72 rounded-full object-cover object-top border-2 border-[var(--theme-border-strong)] shadow-[var(--theme-shadow-strong)]"
                                     loading="eager"
                                     fetchPriority="high"
                                     width="256"
@@ -218,7 +210,7 @@ const Hero = ({ splashDone = true }) => {
                                 />
                             </button>
                         </div>
-                        <div ref={badgeRef} className="hero-badge-wrapper mb-4 text-left rtl:text-right" dir="auto">
+                        <div ref={badgeRef} className="hero-badge-wrapper mb-4 flex justify-center" dir="auto">
                             <div className="hero-badge" dir="auto">
                                 <i className="fas fa-wand-magic-sparkles sparkle-icon"></i>
                                 <span>{badge}</span>
@@ -226,7 +218,7 @@ const Hero = ({ splashDone = true }) => {
                         </div>
                         <h1
                             ref={nameRef}
-                            className="hero-name text-[clamp(1.35rem,7.2vw,2.8rem)] md:text-[clamp(2rem,8vw,3.5rem)] whitespace-nowrap font-black mb-3 md:mb-5 leading-[1.05] tracking-tight text-left rtl:text-right"
+                            className="hero-name text-[clamp(1.35rem,7.2vw,2.8rem)] md:text-[clamp(2rem,8vw,3.5rem)] whitespace-nowrap font-black mb-3 md:mb-5 leading-[1.05] tracking-tight text-center"
                             dir={language === 'ar' ? 'rtl' : 'ltr'}
                         >
                             {language === 'ar' ? (
@@ -241,7 +233,7 @@ const Hero = ({ splashDone = true }) => {
                         </h1>
                         <h2
                             ref={subtitleRef}
-                            className="hero-subtitle text-[clamp(1.1rem,2.5vw,1.5rem)] font-bold mb-4 md:mb-6 min-h-[40px] text-[var(--theme-accent)] text-left rtl:text-right"
+                            className="hero-subtitle text-[clamp(1.1rem,2.5vw,1.5rem)] font-bold mb-4 md:mb-6 min-h-[40px] text-[var(--theme-accent)] text-center"
                             dir={language === 'ar' ? 'rtl' : 'ltr'}
                         >
                             <span className="inline-block" dir="auto">{typedText}</span>
@@ -251,7 +243,7 @@ const Hero = ({ splashDone = true }) => {
                         </h2>
                         <p
                             ref={descRef}
-                            className="hero-description text-[var(--theme-text-secondary)] text-[15px] sm:text-[clamp(1rem,2vw,1.15rem)] leading-[1.65] sm:leading-[1.9] max-w-[700px] w-full min-w-0 mb-6 md:mb-12 text-left rtl:text-right break-words [overflow-wrap:anywhere] rounded-2xl border border-[var(--theme-border-gold)] bg-[var(--theme-surface)] shadow-[var(--theme-shadow-strong)] px-3 py-4 sm:p-6"
+                            className="hero-description text-[var(--theme-text-secondary)] text-[15px] sm:text-[clamp(1rem,2vw,1.15rem)] leading-[1.65] sm:leading-[1.9] max-w-[700px] w-full min-w-0 mx-auto mb-6 md:mb-12 text-center break-words [overflow-wrap:anywhere] rounded-2xl border border-[var(--theme-border-gold)] bg-[var(--theme-surface)] shadow-[var(--theme-shadow-strong)] px-3 py-4 sm:p-6"
                             dir={language === 'ar' ? 'rtl' : 'ltr'}
                         >
                             {description}
@@ -283,7 +275,7 @@ const Hero = ({ splashDone = true }) => {
                             </Swiper>
                         </div>
 
-                        <div ref={ctaRef} className="flex gap-6 hero-cta-group">
+                        <div ref={ctaRef} className="flex gap-6 hero-cta-group justify-center">
                             <a
                                 id="hero-btn-cv"
                                 href={safeUrl(cvUrl) || undefined}
@@ -297,22 +289,6 @@ const Hero = ({ splashDone = true }) => {
                         </div>
                     </div>
 
-                    <div className="hero-right hidden lg:flex justify-start lg:justify-center items-start lg:items-center w-full min-w-0 mt-4 lg:mt-0">
-                        <div ref={portraitRef} className="relative w-[min(92vw,420px)] lg:w-[min(100%,520px)] mx-auto lg:mx-0 lg:ml-auto hero-portrait group">
-                            <div className="portrait-frame relative w-full h-auto rounded-[30px] overflow-hidden border border-[var(--theme-border-strong)] shadow-[var(--theme-shadow-strong)] bg-gradient-to-b from-[var(--theme-surface)] to-[var(--theme-surface-soft)] flex justify-center">
-                                <img
-                                    src={portrait}
-                                    alt={fullName}
-                                    className="block w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.02]"
-                                    loading="eager"
-                                    fetchPriority="high"
-                                    width="800"
-                                    height="1000"
-                                />
-                                <div className="absolute inset-0 bg-transparent portrait-overlay pointer-events-none"></div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
 

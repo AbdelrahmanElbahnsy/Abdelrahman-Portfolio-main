@@ -692,7 +692,6 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
 .aurora-blob {
   position: absolute;
   border-radius: 50%;
-  will-change: transform, opacity;
 }
 .aurora-emerald {
   width: 62vmax; height: 62vmax;
@@ -807,7 +806,6 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
   animation-name: star-twinkle;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
-  will-change: transform, opacity;
 }
 @keyframes star-twinkle {
   0%, 100% { transform: scale(0.55); opacity: 0.25; }
@@ -823,7 +821,6 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
   transform: rotate(-32deg) translate3d(0,0,0);
   opacity: 0;
   animation: shooting-star 7s ease-in infinite;
-  will-change: transform, opacity;
 }
 .shooting-star-b { top: 34%; left: 92%; animation-delay: 3.6s; animation-duration: 9s; }
 @keyframes shooting-star {
@@ -864,7 +861,6 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
   animation-name: star-twinkle;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
-  will-change: transform, opacity;
 }
 @keyframes star-twinkle {
   0%, 100% { transform: scale(0.55); opacity: 0.25; }
@@ -880,7 +876,6 @@ html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
   transform: rotate(-32deg) translate3d(0,0,0);
   opacity: 0;
   animation: shooting-star 7s ease-in infinite;
-  will-change: transform, opacity;
 }
 .shooting-star-b { top: 34%; left: 92%; animation-delay: 3.6s; animation-duration: 9s; }
 @keyframes shooting-star {

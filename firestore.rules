@@ -204,6 +204,11 @@ service cloud.firestore {
           // projectTechnologies; AdminOS writes only github/live/technologies
           'githubLink', 'githubUrl', 'repo', 'repository',
           'liveLink', 'liveUrl', 'demo', 'tags',
+          // legacy fields stored on the original project_1..4 documents
+          // (imageUrl duplicates image, link is empty, originalId is the
+          // pre-CMS numeric id); nothing reads or writes them, but they
+          // must stay allowed or those documents cannot be updated at all
+          'imageUrl', 'link', 'originalId',
           'createdAt', 'updatedAt'
         ])
         && validTimestamps(request.resource.data)
@@ -228,7 +233,10 @@ service cloud.firestore {
         && isValidString(request.resource.data, 'demo')
         && (!('tags' in request.resource.data)
           || request.resource.data.tags is string
-          || request.resource.data.tags is list);
+          || request.resource.data.tags is list)
+        && isValidString(request.resource.data, 'imageUrl')
+        && isValidString(request.resource.data, 'link')
+        && isValidNumber(request.resource.data, 'originalId');
       allow delete: if isEditor();
     }
 

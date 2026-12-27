@@ -37,10 +37,10 @@ const Lightbox = ({ src, alt = '', onClose }) => {
             aria-modal="true"
             aria-label={alt}
             onClick={handleClose}
-            className={`fixed inset-0 z-[100] flex items-center justify-center bg-[linear-gradient(165deg,rgba(5,12,28,0.88),rgba(10,28,56,0.82)_55%,rgba(16,41,77,0.78))] backdrop-blur-md overflow-hidden p-4 sm:p-8 cursor-zoom-out transition-opacity duration-200 ${isVisible ? 'opacity-100' : 'opacity-0'}`}
+            className={`fixed inset-0 z-[100] flex items-center justify-center bg-[radial-gradient(700px_520px_at_88%_8%,rgba(246,238,214,0.16),transparent_60%),linear-gradient(165deg,#04091a_0%,#081831_55%,#0d2447_100%)] overflow-hidden p-4 sm:p-8 cursor-zoom-out transition-opacity duration-200 ${isVisible ? 'opacity-100' : 'opacity-0'}`}
         >
             {/* Night-sky stars + crescent */}
-            {[[10,14],[22,8],[35,18],[58,10],[72,20],[86,12],[14,82],[30,90],[48,84],[66,92],[84,78],[92,44],[6,48]].map(([x,y],i)=>(
+            {[[6,10],[14,22],[22,8],[30,16],[38,6],[46,14],[55,9],[63,18],[71,7],[79,15],[90,26],[12,38],[94,52],[8,62],[18,78],[28,88],[40,82],[52,92],[64,84],[76,90],[86,74],[93,86],[5,88],[34,94],[58,96],[88,40],[16,52]].map(([x,y],i)=>(
                 <span key={i} aria-hidden="true" className="absolute rounded-full bg-[#eaf4ff] pointer-events-none" style={{left:x+'%',top:y+'%',width:(i%3+1.5)+'px',height:(i%3+1.5)+'px',boxShadow:'0 0 7px rgba(186,225,255,0.9)',opacity:0.75}} />
             ))}
             <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute top-[6%] right-[7%] w-14 sm:w-20 pointer-events-none" style={{filter:'drop-shadow(0 0 16px rgba(246,241,230,0.5))'}}>
@@ -59,7 +59,7 @@ const Lightbox = ({ src, alt = '', onClose }) => {
                 src={src}
                 alt={alt}
                 onClick={(event) => event.stopPropagation()}
-                className={`max-h-[90vh] max-w-[92vw] sm:max-w-[80vw] w-auto h-auto object-contain rounded-2xl border-[3px] border-[rgba(200,162,110,0.75)] shadow-[0_0_45px_rgba(125,211,252,0.4),0_0_90px_rgba(200,162,110,0.3)] relative cursor-default transition-all duration-200 ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}
+                className={`max-h-[90vh] max-w-[92vw] sm:max-w-[80vw] w-auto h-auto object-contain rounded-2xl border-2 border-[rgba(200,162,110,0.65)] shadow-[0_0_28px_rgba(168,205,234,0.30),0_18px_60px_rgba(0,0,0,0.55)] relative cursor-default transition-all duration-200 ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}
             />
         </div>
     );

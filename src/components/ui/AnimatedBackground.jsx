@@ -46,6 +46,7 @@ const DISTANT_STARS = [
 const AnimatedBackground = () => (
   <div className="animated-bg" aria-hidden="true">
     {/* Drifting nebula glows */}
+    <div className="moonlight" />
     <div className="light-ray" />
     <div className="aurora-blob aurora-azure" />
     <div className="aurora-blob aurora-sky" />
@@ -104,8 +105,8 @@ const AnimatedBackground = () => (
           <stop offset="100%" stopColor="#97917f" />
         </radialGradient>
         <radialGradient id="realMoonHalo" cx="50%" cy="50%" r="50%">
-          <stop offset="58%" stopColor="rgba(238,240,235,.20)" />
-          <stop offset="78%" stopColor="rgba(220,228,242,.08)" />
+          <stop offset="58%" stopColor="rgba(244,238,220,.34)" />
+          <stop offset="78%" stopColor="rgba(226,234,248,.16)" />
           <stop offset="100%" stopColor="rgba(220,228,242,0)" />
         </radialGradient>
         <clipPath id="realMoonClip"><circle cx="110" cy="110" r="64" /></clipPath>

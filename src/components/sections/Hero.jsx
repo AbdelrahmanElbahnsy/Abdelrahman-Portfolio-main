@@ -197,7 +197,7 @@ const Hero = ({ splashDone = true }) => {
                                 type="button"
                                 onClick={() => setIsLightboxOpen(true)}
                                 aria-label={language === 'ar' ? 'تكبير الصورة الشخصية' : 'View profile photo'}
-                                className="rounded-full cursor-pointer p-[5px] bg-gradient-to-br from-[#c8a26e] via-[#7dd3fc] to-[#c8a26e] shadow-[0_0_35px_rgba(125,211,252,0.45),0_0_70px_rgba(200,162,110,0.35)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+                                className="rounded-full cursor-pointer p-[2.5px] bg-gradient-to-br from-[#c8a26e] via-[#7dd3fc] to-[#c8a26e] shadow-[0_0_14px_rgba(125,211,252,0.28),0_0_28px_rgba(200,162,110,0.18)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--theme-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
                             >
                                 <img
                                     src={portrait}

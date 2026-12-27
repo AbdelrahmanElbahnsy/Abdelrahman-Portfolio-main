@@ -211,7 +211,19 @@ service cloud.firestore {
           'imageUrl', 'link', 'originalId',
           'createdAt', 'updatedAt'
         ])
-        && validTimestamps(request.resource.data)
+        // createdAt/updatedAt: project_1..4 were seeded pre-CMS with ISO
+        // strings ("2026-08-03T...Z"), not timestamps, and the editor
+        // never rewrites createdAt, so validTimestamps() made those four
+        // documents impossible to update. Accept timestamp|string here
+        // until the stored data is migrated; crudService stamps a real
+        // updatedAt timestamp on every write, so only createdAt remains a
+        // legacy string. Newer projects already store real timestamps.
+        && (!('createdAt' in request.resource.data)
+          || request.resource.data.createdAt is timestamp
+          || request.resource.data.createdAt is string)
+        && (!('updatedAt' in request.resource.data)
+          || request.resource.data.updatedAt is timestamp
+          || request.resource.data.updatedAt is string)
         && isValidString(request.resource.data, 'title')
         && isValidString(request.resource.data, 'description')
         && isValidString(request.resource.data, 'github')

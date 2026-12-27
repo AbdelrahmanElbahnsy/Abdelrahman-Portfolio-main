@@ -2,7 +2,7 @@ import React from 'react';
 
 /**
  * AnimatedBackground — CSS-only aurora layer.
- * Deep charcoal-emerald base, drifting aurora glows, rotating orbit
+ * Sky/sea-blue gradient base, subtle nebula glows, rotating orbit
  * rings, a faint technical grid and floating dust particles.
  * All motion is transform/opacity keyframes (GPU-composited):
  * no canvas, no JS animation loop, no extra libraries.
@@ -11,14 +11,14 @@ import React from 'react';
 
 // Static particle field: [left%, top%, sizePx, durationS, delayS, tone]
 const PARTICLES = [
-  [6, 18, 5, 15, 0, 'gold'], [14, 72, 4, 18, -8, 'teal'],
-  [22, 38, 4, 13, -14, 'gold'], [31, 86, 5, 18, -4, 'teal'],
-  [38, 12, 4, 14, -18, 'gold'], [46, 58, 4, 15, -10, 'teal'],
-  [54, 28, 5, 17, -22, 'gold'], [61, 80, 4, 13, -6, 'teal'],
-  [68, 44, 4, 15, -16, 'gold'], [74, 10, 5, 13, -2, 'teal'],
-  [81, 64, 4, 17, -12, 'gold'], [88, 32, 4, 14, -20, 'teal'],
-  [93, 84, 5, 16, -9, 'gold'], [11, 48, 4, 19, -26, 'teal'],
-  [49, 92, 4, 13, -15, 'gold'], [96, 52, 4, 15, -5, 'teal'],
+  [6, 18, 5, 15, 0, 'gold'], [14, 72, 4, 18, -8, 'sky'],
+  [22, 38, 4, 13, -14, 'gold'], [31, 86, 5, 18, -4, 'sky'],
+  [38, 12, 4, 14, -18, 'gold'], [46, 58, 4, 15, -10, 'sky'],
+  [54, 28, 5, 17, -22, 'gold'], [61, 80, 4, 13, -6, 'sky'],
+  [68, 44, 4, 15, -16, 'gold'], [74, 10, 5, 13, -2, 'sky'],
+  [81, 64, 4, 17, -12, 'gold'], [88, 32, 4, 14, -20, 'sky'],
+  [93, 84, 5, 16, -9, 'gold'], [11, 48, 4, 19, -26, 'sky'],
+  [49, 92, 4, 13, -15, 'gold'], [96, 52, 4, 15, -5, 'sky'],
 ];
 
 // Twinkling starfield: [left%, top%, sizePx, durationS, delayS]
@@ -35,23 +35,23 @@ const STARS = [
 
 const AnimatedBackground = () => (
   <div className="animated-bg" aria-hidden="true">
-    {/* Drifting aurora glows */}
-    <div className="aurora-blob aurora-emerald" />
-    <div className="aurora-blob aurora-teal" />
+    {/* Drifting nebula glows */}
+    <div className="aurora-blob aurora-azure" />
+    <div className="aurora-blob aurora-sky" />
     <div className="aurora-blob aurora-gold" />
-    <div className="aurora-blob aurora-violet" />
+    <div className="aurora-blob aurora-indigo" />
 
     {/* Faint technical grid */}
     <div className="aurora-grid" />
 
-    {/* Rotating orbit rings with satellite dots */}
+    {/* Rotating orbit rings with moon/planet dots */}
     <div className="orbit-ring orbit-ring-a">
       <span className="orbit-dot orbit-dot-gold" />
-      <span className="orbit-dot orbit-dot-teal orbit-dot-opposite" />
+      <span className="orbit-dot orbit-dot-sky orbit-dot-opposite" />
     </div>
     <div className="orbit-ring orbit-ring-b">
-      <span className="orbit-dot orbit-dot-teal" />
-      <span className="orbit-dot orbit-dot-violet orbit-dot-opposite" />
+      <span className="orbit-dot orbit-dot-sky" />
+      <span className="orbit-dot orbit-dot-moon orbit-dot-opposite" />
     </div>
     <div className="orbit-ring orbit-ring-c">
       <span className="orbit-dot orbit-dot-gold" />

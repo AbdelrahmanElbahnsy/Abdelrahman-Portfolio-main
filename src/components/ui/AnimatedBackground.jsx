@@ -61,22 +61,12 @@ const AnimatedBackground = () => (
     {/* Solar-system scene: crescent moon, ringed planet, constellation */}
     <svg className="space-scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
-        <radialGradient id="moonGrad" cx="35%" cy="32%" r="80%">
-          <stop offset="0%" stopColor="#fff7dd" /><stop offset="55%" stopColor="#ecd9a8" /><stop offset="100%" stopColor="#b8945a" />
-        </radialGradient>
         <radialGradient id="saturnGrad" cx="32%" cy="30%" r="85%">
           <stop offset="0%" stopColor="#f3dfba" /><stop offset="55%" stopColor="#c8a26e" /><stop offset="100%" stopColor="#7d5a33" />
         </radialGradient>
         <radialGradient id="planetGrad" cx="32%" cy="30%" r="85%">
           <stop offset="0%" stopColor="#cfe9fb" /><stop offset="55%" stopColor="#5f9fd0" /><stop offset="100%" stopColor="#1d4e79" />
         </radialGradient>
-        <radialGradient id="fullMoonGrad" cx="36%" cy="32%" r="82%">
-          <stop offset="0%" stopColor="#fffaf0" /><stop offset="58%" stopColor="#efe0ba" /><stop offset="100%" stopColor="#c2a068" />
-        </radialGradient>
-        <linearGradient id="terminatorGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="52%" stopColor="rgba(70,52,28,0)" /><stop offset="88%" stopColor="rgba(70,52,28,.34)" /><stop offset="100%" stopColor="rgba(70,52,28,.5)" />
-        </linearGradient>
-        <mask id="crescentMask"><rect width="1440" height="900" fill="white" /><circle cx="1292" cy="112" r="68" fill="black" /></mask>
       </defs>
       <g className="constellation">
         <polyline points="90,150 170,105 255,140 330,82 420,120" fill="none" />
@@ -85,38 +75,6 @@ const AnimatedBackground = () => (
       <g className="constellation constellation-b">
         <polyline points="1010,720 1100,665 1185,705 1270,640" fill="none" />
         {[[1010,720],[1100,665],[1185,705],[1270,640]].map(([x,y],i)=>(<circle key={i} cx={x} cy={y} r="3" />))}
-      </g>
-      <g className="moon-wrap">
-        <circle className="moon-halo-outer" cx="1246" cy="138" r="168" />
-        <circle className="moon-glow" cx="1246" cy="138" r="118" />
-        {/* Earthshine: the dark side of the moon, faintly visible like the real sky */}
-        <circle cx="1246" cy="138" r="76" fill="rgba(190,205,228,.10)" />
-        <circle cx="1246" cy="138" r="76" fill="none" stroke="rgba(220,232,248,.16)" strokeWidth="1" />
-        <g mask="url(#crescentMask)">
-          <circle cx="1246" cy="138" r="76" fill="url(#moonGrad)" />
-          {/* Maria (dark lunar seas) */}
-          <ellipse cx="1224" cy="104" rx="20" ry="14" fill="rgba(146,118,74,.30)" transform="rotate(-24 1224 104)" />
-          <ellipse cx="1236" cy="150" rx="16" ry="21" fill="rgba(146,118,74,.26)" transform="rotate(14 1236 150)" />
-          <ellipse cx="1214" cy="132" rx="10" ry="8" fill="rgba(146,118,74,.24)" />
-          {/* Craters with a lit rim */}
-          {[[1228,112,9],[1244,152,6],[1218,140,5],[1258,96,4],[1232,178,5],[1208,116,3.5],[1252,128,3]].map(([x,y,r],i)=>(
-            <g key={i}>
-              <circle cx={x} cy={y} r={r} fill="rgba(138,106,58,.34)" />
-              <path d={`M ${x-r} ${y} A ${r} ${r} 0 0 1 ${x+r} ${y}`} fill="none" stroke="rgba(255,248,224,.5)" strokeWidth="1.1" />
-            </g>
-          ))}
-          {/* Terminator shading toward the dark side */}
-          <circle cx="1246" cy="138" r="76" fill="url(#terminatorGrad)" />
-        </g>
-      </g>
-      {/* Small distant full moon */}
-      <g className="full-moon-wrap">
-        <circle className="full-moon-glow" cx="648" cy="168" r="52" />
-        <circle cx="648" cy="168" r="27" fill="url(#fullMoonGrad)" />
-        <ellipse cx="640" cy="158" rx="8" ry="6" fill="rgba(146,118,74,.26)" transform="rotate(-20 640 158)" />
-        <circle cx="656" cy="176" r="4" fill="rgba(138,106,58,.3)" />
-        <circle cx="638" cy="180" r="3" fill="rgba(138,106,58,.28)" />
-        <circle cx="652" cy="152" r="2.4" fill="rgba(138,106,58,.24)" />
       </g>
       <g className="saturn-wrap">
         <ellipse className="saturn-ring-back" cx="190" cy="610" rx="86" ry="22" />
@@ -132,6 +90,67 @@ const AnimatedBackground = () => (
       {[[520,150],[700,90],[860,190],[300,330],[980,300],[620,760]].map(([x,y],i)=>(
         <path key={i} className="sparkle-star" style={{animationDelay:`${i*1.6}s`}} transform={`translate(${x} ${y})`} d="M0 -11 L2.6 -2.6 L11 0 L2.6 2.6 L0 11 L-2.6 2.6 L-11 0 L-2.6 -2.6 Z" />
       ))}
+    </svg>
+
+
+    {/* Realistic moon, pinned to the top side corner (outside the sliced
+        scene so it never crops or lands behind the hero photo) */}
+    <svg className="real-moon" viewBox="0 0 220 220" aria-hidden="true">
+      <defs>
+        <radialGradient id="realMoonBody" cx="38%" cy="34%" r="78%">
+          <stop offset="0%" stopColor="#f7f4ec" />
+          <stop offset="42%" stopColor="#e6e1d4" />
+          <stop offset="74%" stopColor="#c9c3b2" />
+          <stop offset="100%" stopColor="#97917f" />
+        </radialGradient>
+        <radialGradient id="realMoonHalo" cx="50%" cy="50%" r="50%">
+          <stop offset="58%" stopColor="rgba(238,240,235,.20)" />
+          <stop offset="78%" stopColor="rgba(220,228,242,.08)" />
+          <stop offset="100%" stopColor="rgba(220,228,242,0)" />
+        </radialGradient>
+        <clipPath id="realMoonClip"><circle cx="110" cy="110" r="64" /></clipPath>
+        <filter id="moonSoft" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="5" />
+        </filter>
+        <filter id="moonSofter" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="9" />
+        </filter>
+      </defs>
+      <circle cx="110" cy="110" r="108" fill="url(#realMoonHalo)" />
+      {/* Earthshine disc: dark side faintly present, like the real sky */}
+      <circle cx="110" cy="110" r="64" fill="rgba(176,192,216,.10)" />
+      <g clipPath="url(#realMoonClip)">
+        <circle cx="110" cy="110" r="64" fill="url(#realMoonBody)" />
+        {/* Maria: large soft grey seas, blurred so no hard cartoon edges */}
+        <g filter="url(#moonSofter)" fill="rgba(112,118,128,.42)">
+          <ellipse cx="92" cy="82" rx="30" ry="22" transform="rotate(-22 92 82)" />
+          <ellipse cx="126" cy="104" rx="24" ry="30" transform="rotate(16 126 104)" />
+          <ellipse cx="88" cy="126" rx="20" ry="16" transform="rotate(10 88 126)" />
+          <ellipse cx="140" cy="76" rx="15" ry="12" />
+          <ellipse cx="112" cy="146" rx="17" ry="12" transform="rotate(-12 112 146)" />
+        </g>
+        <g filter="url(#moonSoft)" fill="rgba(96,102,114,.30)">
+          <ellipse cx="104" cy="96" rx="13" ry="10" />
+          <ellipse cx="132" cy="128" rx="11" ry="14" />
+          <ellipse cx="82" cy="108" rx="9" ry="12" />
+        </g>
+        {/* Craters: tiny, soft, irregular — texture, not cheese holes */}
+        <g filter="url(#moonSoft)" fill="rgba(105,104,96,.34)">
+          <circle cx="98" cy="72" r="5" /><circle cx="128" cy="92" r="4" />
+          <circle cx="86" cy="140" r="4.5" /><circle cx="142" cy="118" r="3.4" />
+          <circle cx="114" cy="158" r="3.8" /><circle cx="76" cy="96" r="3" />
+          <circle cx="150" cy="88" r="2.8" /><circle cx="104" cy="118" r="2.6" />
+        </g>
+        <g fill="rgba(255,255,250,.35)">
+          <circle cx="96" cy="70" r="1.6" /><circle cx="127" cy="90" r="1.3" />
+          <circle cx="85" cy="138" r="1.4" /><circle cx="113" cy="156" r="1.2" />
+        </g>
+        {/* Terminator: soft shadow sweeping the left limb (gibbous moon) */}
+        <ellipse cx="34" cy="110" rx="52" ry="78" fill="rgba(10,18,34,.62)" filter="url(#moonSofter)" />
+        {/* Limb darkening */}
+        <circle cx="110" cy="110" r="64" fill="none" stroke="rgba(70,72,70,.35)" strokeWidth="7" filter="url(#moonSoft)" />
+      </g>
+      <circle cx="110" cy="110" r="64" fill="none" stroke="rgba(240,242,238,.28)" strokeWidth="1" />
     </svg>
 
     {/* Rotating orbit rings with moon/planet dots */}

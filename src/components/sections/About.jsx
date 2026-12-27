@@ -106,7 +106,7 @@ const About = () => {
     );
 
     return (
-        <section id="about" className="section" ref={sectionRef}>
+        <section id="about" className="section pb-28 md:pb-16" ref={sectionRef}>
             <div className="container mx-auto px-4 sm:px-8">
                 <div ref={headerRef} className="section-header mb-16 text-left rtl:text-right">
                     <span className="section-subtitle text-[var(--theme-accent)] font-mono tracking-widest text-sm mb-2 block">{subtitle}</span>
@@ -154,10 +154,11 @@ const About = () => {
                                 </div>
                             </div>
 
-                            <div ref={textRef} className="about-text order-1 md:order-2 flex flex-col justify-center gap-6" dir={language === 'ar' ? 'rtl' : 'ltr'}>
-                                <p ref={leadRef} className="lead text-2xl font-bold text-[var(--theme-text)] border-l-4 rtl:border-l-0 rtl:border-r-4 border-[var(--theme-accent)] pl-6 rtl:pl-0 rtl:pr-6 py-2 bg-[var(--theme-accent-soft)]">{lead}</p>
+                            <div ref={textRef} className="about-text order-1 md:order-2 flex flex-col justify-center gap-6 min-w-0" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+                                <div className="about-bio-box w-full min-w-0 rounded-2xl border border-[var(--theme-border-gold)] bg-[var(--theme-surface)] shadow-[var(--theme-shadow-strong)] p-5 sm:p-7 md:p-8 flex flex-col gap-5">
+                                <p ref={leadRef} className="lead text-xl sm:text-2xl font-bold leading-snug text-[var(--theme-text)] border-l-4 rtl:border-l-0 rtl:border-r-4 border-[var(--theme-accent)] pl-4 sm:pl-6 rtl:pl-0 rtl:pr-4 sm:rtl:pr-6 py-2 bg-[var(--theme-accent-soft)] rounded-r-xl rtl:rounded-r-none rtl:rounded-l-xl break-words">{lead}</p>
                                 {paragraphs.map((paragraph, idx) => (
-                                    <p key={idx} className="about-para text-[var(--theme-text-secondary)] leading-relaxed text-lg">
+                                    <p key={idx} className="about-para text-[var(--theme-text-secondary)] leading-[1.9] text-base sm:text-lg break-words [overflow-wrap:anywhere]">
                                         {paragraph.text}
                                         {paragraph.highlight && (
                                             <strong className="text-[var(--theme-text)]">{paragraph.highlight}</strong>
@@ -168,6 +169,7 @@ const About = () => {
                                         {paragraph.suffix}
                                     </p>
                                 ))}
+                                </div>
 
                                 <div ref={badgesRef} className="about-badges flex flex-wrap gap-4 mt-6">
                                     {badges.map((badge, idx) => (

@@ -251,7 +251,7 @@ const Hero = ({ splashDone = true }) => {
                         </h2>
                         <p
                             ref={descRef}
-                            className="hero-description text-[var(--theme-text-secondary)] text-[clamp(1rem,2vw,1.15rem)] leading-relaxed max-w-[700px] w-full mb-8 md:mb-12 text-left rtl:text-right break-words overflow-visible"
+                            className="hero-description text-[var(--theme-text-secondary)] text-[clamp(1rem,2vw,1.15rem)] leading-[1.9] max-w-[700px] w-full min-w-0 mb-8 md:mb-12 text-left rtl:text-right break-words [overflow-wrap:anywhere] rounded-2xl border border-[var(--theme-border-gold)] bg-[var(--theme-surface)] shadow-[var(--theme-shadow-strong)] p-5 sm:p-6"
                             dir={language === 'ar' ? 'rtl' : 'ltr'}
                         >
                             {description}

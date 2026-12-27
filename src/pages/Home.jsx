@@ -105,7 +105,7 @@ function Home({ splashDone = true }) {
 
   return (
     <div 
-      className="page-wrapper min-h-screen flex flex-col relative portfolio-theme-root bg-[var(--theme-bg)] text-[var(--theme-text)] transition-colors duration-500" 
+      className="page-wrapper min-h-screen flex flex-col relative portfolio-theme-root isolate bg-transparent text-[var(--theme-text)] transition-colors duration-500" 
       dir={language === 'ar' ? 'rtl' : 'ltr'}
       data-portfolio-theme={effectiveTheme}
       style={themeStyle}
@@ -115,7 +115,7 @@ function Home({ splashDone = true }) {
 
       <Navbar splashDone={splashDone} />
       
-      <main ref={mainRef} className="flex-grow">
+      <main ref={mainRef} className="relative z-[1] flex-grow">
         <div className="page-container">
           <Hero splashDone={splashDone} />
           

@@ -36,7 +36,7 @@ const Toolchain = () => {
     );
 
     return (
-        <section id="toolchain" className="section relative overflow-hidden bg-[rgba(10,10,10,0.3)]" ref={sectionRef}>
+        <section id="toolchain" className="section relative overflow-hidden bg-transparent" ref={sectionRef}>
             <div className="container mx-auto px-5 sm:px-8 mb-12">
                 <div ref={headerRef} className="section-header text-center">
                     <div className="inline-flex items-center gap-3 md:gap-2 mb-4 px-6 py-3 md:px-4 md:py-2 rounded-full bg-[var(--theme-accent-soft)] border border-[var(--theme-border-gold)]">

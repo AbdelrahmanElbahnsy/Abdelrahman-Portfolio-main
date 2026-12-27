@@ -11,14 +11,26 @@ import React from 'react';
 
 // Static particle field: [left%, top%, sizePx, durationS, delayS, tone]
 const PARTICLES = [
-  [6, 18, 3, 26, 0, 'gold'], [14, 72, 2, 32, -8, 'teal'],
-  [22, 38, 2, 24, -14, 'gold'], [31, 86, 3, 36, -4, 'teal'],
-  [38, 12, 2, 28, -18, 'gold'], [46, 58, 2, 30, -10, 'teal'],
-  [54, 28, 3, 34, -22, 'gold'], [61, 80, 2, 25, -6, 'teal'],
-  [68, 44, 2, 31, -16, 'gold'], [74, 10, 3, 27, -2, 'teal'],
-  [81, 64, 2, 35, -12, 'gold'], [88, 32, 2, 29, -20, 'teal'],
-  [93, 84, 3, 33, -9, 'gold'], [11, 48, 2, 38, -26, 'teal'],
-  [49, 92, 2, 26, -15, 'gold'], [96, 52, 2, 30, -5, 'teal'],
+  [6, 18, 5, 15, 0, 'gold'], [14, 72, 4, 18, -8, 'teal'],
+  [22, 38, 4, 13, -14, 'gold'], [31, 86, 5, 18, -4, 'teal'],
+  [38, 12, 4, 14, -18, 'gold'], [46, 58, 4, 15, -10, 'teal'],
+  [54, 28, 5, 17, -22, 'gold'], [61, 80, 4, 13, -6, 'teal'],
+  [68, 44, 4, 15, -16, 'gold'], [74, 10, 5, 13, -2, 'teal'],
+  [81, 64, 4, 17, -12, 'gold'], [88, 32, 4, 14, -20, 'teal'],
+  [93, 84, 5, 16, -9, 'gold'], [11, 48, 4, 19, -26, 'teal'],
+  [49, 92, 4, 13, -15, 'gold'], [96, 52, 4, 15, -5, 'teal'],
+];
+
+// Twinkling starfield: [left%, top%, sizePx, durationS, delayS]
+const STARS = [
+  [4,6,3,2.4,0],[9,22,2,3.1,-1],[13,9,4,2.8,-2],[18,34,2,3.6,-.5],[23,14,3,2.2,-1.4],
+  [27,46,2,3.3,-2.2],[32,7,3,2.6,-.8],[36,28,2,3.9,-1.8],[41,16,4,2.5,-.3],[45,52,2,3.2,-2.6],
+  [49,10,3,2.9,-1.1],[53,36,2,3.5,-.6],[57,20,4,2.3,-2.4],[61,58,2,3.8,-1.6],[65,12,3,2.7,-.9],
+  [69,40,2,3.4,-2.9],[73,24,4,2.4,-.2],[77,64,2,3.7,-1.3],[81,15,3,2.8,-2.1],[85,44,2,3.1,-.7],
+  [89,8,4,2.6,-1.9],[93,30,2,3.6,-2.8],[96,56,3,2.5,-.4],[7,62,2,3.3,-2.3],[16,78,3,2.7,-1.2],
+  [29,70,2,3.8,-.1],[39,84,4,2.4,-2.7],[52,76,2,3.5,-1.5],[63,88,3,2.9,-.6],[75,80,2,3.2,-2],
+  [86,72,4,2.6,-1],[95,90,2,3.9,-2.5],[12,92,3,2.8,-.8],[34,96,2,3.4,-1.7],[58,94,3,2.5,-2.2],
+  [70,96,2,3.6,-.9],[2,44,3,2.7,-1.4],[98,18,3,3,-2.6],
 ];
 
 const AnimatedBackground = () => (
@@ -27,6 +39,7 @@ const AnimatedBackground = () => (
     <div className="aurora-blob aurora-emerald" />
     <div className="aurora-blob aurora-teal" />
     <div className="aurora-blob aurora-gold" />
+    <div className="aurora-blob aurora-violet" />
 
     {/* Faint technical grid */}
     <div className="aurora-grid" />
@@ -38,6 +51,10 @@ const AnimatedBackground = () => (
     </div>
     <div className="orbit-ring orbit-ring-b">
       <span className="orbit-dot orbit-dot-teal" />
+      <span className="orbit-dot orbit-dot-violet orbit-dot-opposite" />
+    </div>
+    <div className="orbit-ring orbit-ring-c">
+      <span className="orbit-dot orbit-dot-gold" />
     </div>
 
     {/* Floating dust */}
@@ -55,6 +72,15 @@ const AnimatedBackground = () => (
         }}
       />
     ))}
+
+    {/* Twinkling stars */}
+    {STARS.map(([left, top, size, duration, delay], i) => (
+      <span key={`star-${i}`} className="aurora-star" style={{ left: `${left}%`, top: `${top}%`, width: size, height: size, animationDuration: `${duration}s`, animationDelay: `${delay}s` }} />
+    ))}
+
+    {/* Occasional shooting star */}
+    <span className="shooting-star" />
+    <span className="shooting-star shooting-star-b" />
 
     {/* Vignette keeps edges deep so text stays readable */}
     <div className="aurora-vignette" />
